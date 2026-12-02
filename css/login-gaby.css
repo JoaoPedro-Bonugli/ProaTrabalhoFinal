@@ -5,6 +5,16 @@
   box-sizing: border-box;
   font-family:  'Segoe UI', Arial, sans-serif;
 }
+
+:root { 
+   --marrom-escuro: #5d3a29;; 
+   --marrom-medio: #5c3a21; 
+   --bege-fundo: #fdf6ec;
+   --bege-input: #e6d7c3; 
+   --texto-escuro: #3e2a20; 
+   --branco: #ffffff;
+}
+
 body {
   background: #fdf3e7;
   color: #333;
