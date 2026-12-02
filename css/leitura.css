@@ -1,0 +1,33 @@
+.leitura-pagina { background: #f3e9d7; padding-bottom: 60px; }
+.voltar { color: #5c3a21; font-weight: 700; }
+.breadcrumb { font-size: 12px; font-weight: 700; color: #8a6a4d; margin: 16px 0 6px; }
+.leitura-topo { display: flex; justify-content: space-between; align-items: flex-start; }
+.leitura-topo h1 { font-size: 28px; color: #2b170c; }
+.autor { color: #777; }
+.acoes-topo button { background: #fffaf0; border: none; padding: 10px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; margin-left: 8px; }
+.progresso-linha { display: flex; gap: 12px; align-items: center; margin: 20px 0; font-size: 13px; }
+.barra { flex: 1; height: 8px; background: #eadfcb; border-radius: 20px; overflow: hidden; }
+.preenchida { height: 100%; width: 5%; background: #5c3a21; }
+.leitura-grid { display: flex; gap: 20px; align-items: flex-start; }
+.sumario { background: #fffaf0; padding: 20px; border-radius: 14px; width: 240px; flex-shrink: 0; }
+.sumario ul { list-style: none; margin: 12px 0; }
+.cap-btn { width: 100%; text-align: left; background: none; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.cap-btn.ativo { background: #eadfcb; color: #5c3a21; }
+.marcador { background: #fdf3e7; padding: 10px; border-radius: 10px; margin-top: 10px; }
+.area-leitura { background: #fffaf0; padding: 24px; border-radius: 14px; flex: 1; }
+.controles { display: flex; justify-content: space-between; margin-bottom: 16px; }
+.controles button { background: none; border: 1px solid #eadfcb; padding: 8px 12px; border-radius: 20px; cursor: pointer; font-weight: 700; }
+.texto-livro { background: #fdf6ec; padding: 32px; border-radius: 12px; font-size: 18px; line-height: 1.8; }
+.texto-livro.tema-sepia { background: #f3e9d7; }
+.texto-livro.tema-escuro { background: #2b170c; color: #fff; }
+.navegacao { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.navegacao button { background: #5c3a21; color: #fff; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.depois-leitura { background: #fffaf0; padding: 28px; border-radius: 14px; text-align: center; margin-top: 24px; }
+.botoes-depois { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+
+@media (max-width: 768px) {
+  .leitura-grid { flex-direction: column; }
+  .sumario { width: 100%; }
+  .leitura-topo, .navegacao, .botoes-depois { flex-direction: column; gap: 10px; }
+  .texto-livro { padding: 20px; }
+}
