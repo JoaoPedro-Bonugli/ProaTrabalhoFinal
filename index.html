@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>L.P.F - Livros para o Futuro</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./css/index.css" />
   </head>
   <body class="pagina-lpf">
     <!-- HEADER -->
@@ -35,16 +35,16 @@
         <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
           <a href="./index.html">Início</a>
 
-          <a href="MinhaEstante.html"> Minha Estante </a>
+          <a href="./pages/MinhaEstante.html"> Minha Estante </a>
 
-          <a href="Descobrir.html"> Descobrir </a>
+          <a href="./pages/Descobrir.html"> Descobrir </a>
 
-          <a href="Comunidade.html"> Comunidade </a>
+          <a href="./pages/Comunidade.html"> Comunidade </a>
 
-          <a href="planosdefidelidade.html"> Planos </a>
+          <a href="./pages/planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <a href="./pages/login.html" class="perfil">Entrar</a>
       </div>
     </header>
 
@@ -52,14 +52,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <h1>Sua Estante Virtual<br />Organizada<br />do seu jeito!</h1>
+          <i
+            ><h1>Sua Estante Virtual<br />Organizada<br />do seu jeito!</h1></i
+          >
           <p>
             Organize seus livros, acompanhe seu progresso e descubra novas
             histórias em um só lugar.
           </p>
           <div class="botoes">
-            <a href="descobrir.html" class="btn btn-marrom">Explorar livros</a>
-            <a href="cadastro.html" class="btn btn-borda">Criar conta</a>
+            <a href="./pages/Descobrir.html" class="btn btn-marrom"
+              >Explorar livros</a
+            >
+            <a href="./pages/Cadastro.html" class="btn btn-borda"
+              >Criar conta</a
+            >
           </div>
         </div>
         <!-- IMAGEM 1 - HERO -->
@@ -94,19 +100,24 @@
           src="./assets/1_HOME_1/Os sete maridos de Evelyn Hugo 1.png"
           alt="Livro 2"
         />
-        <img src="img/livro3.png" alt="Coraline" />
-        <img src="img/livro4.png" alt="Livro 4" />
-        <img src="img/livro5.png" alt="Pessoas Normais" />
-        <img src="img/livro6.png" alt="Livro 6" />
+        <img src="./assets/1_HOME_1/coraline.png" alt="Coraline" />
+        <img src="./assets/1_HOME_1/estilhaça.png" alt="Livro 4" />
+        <img
+          src="./assets/1_HOME_1/10-ivros guardiões.png"
+          alt="Pessoas Normais"
+        />
+        <img
+          src="./assets/1_HOME_1/a-biblioteca-da-meia-noite-1_jpg (1200×1743) 1.png"
+          alt="Livro 6"
+        />
       </div>
     </section>
 
     <!-- MINHA ESTANTE - APENAS DEMONSTRAÇÃO VISUAL -->
     <section class="container">
-      <!-- Você vai colocar aqui o print que você fez da estante -->
       <div class="estante-demo">
         <img
-          src="img/minha-estante.png"
+          src="./assets/1_HOME_1/Demonstração · Minha Estante.png"
           alt="Prévia de como será a Minha Estante no site"
         />
       </div>
@@ -119,22 +130,26 @@
         <h2>Como funciona</h2>
         <div class="cards-4">
           <div class="card">
-            <span class="passo">Passo 1</span>
+            <span class="passo">Passo 1:</span>
+            <img src="./assets/1_HOME_1/icon user 1.png" alt="Cadastrar" class="icone-img"/>
             <h4>CADASTRAR</h4>
             <p>Crie sua conta e comece sua jornada literária</p>
           </div>
           <div class="card">
-            <span class="passo">Passo 2</span>
+            <span class="passo">Passo 2:</span>
+            <img src="./assets/1_HOME_1/icon estrela 1.png" alt="Avaliar" class="icone-img">
             <h4>AVALIAR</h4>
             <p>Deixe nota e avaliação para seus livros lidos</p>
           </div>
           <div class="card">
-            <span class="passo">Passo 3</span>
+            <span class="passo">Passo 3:</span>
+            <img src="./assets/1_HOME_1/icon pasta 1.png" alt="Organizar" class="icone-img">
             <h4>ORGANIZAR</h4>
             <p>Classifique e organize sua estante como quiser</p>
           </div>
           <div class="card">
-            <span class="passo">Passo 4</span>
+            <span class="passo">Passo 4:</span>
+            <img src="./assets/1_HOME_1/iconComunidade.png" alt="comunidade" class="icone-img2">
             <h4>COMUNIDADE</h4>
             <p>Conecte-se com a Comunidade e interaja com os demais leitores</p>
           </div>
@@ -149,12 +164,12 @@
           <h2>SOBRE NÓS</h2>
           <!-- IMAGEM 8 - SOBRE NÓS -->
           <img
-            src="img/laptop-livro.png"
+            src="./assets/1_HOME_1/SobreNos.png"
             alt="Livro saindo do laptop"
             class="img-sobre"
           />
         </div>
-        <div>
+        <div class="sobrepar">
           <p>
             Construímos junto com você uma biblioteca digital repleta de grandes
             clássicos da literatura, para que suas histórias favoritas estejam
@@ -177,7 +192,7 @@
           >
         </div>
         <!-- IMAGEM 9 - CTA -->
-        <img src="img/cta.png" alt="Livro aberto" class="img-cta" />
+        <img src="./assets/1_HOME_1/FaçaParte.png" alt="Livro aberto" class="img-cta" />
       </div>
     </section>
 
@@ -219,37 +234,51 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
-      <div class="container">
-        <div class="footer-top">
-          <strong>LPF - Livros para o Futuro</strong>
-          <span>Facebook | Instagram | WhatsApp</span>
-        </div>
-        <hr />
-        <div class="footer-cols">
-          <div>
-            <h5>Contatos:</h5>
-            <p>WhatsApp: +55 1140028922</p>
-            <p>LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
-          </div>
-          <div>
-            <h5>Central de Ajuda para associados</h5>
-            <p>Termos de uso, serviço e política de privacidade e segurança</p>
-            <p>Políticas de uso e práticas</p>
-            <p>
-              Desde 2025 © LPF - Livros para o Futuro - CNPJ 45.740.175/0001-73
-            </p>
-          </div>
-          <div>
-            <h5>Links rápidos:</h5>
-            <p><a href="index.html">Início</a></p>
-            <p><a href="estante.html">Minha Estante</a></p>
-            <p><a href="planos.html">Planos</a></p>
-          </div>
-        </div>
+   <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/1_HOME_1/Logo.png" alt="" />
+
+        <strong>LPF - Livros para o Futuro</strong>
       </div>
-    </footer>
-    <script src="./menu-lpf.js"></script>
+
+      <div class="footer-social">
+        <img
+          src="../assets/1_HOME_1/redes.png"
+          alt="Facebook, YouTube e Instagram"
+        />
+      </div>
+    </div>
+
+    <div class="footer-info">
+      <div class="footer-column">
+        <h3>Contatos:</h3>
+        <p>WhatsApp: +55 1140228922</p>
+        <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+        <p>SAC: 1140028922</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Central de ajuda para associados:</h3>
+        <p>Termos de serviço e política de privacidade</p>
+        <p>Políticas de cookies</p>
+        <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Suporte:</h3>
+        <p>SAC: 1140028922</p>
+        <p>WhatsApp: +55 1140228922</p>
+        <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 LPF - Livros para o Futuro</p>
+    </div>
+  </div>
+</footer>
+    <script src="./js/menu-lpf.js"></script>
   </body>
 </html>
