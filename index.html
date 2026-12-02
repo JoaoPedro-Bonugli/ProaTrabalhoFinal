@@ -1,72 +1,255 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L.P.F - Livros para o Futuro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="pagina-lpf">
+    <!-- HEADER -->
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a href="./index.html" class="logo">
+          <img
+            src="./assets/1_HOME_1/Logo.png"
+            alt="Logo dos Livros para o Futuro"
+          />
+          <span>L.P.F</span>
+        </a>
+        <!--botão MENU HAMBURGUER-->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="botaoMenu"
+          aria-label="Abrir menu de navegação"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Bookmory</title>
-</head>
+        <!--nav principal-->
+        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+          <a href="./index.html">Início</a>
 
-<header class="header">
-    <section>
-        <div><img src="assets/1_HOME_1/Logo.png" alt="Logo"></div>
-        <h1>Clube do livro</h1>
+          <a href="MinhaEstante.html"> Minha Estante </a>
 
-        <nav class="navbar">
-            <a href="index.html">Início</a>
-            <a href="pages/MinhaEstante.html">Minha Estante</a>
-            <a href="pages/Descobrir.html">Descobrir</a>
-            <a href="pages/Comunidade.html">Comunidade</a>
-            <a href="pages/Entrar.html" class="btn">Entrar</a>
+          <a href="Descobrir.html"> Descobrir </a>
+
+          <a href="Comunidade.html"> Comunidade </a>
+
+          <a href="planosdefidelidade.html"> Planos </a>
         </nav>
 
-    </section>
-</header>
+        <a href="Entrar.html" class="perfil">Entrar</a>
+      </div>
+    </header>
 
-<body>
-    <section class="firstDiv">
-        <div class="hero-content">
-            <h2>Sua Estante Virtual<br>Organizada<br>do seu jeito!</h2>
-            <p>Organize seus livros, acompanhe seu progresso e descubra novas histórias em um só lugar.</p>
-            <div class="hero-actions">
-                <a class="btn2" href="pages/Descobrir.html">Explorar Livros</a>
-                <a class="btn3" href="pages/Cadastro.html">Criar conta</a>
-            </div>
-        </div>
-
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-            <img src="assets/1_HOME_1/biblioteca.png" class="imglivro" alt="Livros">
+          <h1>Sua Estante Virtual<br />Organizada<br />do seu jeito!</h1>
+          <p>
+            Organize seus livros, acompanhe seu progresso e descubra novas
+            histórias em um só lugar.
+          </p>
+          <div class="botoes">
+            <a href="descobrir.html" class="btn btn-marrom">Explorar livros</a>
+            <a href="cadastro.html" class="btn btn-borda">Criar conta</a>
+          </div>
         </div>
-    </section>
-    <h6>Acompanhe suas leituras, registre notas, organize sua biblioteca pessoal e conecte-se com outros leitores.</h6>
-
-    <section>
-        <div class="box">
-            <div class="cadastrar">
-                <h5>passo 1:</h5>
-                <img src="assets/1_HOME_1/icon user 1.png" alt="user">
-                <h3>CADASTRAR</h3>
-                <p>Crie sua conta e comece sua jornada literária</h6>
-            </div>
-
-            <div class="avaliar">
-                <h5>passo 2:</h5>
-                <img src="assets/1_HOME_1/icon estrela 1.png" alt="user">
-                <h3>CADASTRAR</h3>
-                <p>Crie sua conta e comece sua jornada literária</p>
-                </div>
-
-            <div class="organizar">
-                <h5>passo 3:</h5>
-                <img src="assets/1_HOME_1/icon pasta 1.png" alt="user">
-                <h3>CADASTRAR</h3>
-                <p>Crie sua conta e comece sua jornada literária</p>
-            </div>
+        <!-- IMAGEM 1 - HERO -->
+        <div class="img-placeholder">
+          <img src="./assets/1_HOME_1/biblioteca.png" alt="Biblioteca" />
         </div>
+      </div>
     </section>
 
+    <!-- SUA LEITURA / SUA HISTÓRIA -->
+    <section class="container centro">
+      <div class="recursos">
+        <span>Sua leitura</span>
+        <span>Sua história</span>
+        <span>Sua biblioteca</span>
+      </div>
+      <p class="subtitulo">
+        Acompanhe suas leituras, registre notas, organize sua biblioteca pessoal
+        e conecte-se com outros leitores.
+      </p>
+    </section>
 
-</body>
+    <!-- LIVROS EM DESTAQUE -->
+    <section class="container">
+      <div class="livros">
+        <!-- IMAGENS 2 A 7 - CAPAS -->
+        <img
+          src="assets/1_HOME_1/A Hipótese do Amor – Ali Hazelwood 1.png"
+          alt="A Hipótese do Amor"
+        />
+        <img
+          src="./assets/1_HOME_1/Os sete maridos de Evelyn Hugo 1.png"
+          alt="Livro 2"
+        />
+        <img src="img/livro3.png" alt="Coraline" />
+        <img src="img/livro4.png" alt="Livro 4" />
+        <img src="img/livro5.png" alt="Pessoas Normais" />
+        <img src="img/livro6.png" alt="Livro 6" />
+      </div>
+    </section>
 
+    <!-- MINHA ESTANTE - APENAS DEMONSTRAÇÃO VISUAL -->
+    <section class="container">
+      <!-- Você vai colocar aqui o print que você fez da estante -->
+      <div class="estante-demo">
+        <img
+          src="img/minha-estante.png"
+          alt="Prévia de como será a Minha Estante no site"
+        />
+      </div>
+      <!-- FIM DA DEMONSTRAÇÃO -->
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="bege">
+      <div class="container">
+        <h2>Como funciona</h2>
+        <div class="cards-4">
+          <div class="card">
+            <span class="passo">Passo 1</span>
+            <h4>CADASTRAR</h4>
+            <p>Crie sua conta e comece sua jornada literária</p>
+          </div>
+          <div class="card">
+            <span class="passo">Passo 2</span>
+            <h4>AVALIAR</h4>
+            <p>Deixe nota e avaliação para seus livros lidos</p>
+          </div>
+          <div class="card">
+            <span class="passo">Passo 3</span>
+            <h4>ORGANIZAR</h4>
+            <p>Classifique e organize sua estante como quiser</p>
+          </div>
+          <div class="card">
+            <span class="passo">Passo 4</span>
+            <h4>COMUNIDADE</h4>
+            <p>Conecte-se com a Comunidade e interaja com os demais leitores</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section class="bege-escuro">
+      <div class="container sobre-grid">
+        <div class="sobre-esq">
+          <h2>SOBRE NÓS</h2>
+          <!-- IMAGEM 8 - SOBRE NÓS -->
+          <img
+            src="img/laptop-livro.png"
+            alt="Livro saindo do laptop"
+            class="img-sobre"
+          />
+        </div>
+        <div>
+          <p>
+            Construímos junto com você uma biblioteca digital repleta de grandes
+            clássicos da literatura, para que suas histórias favoritas estejam
+            sempre ao seu alcance e seu legado literário possa atravessar
+            gerações. E inspirar a criação da sua própria obra!
+          </p>
+          <a href="cadastro.html" class="btn btn-marrom">Faça Parte</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="container">
+      <div class="cta">
+        <div>
+          <h2>Sua próxima história começa aqui.</h2>
+          <p>Faça parte da LPF - Livros para o Futuro!</p>
+          <a href="cadastro.html" class="btn btn-branco"
+            >Cadastre-se gratuitamente</a
+          >
+        </div>
+        <!-- IMAGEM 9 - CTA -->
+        <img src="img/cta.png" alt="Livro aberto" class="img-cta" />
+      </div>
+    </section>
+
+    <!-- FIDELIDADE -->
+    <section class="bege">
+      <div class="container centro">
+        <h2>Quanto mais tempo juntos, mais vantagens</h2>
+        <p>
+          No plano Semestral, cada semestre completo libera novos cupons de
+          fidelidade.
+        </p>
+
+        <div class="cards-3">
+          <div class="card-bege">
+            <h4>6 meses</h4>
+            <strong>Seu primeiro cupom</strong>
+            <p>O início das suas recompensas.</p>
+          </div>
+          <div class="card-bege">
+            <h4>12 meses</h4>
+            <strong>Um novo nível de cupons</strong>
+            <p>Benefícios para quem continua.</p>
+          </div>
+          <div class="card-bege">
+            <h4>18 meses ou mais</h4>
+            <strong>Sua fidelidade vale mais</strong>
+            <p>Novos cupons a cada semestre.</p>
+          </div>
+        </div>
+
+        <p class="pequeno">
+          Os benefícios evoluem conforme seu tempo de assinatura. Confira as
+          condições e a validade de cada cupom.
+        </p>
+        <a href="planos.html" class="btn btn-marrom btn-largo"
+          >Acesse nosso Plano</a
+        >
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <strong>LPF - Livros para o Futuro</strong>
+          <span>Facebook | Instagram | WhatsApp</span>
+        </div>
+        <hr />
+        <div class="footer-cols">
+          <div>
+            <h5>Contatos:</h5>
+            <p>WhatsApp: +55 1140028922</p>
+            <p>LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1140028922</p>
+          </div>
+          <div>
+            <h5>Central de Ajuda para associados</h5>
+            <p>Termos de uso, serviço e política de privacidade e segurança</p>
+            <p>Políticas de uso e práticas</p>
+            <p>
+              Desde 2025 © LPF - Livros para o Futuro - CNPJ 45.740.175/0001-73
+            </p>
+          </div>
+          <div>
+            <h5>Links rápidos:</h5>
+            <p><a href="index.html">Início</a></p>
+            <p><a href="estante.html">Minha Estante</a></p>
+            <p><a href="planos.html">Planos</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="./menu-lpf.js"></script>
+  </body>
 </html>
