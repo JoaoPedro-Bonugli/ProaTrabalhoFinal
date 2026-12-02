@@ -67,3 +67,20 @@ linksMenu.forEach(function(link) {
     link.setAttribute("aria-current", "page");
   }
 });
+
+
+// HEADER - ESCONDE DESCENDO / APARECE SUBINDO
+let ultimaPosicao = window.scrollY;
+const header = document.querySelector('.cabecalho');
+
+window.addEventListener('scroll', () => {
+  const posicaoAtual = window.scrollY;
+
+  if (posicaoAtual > ultimaPosicao && posicaoAtual > 100) {
+    header.classList.add('escondido');
+  } else {
+    header.classList.remove('escondido');
+  }
+
+  ultimaPosicao = posicaoAtual;
+});
