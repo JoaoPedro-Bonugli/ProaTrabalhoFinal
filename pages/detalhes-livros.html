@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalhes do Livro - L.P.F</title>
+  <link rel="stylesheet" href="../css/detalhe-livros.css" />
+</head>
+<body class="pagina-lpf">
+  <!-- SEU HEADER AQUI -->
+
+  <main class="detalhes-pagina">
+    <div class="container">
+      <a href="#" class="voltar">← Voltar à minha estante</a>
+      <p class="breadcrumb">SUA ESTANTE / DETALHES DO LIVRO</p>
+
+      <div class="detalhes-grid">
+        <!-- ESQUERDA -->
+        <aside class="card-livro">
+          <div class="livro-topo">
+            <!-- TROCAR IMAGEM AQUI -->
+            <img src="" alt="Capa do livro" class="capa-livro" />
+            <div>
+              <span class="tag-genero">GÊNERO</span>
+              <h1>Título do Livro</h1>
+              <p>Autor</p>
+              <p>Categoria</p>
+              <p>320 páginas<br />8 capítulos</p>
+            </div>
+          </div>
+
+          <hr />
+          <div class="leitura-topo">
+            <h3>Sua leitura</h3>
+            <span class="badge">Em leitura</span>
+          </div>
+          <div class="progresso-texto">
+            <span>Página <b id="paginaAtualLabel">15</b> de 320</span>
+            <span><b id="porcentagemLabel">5%</b></span>
+          </div>
+          <div class="barra"><div class="barra-preenchida" id="barraProgresso"></div></div>
+
+          <button class="btn btn-marrom btn-bloco" id="btnContinuar">Continuar leitura</button>
+          <button class="btn btn-marrom btn-bloco" id="btnBaixar">Baixar Livro</button>
+
+          <hr />
+          <h3>Detalhes do arquivo</h3>
+          <div class="linha-detalhe"><span>Arquivo EPUB/PDF</span><span>1,08 MB</span></div>
+
+          <hr />
+          <h3>Marcadores</h3>
+          <div id="listaMarcadores">
+            <div class="marcador"><small>PÁGINA 15</small><p>Seu marcador aqui.</p></div>
+          </div>
+          <button class="btn-link" id="btnAddMarcador">+ Adicionar marcador</button>
+
+          <hr />
+          <h3>Anotações</h3>
+          <textarea id="inputAnotacao" placeholder="Escreva sua anotação..."></textarea>
+          <button class="btn btn-borda btn-bloco" id="btnSalvarAnotacao">Salvar anotação</button>
+          <div id="listaAnotacoes"></div>
+        </aside>
+
+        <!-- DIREITA - LEITOR -->
+        <section class="card-leitor" id="areaLeitor">
+          <div class="leitor-topo">
+            <div><small>PRÉVIA DO LIVRO</small><h2>Capítulo 1</h2></div>
+            <div class="controles-fonte">
+              <button id="btnDiminuir">A-</button>
+              <button id="btnAumentar">A+</button>
+              <button id="btnAjustes">Ajustes</button>
+            </div>
+          </div>
+
+          <div class="painel-ajustes" id="painelAjustes" hidden>
+            <label><input type="radio" name="tema" value="claro" checked /> Claro</label>
+            <label><input type="radio" name="tema" value="escuro" /> Escuro</label>
+            <label><input type="radio" name="tema" value="sepia" /> Sépia</label>
+          </div>
+
+          <article class="texto-livro" id="textoLivro">
+            <h3>Título do capítulo</h3>
+            <p>Texto da prévia do livro vai aqui. Você edita depois.</p>
+            <p>Segundo parágrafo aqui.</p>
+          </article>
+
+          <div class="leitor-rodape">
+            <button class="btn-link" id="btnSalvarPagina">🔖 Salvar página</button>
+            <div class="paginacao">
+              <button id="btnAnterior">←</button>
+              <span><b id="paginaRodape">15</b> de 320</span>
+              <button id="btnProximo">→</button>
+            </div>
+            <button class="btn-link" id="btnTelaCheia">⛶ Tela cheia</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- AVALIAÇÃO + COMENTÁRIOS -->
+      <section class="conversa">
+        <h2>Uma boa leitura continua na conversa.</h2>
+        <p>Avalie o livro e compartilhe com a comunidade.</p>
+        <div class="conversa-grid">
+          <div class="card-avaliacao">
+            <h3>⭐ Avaliações</h3>
+            <div class="estrelas" id="estrelas">
+              <button data-nota="1">☆</button><button data-nota="2">☆</button><button data-nota="3">☆</button><button data-nota="4">☆</button><button data-nota="5">☆</button>
+            </div>
+            <strong id="textoAvaliacao">Ainda sem avaliações</strong>
+            <button class="btn btn-bege btn-bloco" id="btnAvaliar">Avaliar livro</button>
+          </div>
+          <div class="card-comentarios">
+            <h3>💬 Comentários</h3>
+            <div id="listaComentarios"></div>
+            <input type="text" id="inputComentario" placeholder="O que você achou da leitura?" />
+            <div class="comentario-rodape">
+              <small>Evite spoilers.</small>
+              <button class="btn btn-marrom" id="btnPublicar">Publicar comentário</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SEU FOOTER AQUI -->
+  <script src="../js/detalhes-livros.js"></script>
+</body>
+</html>

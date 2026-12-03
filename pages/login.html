@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../css/login.css"/>
+    <title>Livros Para o Futuro - Login</title>
+    <link rel="stylesheet" href="../css/login-gaby.css"/>
   </head>
 
   <body class="pagina-lpf">
@@ -48,7 +48,49 @@
       </div>
     </header>
 
-    <main>"conteudo principal da página"</main>
+  <main class="main-container">
+    <section class="login-section">
+      <form id="form-login" class="form-login">
+        <img src="../imagens home/Logo-login 1.png" alt="Logo-login" class="login-logo">
+        <h1 class="login-title">Bem-vindo!</h1>
+
+        <!-- CAMPO USUÁRIO -->
+         <div class="texto-email">
+          <h2>Email ou login</h2>
+         </div>
+        <div class="input-box">
+          <input type="text" placeholder="seuemail@exemplo.com/Login" id="email" class="input-field" required>
+          <i class="bx bxs-user input-icon"></i>
+        </div>
+
+        <!-- CAMPO SENHA -->
+         <div class="texto-senha">
+          <h2>Senha</h2>
+        </div>
+        <div class="input-box">
+          <input type="password" placeholder="Senha" id="senha" class="input-field" required>
+          <i class="bx bxs-lock-alt input-icon" id="tsenha" style="cursor: pointer;"></i>
+        </div>
+
+        <!-- OPÇÕES LEMBRAR ME E ESQUECI A SENHA -->
+        <div class="relembre-me">
+          <label class="checkbox-label">
+            <input type="checkbox" id="lembrar">
+            Lembrar senha
+          </label>
+          <a href="#" class="forgot-link">Esqueci a senha</a>
+        </div>
+
+        <!-- BOTÃO LOGIN -->
+        <button type="submit" class="btn-login" id="btn-login">Login</button>
+
+        <!-- REGISTRO -->
+        <div class="link-registro">
+          <p>Não tem uma conta? <a href="#" class="register-link">Cadastre-se</a></p>
+        </div>
+      </form>
+    </section>
+  </main>
     <footer>cabecalho final da página</footer>
 
     <script src="../js/menu-lpf.js" defer></script>

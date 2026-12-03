@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lendo - L.P.F</title>
+  <link rel="stylesheet" href="../css/leitura.css" />
+</head>
+<body class="pagina-lpf">
+  <!-- SEU HEADER AQUI -->
+
+  <main class="leitura-pagina">
+    <div class="container">
+
+      <!-- TOPO DA LEITURA -->
+      <a href="./MinhaEstante.html" class="voltar">← Voltar</a>
+
+      <div class="leitura-topo">
+        <div>
+          <p class="breadcrumb">LENDO AGORA</p>
+          <h1 id="tituloLivro">Título do Livro</h1>
+          <p class="autor">Autor do Livro • Capítulo <span id="capituloAtualLabel">1</span></p>
+        </div>
+        <div class="acoes-topo">
+          <button id="btnMarcadorTopo">🔖 Salvar página</button>
+          <button id="btnTelaCheia">⛶ Tela cheia</button>
+        </div>
+      </div>
+
+      <!-- BARRA DE PROGRESSO -->
+      <div class="progresso-linha">
+        <span>Página <b id="paginaLabel">15</b> de 320</span>
+        <div class="barra"><div class="preenchida" id="barraProgresso"></div></div>
+        <span><b id="porcentagemLabel">5%</b></span>
+      </div>
+
+      <div class="leitura-grid">
+        <!-- LATERAL - CAPÍTULOS -->
+        <aside class="sumario">
+          <h3>Capítulos</h3>
+          <ul id="listaCapitulos">
+            <li><button class="cap-btn ativo" data-cap="1">Capítulo 1</button></li>
+            <li><button class="cap-btn" data-cap="2">Capítulo 2</button></li>
+            <li><button class="cap-btn" data-cap="3">Capítulo 3</button></li>
+            <li><button class="cap-btn" data-cap="4">Capítulo 4</button></li>
+          </ul>
+
+          <hr />
+          <h3>Marcadores</h3>
+          <div id="listaMarcadores">
+            <div class="marcador"><small>PÁGINA 15</small><p>Seu marcador aqui.</p></div>
+          </div>
+        </aside>
+
+        <!-- MEIO - TEXTO -->
+        <section class="area-leitura" id="areaLeitura">
+          <div class="controles">
+            <div>
+              <button id="btnDiminuir">A-</button>
+              <button id="btnAumentar">A+</button>
+            </div>
+            <div>
+              <button class="tema-btn" data-tema="claro">Claro</button>
+              <button class="tema-btn" data-tema="sepia">Sépia</button>
+              <button class="tema-btn" data-tema="escuro">Escuro</button>
+            </div>
+          </div>
+
+          <article class="texto-livro" id="textoLivro">
+            <h2 id="tituloCapitulo">Capítulo 1</h2>
+            <p>Texto do livro vai aqui. Depois você cola o texto real de cada capítulo.</p>
+            <p>Segundo parágrafo aqui.</p>
+            <p>Terceiro parágrafo aqui.</p>
+          </article>
+
+          <div class="navegacao">
+            <button id="btnAnterior">← Página anterior</button>
+            <span><b id="paginaRodape">15</b> de 320</span>
+            <button id="btnProximo">Próxima página →</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- EMBAIXO - DEPOIS DE LER -->
+      <section class="depois-leitura">
+        <h2>Gostou da leitura?</h2>
+        <p>Continue explorando ou volte para sua estante.</p>
+        <div class="botoes-depois">
+          <a href="./MinhaEstante.html" class="btn btn-borda">Voltar para Minha Estante</a>
+          <a href="./Descobrir.html" class="btn btn-marrom">Descobrir outros livros</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- SEU FOOTER AQUI -->
+  <script src="../js/leitura.js"></script>
+</body>
+</html>

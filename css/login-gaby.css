@@ -5,6 +5,16 @@
   box-sizing: border-box;
   font-family:  'Segoe UI', Arial, sans-serif;
 }
+
+:root { 
+   --marrom-escuro: #5d3a29;; 
+   --marrom-medio: #5c3a21; 
+   --bege-fundo: #fdf6ec;
+   --bege-input: #e6d7c3; 
+   --texto-escuro: #3e2a20; 
+   --branco: #ffffff;
+}
+
 body {
   background: #fdf3e7;
   color: #333;
@@ -282,3 +292,135 @@ body {
 
 /*===============================================================*/
 /*daqui pra baixo seu conteúdo da main, corpo da página de login*/
+
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 40px 10px;
+   }
+
+   .login-section {
+    width: 100%;
+    max-width: 400px;
+   }
+
+   .form-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+   }
+   
+   .login-logo {
+    width: 500px;
+    height: auto;
+    margin-bottom: 15px;
+   }
+
+   .login-section {
+    color: var(--marrom-escuro);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+   }
+
+   .input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+   }
+
+   .input-field {
+    width: 100%;
+    padding: 14px 100px 14px 100px;
+    background-color: var(--bege-input);
+    border: 1px solid #5D3A29;
+    border-radius: 10px;
+    outline: none;
+    font-size: 1rem;
+    color: var(--texto-escuro);
+    transition: border-color 0.3s;
+    box-shadow: 0.3s;
+   }
+
+   .input-field::placeholder{
+    color: var(--texto-escuro);
+   }
+
+   .input-field:focus {
+    border-color: var(--marrom-escuro);
+    box-shadow: 0 0 5px rgb(60 36 21 / 00.3s);
+   }
+
+   .input-icon {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translate(-50%);
+    font-size: 1.25rem;
+    color: var(--marrom-medio);
+   }
+
+   .relembre-me {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: o.5rem;
+    margin-bottom: 25px;
+    color: var(--marrom-medio);
+   }
+
+   .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+   }
+
+   .checkbox-input {
+    cursor: pointer;
+    accent-color: var(--marrom-escuro);
+   }
+
+   .forgot-link {
+    color: var(--marrom-medio);
+    font-weight: 500;
+    transition: color 0.3s;
+   }
+
+   .btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--marrom-escuro);
+    color: var(--bege-fundo);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-bottom: 20px;
+   }
+
+   .btn-login:hover {
+    background-color: var(--marrom-medio);
+    transform: translateY(-2px);
+   }
+
+   .link-registro p { 
+    font-size: 0.95rem; 
+    color: var(--texto-escuro); 
+  }
+
+   .register-link { 
+    color: var(--marrom-escuro); 
+    font-weight: bold; 
+  }
+  .register-link:hover { 
+    text-decoration: underline; 
+  }
+
