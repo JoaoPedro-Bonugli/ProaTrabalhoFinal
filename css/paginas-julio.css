@@ -2512,3 +2512,66 @@
     transform: translateY(-8px) rotate(-45deg);
   }
 }
+
+
+/* ==========================================
+   ANIMAÇÃO AUTOMÁTICA DO HEADER
+========================================== */
+
+/* 1. HEADER FIXO - DESCOBRIR + LPF + OUTRAS PÁGINAS */
+.pagina-descobrir .cabecalho,
+.pagina-lpf .cabecalho,
+.pagina-apresentacao .cabecalho,
+.pagina-estante .cabecalho,
+.pagina-adicionar .cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transform: translateY(0);
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+/* 2. HEADER ESCONDIDO - é essa classe que seu JS adiciona quando desce */
+/* Coloquei todas as variações pra garantir que funcione com seu JS */
+.pagina-descobrir .cabecalho.cabecalho-escondido,
+.pagina-lpf .cabecalho.cabecalho-escondido,
+.pagina-apresentacao .cabecalho.cabecalho-escondido,
+.pagina-estante .cabecalho.cabecalho-escondido,
+.pagina-adicionar .cabecalho.cabecalho-escondido,
+.pagina-descobrir .cabecalho.header-hidden,
+.pagina-lpf .cabecalho.header-hidden,
+.pagina-descobrir .cabecalho.escondido,
+.pagina-lpf .cabecalho.escondido,
+.pagina-descobrir .cabecalho.cabecalho--oculto,
+.pagina-lpf .cabecalho.cabecalho--oculto {
+  transform: translateY(-100%);
+}
+
+/* 3. COMPENSAÇÃO - pra o conteúdo não ficar embaixo do header fixo */
+.pagina-descobrir {
+  padding-top: 90px;
+}
+
+.pagina-lpf {
+  padding-top: 90px;
+}
+
+.pagina-apresentacao,
+.pagina-estante,
+.pagina-adicionar {
+  padding-top: 90px;
+}
+
+/* 4. ACESSIBILIDADE - se a pessoa desativa animação, não anima */
+@media (prefers-reduced-motion: reduce) {
+  .pagina-descobrir .cabecalho,
+  .pagina-lpf .cabecalho,
+  .pagina-apresentacao .cabecalho,
+  .pagina-estante .cabecalho,
+  .pagina-adicionar .cabecalho {
+    transition: none;
+  }
+}
