@@ -2513,6 +2513,68 @@
   }
 }
 
+/* FOOTER RESPONSIVO */
+
+@media (max-width: 768px) {
+  .pagina-descobrir .footer {
+    padding: 35px 20px 20px;
+  }
+
+  .pagina-descobrir .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 25px;
+  }
+
+  .pagina-descobrir .footer-social {
+    justify-content: flex-start;
+  }
+
+  .pagina-descobrir .footer-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+  }
+
+  .pagina-descobrir .footer-column h3 {
+    margin-bottom: 10px;
+  }
+
+  .pagina-descobrir .footer-column p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina-descobrir .footer {
+    padding: 30px 16px 18px;
+  }
+
+  .pagina-descobrir .footer-brand {
+    gap: 10px;
+  }
+
+  .pagina-descobrir .footer-brand img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pagina-descobrir .footer-brand strong {
+    font-size: 15px;
+  }
+
+  .pagina-descobrir .footer-social img {
+    width: 120px;
+  }
+
+  .pagina-descobrir .footer-bottom p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
+
 
 /* ==========================================
    ANIMAÇÃO AUTOMÁTICA DO HEADER
