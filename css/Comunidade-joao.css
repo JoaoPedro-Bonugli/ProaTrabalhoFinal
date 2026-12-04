@@ -6,6 +6,8 @@
   --cor-comunidade-borda: #c9ad98;
   --cor-comunidade-acao: #b99580;
 
+  margin: 0;
+  padding-top: 0;
   min-height: 100vh;
   /* background-color: #fdf3e7; */
   color: #333;;
@@ -32,7 +34,7 @@ body{
 /*botão*/
 
 .pagina-comunidade .perfil {
-   display: inline-flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 160px;
@@ -262,10 +264,6 @@ body{
 .pagina-comunidade .lista-comentados span {
   color: #78675c;
   font-size: 12px;
-}
-
-.pagina-comunidade .footer {
-  border-radius: 40px 40px 0 0;
 }
 
 @media (max-width: 768px) {
