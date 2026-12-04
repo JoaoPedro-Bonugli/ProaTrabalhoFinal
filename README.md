@@ -79,7 +79,7 @@ Special thank you for all people that contributed for this project.
 <table>
   <tr>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/Devcamisvic">
        <br>
         <sub>
           <b>Camila Oliveira</b>
@@ -87,7 +87,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/Gabrielly-SC">
        <br>
         <sub>
           <b>Gabrielly Silva</b>
@@ -95,7 +95,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/JoaoPedro-Bonugli">
     <br>
         <sub>
           <b>João Pedro</b>
@@ -103,7 +103,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/Dev-JulioCesar">
        <br>
         <sub>
           <b>Júlio César</b>
@@ -111,7 +111,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/Kaikymitzel">
        <br>
         <sub>
           <b>Kaiky</b>
@@ -119,7 +119,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+      <a href="https://github.com/MatheusOmar">
        <br>
         <sub>
           <b>Matheus</b>
