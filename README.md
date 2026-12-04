@@ -1,6 +1,10 @@
 <h1 align="center" style="font-weight: bold;">Livros Para o Futuro📚 </h1>
 
 <p align="center">
+<img width="217" height="218" alt="Design sem nome (3)" src="https://github.com/user-attachments/assets/f883e63d-0344-4d1a-9973-d947398aeb2c" />
+</p>
+
+<p align="center">
  <a href="#tech">Technologies</a> • 
  <a href="#started">Getting Started</a> • 
   <a href="#colab">Collaborators</a> •
@@ -12,7 +16,7 @@
 </p>
 
 <p align="center">
-     <a href="PROJECT__URL">📱 Visit this Project</a>
+     <a href="https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html">📱 Visit this Project</a>
 </p>
 
 <h2 id="layout">🎨 Layout</h2>
