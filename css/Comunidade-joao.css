@@ -203,10 +203,80 @@ body{
   background: #a77e68;
 }
 
+.pagina-comunidade .atividade-acoes .botao-curtir[aria-pressed='true'] {
+  background: var(--cor-comunidade-marrom);
+  color: #fffaf2;
+}
+
+.pagina-comunidade .comentarios {
+  padding: 14px 18px 16px;
+  border-top: 1px solid #e8d9ca;
+}
+
+.pagina-comunidade .comentario-form {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pagina-comunidade .comentario-form label {
+  color: var(--cor-comunidade-texto);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pagina-comunidade .comentario-form textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 10px;
+  border: 1px solid var(--cor-comunidade-borda);
+  border-radius: 8px;
+  background: #fffaf2;
+  color: var(--cor-comunidade-texto);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.pagina-comunidade .comentario-form button {
+  justify-self: start;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-comunidade-marrom);
+  color: #fffaf2;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pagina-comunidade .comentario-form button:hover {
+  background: #744c39;
+}
+
+.pagina-comunidade .comentarios-lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-comunidade .comentarios-lista li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fbf3e8;
+  color: var(--cor-comunidade-texto);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
 .pagina-comunidade .atividade-acoes button:focus-visible,
 .pagina-comunidade .perfil:focus-visible,
 .pagina-comunidade .menu a:focus-visible,
-.pagina-comunidade .menu-toggle:focus-visible {
+.pagina-comunidade .menu-toggle:focus-visible,
+.pagina-comunidade .comentario-form textarea:focus-visible,
+.pagina-comunidade .comentario-form button:focus-visible {
   outline: 3px solid #8a5c43;
   outline-offset: 3px;
 }
@@ -408,6 +478,10 @@ body{
   }
 
   .pagina-comunidade .atividade-conteudo {
+    padding: 12px;
+  }
+
+  .pagina-comunidade .comentarios {
     padding: 12px;
   }
 

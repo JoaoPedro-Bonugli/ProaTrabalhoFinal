@@ -85,13 +85,46 @@
                 </p>
               </div>
               <div class="atividade-acoes" aria-label="Ações da avaliação">
-                <button type="button" aria-label="Curtir avaliação, 24 curtidas">
-                  <span aria-hidden="true">♡</span> 24
+                <button
+                  type="button"
+                  class="botao-curtir"
+                  aria-label="Curtir avaliação, 24 curtidas"
+                  aria-pressed="false"
+                >
+                  <span class="icone-curtir" aria-hidden="true">♡</span>
+                  <span class="contagem-curtidas">24</span>
                 </button>
-                <button type="button">☷ Comentários</button>
+                <button
+                  type="button"
+                  class="botao-comentarios"
+                  aria-controls="comentarios-post-1"
+                  aria-expanded="false"
+                >
+                  ☷ Comentários
+                  <span class="contagem-comentarios">0</span>
+                </button>
                 <button type="button">↗ Compartilhar</button>
               </div>
             </div>
+            <section
+              class="comentarios"
+              id="comentarios-post-1"
+              aria-label="Comentários da avaliação de Matheus"
+              hidden
+            >
+              <form class="comentario-form">
+                <label for="comentario-texto-1">Adicione um comentário</label>
+                <textarea
+                  id="comentario-texto-1"
+                  name="comentario"
+                  rows="3"
+                  maxlength="300"
+                  required
+                ></textarea>
+                <button type="submit">Publicar</button>
+              </form>
+              <ul class="comentarios-lista" aria-live="polite"></ul>
+            </section>
           </article>
 
           <article class="atividade-card">
@@ -118,13 +151,46 @@
                 </p>
               </div>
               <div class="atividade-acoes" aria-label="Ações da avaliação">
-                <button type="button" aria-label="Curtir avaliação, 45 curtidas">
-                  <span aria-hidden="true">♡</span> 45
+                <button
+                  type="button"
+                  class="botao-curtir"
+                  aria-label="Curtir avaliação, 45 curtidas"
+                  aria-pressed="false"
+                >
+                  <span class="icone-curtir" aria-hidden="true">♡</span>
+                  <span class="contagem-curtidas">45</span>
                 </button>
-                <button type="button">☷ Comentários</button>
+                <button
+                  type="button"
+                  class="botao-comentarios"
+                  aria-controls="comentarios-post-2"
+                  aria-expanded="false"
+                >
+                  ☷ Comentários
+                  <span class="contagem-comentarios">0</span>
+                </button>
                 <button type="button">↗ Compartilhar</button>
               </div>
             </div>
+            <section
+              class="comentarios"
+              id="comentarios-post-2"
+              aria-label="Comentários da avaliação de Samuel"
+              hidden
+            >
+              <form class="comentario-form">
+                <label for="comentario-texto-2">Adicione um comentário</label>
+                <textarea
+                  id="comentario-texto-2"
+                  name="comentario"
+                  rows="3"
+                  maxlength="300"
+                  required
+                ></textarea>
+                <button type="submit">Publicar</button>
+              </form>
+              <ul class="comentarios-lista" aria-live="polite"></ul>
+            </section>
           </article>
         </section>
 
@@ -230,5 +296,6 @@
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script src="../js/menu-lpf.js" defer></script>
+    <script src="../js/comunidade.js" defer></script>
   </body>
 </html>
