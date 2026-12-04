@@ -79,6 +79,7 @@ Special thank you for all people that contributed for this project.
 <table>
   <tr>
     <td align="center">
+     <img width="100" height="56" alt="Camila" src="https://github.com/user-attachments/assets/50a4bbe7-0b6d-46af-8c86-81ad88471945" />
       <a href="https://github.com/Devcamisvic">
        <br>
         <sub>
@@ -87,6 +88,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
+     <img width="100" height="100" alt="width_200" src="https://github.com/user-attachments/assets/a51168ac-9534-4dec-b7cf-ed3dd867c255" />
       <a href="https://github.com/Gabrielly-SC">
        <br>
         <sub>
@@ -95,6 +97,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
+     <img width="100" height="100" alt="João Pedro" src="https://github.com/user-attachments/assets/a02f267d-0595-4b3b-8dbd-5ff284e9b383" />
       <a href="https://github.com/JoaoPedro-Bonugli">
     <br>
         <sub>
@@ -103,6 +106,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
+     <img width="56" height="100" alt="Júlio César" src="https://github.com/user-attachments/assets/0ca8386f-bd77-4fde-8d7c-197c1242bf6f" />
       <a href="https://github.com/Dev-JulioCesar">
        <br>
         <sub>
@@ -111,6 +115,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
+     <img width="100" height="100" alt="Kaiky" src="https://github.com/user-attachments/assets/e1289867-285a-4baa-b160-8c878c10505d" />
       <a href="https://github.com/Kaikymitzel">
        <br>
         <sub>
@@ -119,6 +124,7 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
+     <img width="100" height="100" alt="Matheus" src="https://github.com/user-attachments/assets/4a152ebf-4a99-474d-90a4-ff48e74732ae" />
       <a href="https://github.com/MatheusOmar">
        <br>
         <sub>
