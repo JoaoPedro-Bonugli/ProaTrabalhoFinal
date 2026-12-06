@@ -1,15 +1,14 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagina de Cadastro</title>
-<link rel="stylesheet" href="../css/Cadastro.css">
-</head>
-<body class="pagina-lpf">
-
- <header class="cabecalho">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro | LPF</title>
+    <link rel="stylesheet" href="../css/layout-lpf.css" />
+    <link rel="stylesheet" href="../css/autenticacao.css" />
+  </head>
+  <body class="pagina-lpf pagina-cadastro">
+    <header class="cabecalho">
       <div class="cabecalho-conteudo">
         <a href="../index.html" class="logo">
           <img
@@ -45,39 +44,130 @@
           <a href="planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <a href="login.html" class="perfil">Entrar</a>
       </div>
     </header>
 
-<h1>Bem-vindo!</h1>
- <img class="livro2" src="../imagens home/Logo-login 1.png" alt="livrodapaginadecadastro">
-<h2></h2>
-<h3></h3>
-<hr>
-<label for="nome">Nome e sobrenome:</label>
-<input type="text" placeholder="Digite aqui seu nome e sobrenome">
-<div>
+    <!-- CONTEÚDO PRINCIPAL DO CADASTRO -->
+    <main class="cadastro-main">
+      <section class="cadastro-container" aria-labelledby="tituloCadastro">
+        <!-- ILUSTRAÇÃO E TÍTULO -->
+        <div class="cadastro-apresentacao">
+          <img
+            src="../imagens home/Logo-login 1.png"
+            alt=""
+            class="cadastro-logo"
+          />
 
+          <h1 id="tituloCadastro">Bem-vindo!</h1>
+        </div>
 
-<label for="email">E-mail:</label>
-<input type="email"  placeholder="Digite aqui seu e-mail">
-<br>
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <form id="formCadastro" class="cadastro-form">
+          <!-- NOME COMPLETO -->
+          <div class="cadastro-campo">
+            <label for="cadastroNome">Nome e sobrenome:</label>
 
+            <input
+              type="text"
+              id="cadastroNome"
+              name="nome"
+              placeholder="Digite aqui seu nome e sobrenome"
+              autocomplete="name"
+              required
+            />
+          </div>
 
-<label for="email">Confirme seu e-mail:</label>
-<input type="email"  placeholder="Digite e confirme aqui seu e-mail">
-<br>
-<label for="text">Cadastre sua senha:</label>
-<input type="password"  placeholder="Digite aqui">
+          <!-- E-MAIL -->
+          <div class="cadastro-campo">
+            <label for="cadastroEmail">E-mail:</label>
 
+            <input
+              type="email"
+              id="cadastroEmail"
+              name="email"
+              placeholder="Digite aqui seu e-mail"
+              autocomplete="email"
+              required
+            />
+          </div>
 
+          <!-- CONFIRMAÇÃO DO E-MAIL -->
+          <div class="cadastro-campo">
+            <label for="cadastroConfirmarEmail"> Confirme seu e-mail: </label>
 
+            <input
+              type="email"
+              id="cadastroConfirmarEmail"
+              name="confirmarEmail"
+              placeholder="Digite e confirme aqui seu e-mail"
+              autocomplete="off"
+              required
+            />
+          </div>
 
-<P><input type="submit" value="Criar conta"></p
+          <!-- SENHA -->
+          <div class="cadastro-campo">
+            <label for="cadastroSenha"> Cadastre sua senha: </label>
 
-<h4> Ao criar a conta você concorda com os Termos e Políticas de Privacidade</h4>
+            <div class="cadastro-senha-container">
+              <input
+                type="password"
+                id="cadastroSenha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="new-password"
+                required
+              />
 
-<!--footer-->
+              <button
+                type="button"
+                id="alternarSenhaCadastro"
+                class="cadastro-mostrar-senha"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- CRIAR CONTA -->
+          <button type="button" id="botaoCriarConta" class="cadastro-botao">
+            Criar conta
+          </button>
+
+          <!-- TERMOS -->
+          <p class="cadastro-termos">
+            Ao criar a conta você concorda com os Termos e Políticas de
+            Privacidade.
+          </p>
+
+          <!-- MENSAGENS DO FORMULÁRIO -->
+          <p
+            id="mensagemCadastro"
+            class="cadastro-mensagem"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+        </form>
+      </section>
+    </main>
+    <!--footer-->
     <footer class="footer">
       <div class="footer-container">
         <div class="footer-top">
@@ -107,7 +197,9 @@
             <h3>Central de ajuda para associados:</h3>
             <p>Termos de serviço e política de privacidade</p>
             <p>Políticas de cookies</p>
-            <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+            </p>
           </div>
 
           <div class="footer-column">
@@ -123,5 +215,7 @@
         </div>
       </div>
     </footer>
-</form>
-</body>
+
+    <script src="../js/menu-lpf.js" defer></script>
+  </body>
+</html>

@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Livros Para o Futuro - Login</title>
-    <link rel="stylesheet" href="../css/login-gaby.css"/>
+    <title>Login | LPF</title>
+    <link rel="stylesheet" href="../css/layout-lpf.css" />
+    <link rel="stylesheet" href="../css/autenticacao.css">
   </head>
 
-  <body class="pagina-lpf">
+  <body class="pagina-lpf pagina-login">
     <header class="cabecalho">
       <div class="cabecalho-conteudo">
         <a href="../index.html" class="logo">
@@ -44,54 +45,159 @@
           <a href="planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <a href="login.html" class="perfil">Entrar</a>
       </div>
     </header>
 
-  <main class="main-container">
-    <section class="login-section">
-      <form id="form-login" class="form-login">
-        <img src="../imagens home/Logo-login 1.png" alt="Logo-login" class="login-logo">
-        <h1 class="login-title">Bem-vindo!</h1>
+<!--conteudo principal-->
+<main class="auth-main">
 
-        <!-- CAMPO USUÁRIO -->
-         <div class="texto-email">
-          <h2>Email ou login</h2>
-         </div>
-        <div class="input-box">
-          <input type="text" placeholder="seuemail@exemplo.com/Login" id="email" class="input-field" required>
-          <i class="bx bxs-user input-icon"></i>
+  <section class="auth-container" aria-labelledby="tituloLogin">
+
+    <!--titulo e logo-->
+    <div class="auth-apresentacao">
+      <img
+        src="../imagens home/Logo-login 1.png"
+        alt="Ilustração de livros do LPF"
+        class="auth-logo"
+      />
+
+      <h1 id="tituloLogin">Bem-vindo!</h1>
+    </div>
+
+    <!--form-->
+    <form id="form-login" class="auth-form">
+
+      <!--email ou login-->
+      <div class="auth-campo">
+        <label for="email">Email ou Login</label>
+
+        <input
+          type="text"
+          id="email"
+          name="usuario"
+          placeholder="seuemail@exemplo.com/Login"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <!--senha-->
+      <div class="auth-campo">
+        <label for="senha">Senha</label>
+
+        <div class="auth-senha-container">
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+          />
+
+          <button
+            type="button"
+            id="alternarSenha"
+            class="auth-mostrar-senha"
+            aria-label="Mostrar senha"
+            aria-pressed="false"
+          >
+            Mostrar
+          </button>
+        </div>
+      </div>
+
+      <!--opções add-->
+      <div class="auth-opcoes">
+
+        <label class="auth-lembrar">
+          <input type="checkbox" id="lembrar">
+          Lembrar-me
+        </label>
+
+        <a href="RecuperarSenha.html">
+          Esqueci a senha
+        </a>
+
+      </div>
+
+      <!--botão LOGIN-->
+      <button
+        type="button"
+        id="btn-login"
+        class="auth-botao"
+      >
+        Login
+      </button>
+
+      <!--cadastro-->
+      <p class="auth-cadastro-link">
+        Não tem uma conta?
+        <a href="Cadastro.html">Cadastre-se</a>
+      </p>
+
+      <!--msg do sitema-->
+      <p
+        id="mensagemLogin"
+        class="auth-mensagem"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+
+    </form>
+
+  </section>
+
+</main>
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
+
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+
+          <div class="footer-social">
+            <img
+              src="../assets/1_HOME_1/redes.png"
+              alt="Facebook, YouTube e Instagram"
+            />
+          </div>
         </div>
 
-        <!-- CAMPO SENHA -->
-         <div class="texto-senha">
-          <h2>Senha</h2>
-        </div>
-        <div class="input-box">
-          <input type="password" placeholder="Senha" id="senha" class="input-field" required>
-          <i class="bx bxs-lock-alt input-icon" id="tsenha" style="cursor: pointer;"></i>
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>WhatsApp: +55 1140228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1140028922</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p>Termos de serviço e política de privacidade</p>
+            <p>Políticas de cookies</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1140028922</p>
+            <p>WhatsApp: +55 1140228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
         </div>
 
-        <!-- OPÇÕES LEMBRAR ME E ESQUECI A SENHA -->
-        <div class="relembre-me">
-          <label class="checkbox-label">
-            <input type="checkbox" id="lembrar">
-            Lembrar senha
-          </label>
-          <a href="#" class="forgot-link">Esqueci a senha</a>
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
         </div>
-
-        <!-- BOTÃO LOGIN -->
-        <button type="submit" class="btn-login" id="btn-login">Login</button>
-
-        <!-- REGISTRO -->
-        <div class="link-registro">
-          <p>Não tem uma conta? <a href="#" class="register-link">Cadastre-se</a></p>
-        </div>
-      </form>
-    </section>
-  </main>
-    <footer>cabecalho final da página</footer>
+      </div>
+    </footer>
 
     <script src="../js/menu-lpf.js" defer></script>
   </body>
