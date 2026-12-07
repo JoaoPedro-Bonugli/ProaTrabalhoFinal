@@ -22,9 +22,7 @@
 <h2 id="layout">🎨 Layout</h2>
 
 <p align="center">
-    <img src="![Uploading image.png…]()
- alt="Image Example" width="400px">
-    <img src="../.github/example.png" alt="Image Example" width="400px">
+     <img width="529" height="463" alt="Captura de tela 2026-12-02 001752" src="https://github.com/user-attachments/assets/09c598a8-e404-425e-857f-f2604ad34806" />
 </p>
 
 <h2 id="technologies">💻 Technologies</h2>
