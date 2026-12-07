@@ -1,7 +1,7 @@
 <h1 align="center" style="font-weight: bold;">Livros Para o Futuro📚 </h1>
 
 <p align="center">
-<img width="217" height="218" alt="Design sem nome (3)" src="https://github.com/user-attachments/assets/f883e63d-0344-4d1a-9973-d947398aeb2c" />
+<img width="217" height="218" alt="Layout LPF (3)" src="https://github.com/user-attachments/assets/f883e63d-0344-4d1a-9973-d947398aeb2c" />
 </p>
 
 <p align="center">
@@ -12,7 +12,9 @@
 </p>
 
 <p align="center">
-    <b>Plataforma Web Front-End de Incentivo à Leitura, Comunidade Literária e Economia Circular de Livros.</b>
+    <b>LPF (Livros para o Futuro) é uma aplicação web front-end desenvolvida para combater a queda do hábito leitor no Brasil e democratizar o acesso à literatura, funcionando como uma estante virtual intuitiva e acessível onde os leitores podem cadastrar, avaliar e organizar sua jornada de leitura em um único lugar.
+
+ Projeto desenvolvido como trabalho de conclusão do curso de Front-End realizado pelo Instituto PROA em parceria com a Serasa Experian, com foco no ensino prático de desenvolvimento Web, acessibilidade e experiência do usuário.</b>
 </p>
 
 <p align="center">
