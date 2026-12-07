@@ -61,6 +61,24 @@ Democratizar o acesso à literatura e combater a queda do hábito leitor no Bras
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="60" alt="github logo"  />
 </div>
 
+## 📁 Estrutura de Pastas do Projeto
+
+```text
+projeto-lpf/
+├── assets/
+│   ├── css/
+│   │   └── style.css          # Estilização responsiva e tema terroso (#F4ECE1)
+│   ├── js/
+│   │   └── script.js         # Lógica do DOM, validação de e-mail e LocalStorage
+│   └── img/
+│       ├── logo-lpf.png       # Logotipo oficial da aplicação
+│       ├── favicon.ico        # Ícone da aba do navegador
+│       └── screenshots/       # Telas da aplicação para o README
+├── index.html                 # Estrutura HTML5 semântica da página
+└── README.md                  # Documentação completa do repositório
+
+```
+
 <h2 id="started">🚀 Clonando o projeto</h2>
 
 <h3>Primeiro passo</h3>
