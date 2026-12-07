@@ -279,14 +279,22 @@ body {
 /* MENSAGEM DO FORMULÁRIO */
 
 .login-mensagem {
-  margin: 16px 0 0;
+  margin: 0 0 12px;
   font-size: 13px;
   line-height: 1.5;
   color: var(--texto-secundario);
+  text-align: center;
 }
 
-.login-mensagem[hidden] {
-  display: none;
+.login-mensagem:empty,
+.cadastro-alt-mensagem:empty {
+  margin: 0;
+}
+
+.login-botao:disabled,
+.cadastro-alt-botao:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* LOGIN SOCIAL */
@@ -951,12 +959,14 @@ body {
   color: #5d3a29;
 
   font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.cadastro-alt-mensagem[hidden] {
-  display: none;
+.cadastro-alt-mensagem:not(:empty) + .cadastro-alt-botao {
+  margin-top: 12px;
 }
 
 /* ==========================================
@@ -1437,9 +1447,13 @@ body {
 /* MENSAGENS */
 
 .pagina-recuperacao-alt .recuperacao-alt-mensagem {
-  margin: 18px 0 0;
+  margin: 0 0 12px;
+  color: #5d3a29;
   font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .pagina-recuperacao-alt

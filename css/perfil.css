@@ -1,0 +1,127 @@
+/* Perfil do usuário no cabeçalho LPF */
+
+.pagina-lpf .area-perfil {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Respeita o atributo hidden do HTML */
+.pagina-lpf .area-perfil[hidden],
+.pagina-lpf .menu-perfil[hidden] {
+  display: none !important;
+}
+
+/* Ícone de usuário */
+.pagina-lpf .botao-perfil {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #bda38f;
+  border-radius: 50%;
+
+  background-color: #fff7ed;
+  color: #5d3a29;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagina-lpf .botao-perfil:hover {
+  background-color: #ead7c5;
+}
+
+.pagina-lpf .botao-perfil:focus-visible {
+  outline: 2px solid #5d3a29;
+  outline-offset: 3px;
+}
+
+/* Menu suspenso */
+.pagina-lpf .menu-perfil {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 250px;
+  padding: 18px;
+
+  background-color: #fffaf5;
+  border: 1px solid #bda38f;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Título do menu */
+.pagina-lpf .menu-perfil-titulo {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5d3a29;
+}
+
+/* Nome do usuário */
+.pagina-lpf .menu-perfil-nome {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #674b3b;
+  overflow-wrap: anywhere;
+}
+
+/* Botão para encerrar sessão */
+.pagina-lpf .menu-perfil-sair {
+  width: 100%;
+  padding: 11px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #5d3a29;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagina-lpf .menu-perfil-sair:hover {
+  background-color: #794d36;
+}
+
+/* Esconde o botão Entrar quando o usuário está autenticado */
+.pagina-lpf #linkEntrar[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   ALINHAMENTO DO PERFIL - PADRÃO DA HOME
+========================================== */
+
+/* DESKTOP */
+.pagina-lpf #areaPerfil {
+  width: 160px;
+  flex: 0 0 160px;
+  margin-left: 60px;
+  justify-content: flex-start;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .pagina-lpf #areaPerfil {
+    width: 76px;
+    flex: 0 0 76px;
+    margin-left: auto;
+    justify-content: center;
+  }
+
+  .pagina-lpf #areaPerfil .botao-perfil {
+    transform: none;
+  }
+}

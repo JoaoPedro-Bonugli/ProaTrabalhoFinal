@@ -12,6 +12,7 @@ const botaoPerfil = document.getElementById("botaoPerfil");
 const menuPerfil = document.getElementById("menuPerfil");
 const nomeUsuario = document.getElementById("nomeUsuario");
 const botaoSair = document.getElementById("botaoSair");
+const conviteCadastro = document.getElementById("conviteCadastro");
 
 // Fecha o menu do perfil
 function fecharMenu() {
@@ -21,6 +22,8 @@ function fecharMenu() {
 
 // Verifica se existe uma sessão autenticada
 onAuthStateChanged(auth, (usuario) => {
+  if (conviteCadastro) conviteCadastro.hidden = Boolean(usuario);
+
   if (usuario) {
     // Usuário autenticado
     linkEntrar.hidden = true;

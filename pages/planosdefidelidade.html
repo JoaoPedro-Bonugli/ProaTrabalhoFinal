@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LPF - Livros para o Futuro</title>
-    <link rel="stylesheet" href="/css/plano.css" />
+    <link rel="stylesheet" href="../css/plano.css" />
   </head>
 
   <body class="pagina-lpf">
@@ -13,7 +13,7 @@
       <div class="cabecalho-conteudo">
         <a href="./index.html" class="logo">
           <img
-            src="/assets/1_HOME_1/Logo.png"
+            src="../assets/1_HOME_1/Logo.png"
             alt="Logo dos Livros para o Futuro"
           />
           <span>L.P.F</span>
@@ -34,18 +34,59 @@
 
         <!--nav principal-->
         <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
-          <a href="/index.html">Início</a>
+          <a href="../index.html">Início</a>
 
-          <a href="/pages/MinhaEstante.html"> Minha Estante </a>
+          <a href="./MinhaEstante.html"> Minha Estante </a>
 
-          <a href="/pages/Descobrir.html"> Descobrir </a>
+          <a href="./Descobrir.html"> Descobrir </a>
 
-          <a href="/pages/Comunidade.html"> Comunidade </a>
+          <a href="./Comunidade.html"> Comunidade </a>
 
-          <a href="/pages/planosdefidelidade.html"> Planos </a>
+          <a href="./planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="/pages/login.html" class="perfil">Entrar</a>
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Botão exibido para visitantes -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Perfil exibido para usuários autenticados -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -238,8 +279,9 @@
       </div>
     </dialog>
     <p class="interaction-status" role="status" aria-live="polite"></p>
-    <script src="/js/plano.js" defer></script>
+    <script src="../js/plano.js" defer></script>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script src="/js/menu-lpf.js"></script>
+    <script src="../js/menu-lpf.js"></script>
+    <script type="module" src="../js/perfil.js"></script>
   </body>
 </html>

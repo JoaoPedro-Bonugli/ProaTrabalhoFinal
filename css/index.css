@@ -394,6 +394,10 @@ a {
   color: #5c3a21;
   padding: 15px 45px;
 }
+#conviteCadastro[hidden] {
+  display: none;
+}
+
 .btn-borda {
   background: white;
   color: #5c3a21;

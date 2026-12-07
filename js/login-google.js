@@ -9,6 +9,7 @@ import { auth } from './firebase-config.js';
 
 // Elementos do HTML
 const botaoGoogle = document.getElementById('btnLoginGoogle');
+const botaoEntrar = document.querySelector('#formLogin button[type="submit"]');
 const mensagemLogin = document.getElementById('mensagemLogin');
 
 // Provedor Google
@@ -19,7 +20,6 @@ function mostrarMensagem(texto) {
   if (!mensagemLogin) return;
 
   mensagemLogin.textContent = texto;
-  mensagemLogin.hidden = false;
 }
 
 // Configurar botão Google
@@ -27,7 +27,9 @@ if (botaoGoogle) {
   botaoGoogle.disabled = false;
 
   botaoGoogle.addEventListener('click', async () => {
+    if (botaoEntrar.disabled) return;
     botaoGoogle.disabled = true;
+    botaoEntrar.disabled = true;
 
     mostrarMensagem('Abrindo login com Google...');
 
@@ -62,7 +64,7 @@ if (botaoGoogle) {
       }, 1800);
 
     } catch (erro) {
-      console.error('Erro no login com Google:', erro);
+      console.error('Erro no login com Google:', erro.code);
 
       if (erro.code === 'auth/popup-closed-by-user') {
         mostrarMensagem(
@@ -74,7 +76,7 @@ if (botaoGoogle) {
         );
       } else if (erro.code === 'auth/unauthorized-domain') {
         mostrarMensagem(
-          'Este domínio não está autorizado no Firebase.'
+          'O login com Google está indisponível neste endereço. Você pode entrar com e-mail e senha.'
         );
       } else {
         mostrarMensagem(
@@ -86,6 +88,7 @@ if (botaoGoogle) {
       // Só permite nova tentativa se o login não foi concluído
       if (!loginConcluido) {
         botaoGoogle.disabled = false;
+        botaoEntrar.disabled = false;
       }
     }
   });

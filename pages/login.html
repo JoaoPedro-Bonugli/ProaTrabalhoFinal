@@ -7,7 +7,7 @@
     <title>Login | LPF</title>
 
     <link rel="stylesheet" href="../css/autenticacao-alt.css" />
-    <script src="../js/login.js" defer></script>
+    <script type="module" src="../js/login.js"></script>
     <script type="module" src="../js/login-google.js"></script>
   </head>
 
@@ -28,7 +28,7 @@
           <div class="login-cadastro-topo">
             <span>Ainda não tem uma conta?</span>
 
-            <a href="cadastro.html" class="login-cadastrar"> Cadastre-se </a>
+            <a href="Cadastro.html" class="login-cadastrar"> Cadastre-se </a>
           </div>
         </header>
 
@@ -41,7 +41,7 @@
             <form id="formLogin">
               <!-- USUÁRIO -->
               <div class="login-campo">
-                <label for="loginUsuario"> E-mail ou nome de usuário </label>
+                <label for="loginUsuario">E-mail</label>
 
                 <div class="login-input-container">
                   <svg
@@ -54,11 +54,11 @@
                   </svg>
 
                   <input
-                    type="text"
+                    type="email"
                     id="loginUsuario"
-                    name="usuario"
-                    placeholder="Digite seu e-mail ou usuário"
-                    autocomplete="username"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
                     required
                   />
                 </div>
@@ -99,25 +99,24 @@
                 </div>
               </div>
 
-              <!-- BOTÃO ENTRAR -->
-              <button type="submit" class="login-botao">Entrar</button>
-
-              <!-- RECUPERAÇÃO DE SENHA -->
-              <a href="../pages/RecuperarSenha.html" class="login-recuperar">
-                Esqueci a senha
-              </a>
-
               <!-- MENSAGENS DO SISTEMA -->
               <p
                 id="mensagemLogin"
                 class="login-mensagem"
                 role="status"
                 aria-live="polite"
-                hidden
               ></p>
+
+              <!-- BOTÃO ENTRAR -->
+              <button type="submit" class="login-botao" disabled>Entrar</button>
+
+              <!-- RECUPERAÇÃO DE SENHA -->
+              <a href="../pages/RecuperarSenha.html" class="login-recuperar">
+                Esqueci a senha
+              </a>
             </form>
 
-            <!-- LOGIN SOCIAL - AGUARDANDO INTEGRAÇÃO -->
+            <!-- LOGIN SOCIAL -->
             <div class="login-social">
               <p class="login-social-titulo">
                 <span>ou</span>
@@ -166,7 +165,7 @@
               </div>
 
               <p class="login-social-aviso">
-                Acesso com redes sociais em breve.
+                Facebook e Apple estarão disponíveis em breve.
               </p>
             </div>
           </div>
