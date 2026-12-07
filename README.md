@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
+  <a href="#contribute">Objetivos</a> •
  <a href="#technologies">Tecnologias</a> • 
  <a href="#started">Clonando o projeto</a> • 
-  <a href="#colab">Colaboradores</a> •
- <a href="#contribute">Contribute</a>
+  <a href="#colab">Colaboradores</a> 
 </p>
 
 <p align="center">
@@ -20,6 +20,7 @@
 <p align="center">
      <a href="https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html">📱 Visite o projeto na web</a>
 </p>
+ 
 
 <h2 id="layout">🎨 Layout</h2>
 
@@ -27,6 +28,22 @@
      <img width="529" height="463" alt="Captura de tela 2026-12-02 001752" src="https://github.com/user-attachments/assets/09c598a8-e404-425e-857f-f2604ad34806" />
 </p>
 
+<h2 id="contribute"> 🎯 Objetivos</h2>
+
+#### **Objetivo Geral**
+Democratizar o acesso à literatura e combater a queda do hábito leitor no Brasil através de uma plataforma web gratuita, intuitiva e acessível que atua como uma estante virtual personalizada.
+
+---
+
+#### **Objetivos Específicos**
+
+1. **Eliminar Barreiras de Acesso à Leitura:**  
+2. **Centralizar a Experiência do Leitor:**
+3. **Garantir Acessibilidade e Inclusão Web:**
+4. **alto contraste visual**.
+5. **Promover Impacto Social (Alinhamento aos ODS da ONU):**  
+6. **Garantir Sustentabilidade ao Projeto:**
+   
 <h2 id="technologies">💻 Tecnologias</h2>
 
 
@@ -121,9 +138,6 @@ integrantes que fizeram o projeto acontecer.
     </td>
   </tr>
 </table>
-
-<h2 id="contribute"> Objetios</h2>
-
 
 <h3>Documentação que possa te ajudar</h3>
 
