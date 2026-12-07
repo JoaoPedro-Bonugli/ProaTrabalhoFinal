@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
- <a href="#technologies">Technologies</a> • 
+ <a href="#technologies">Tecnologias</a> • 
  <a href="#started">Getting Started</a> • 
   <a href="#colab">Colaboradores</a> •
  <a href="#contribute">Contribute</a>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-     <a href="https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html">📱 Visit this Project</a>
+     <a href="https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html">📱 Visite o projeto na web</a>
 </p>
 
 <h2 id="layout">🎨 Layout</h2>
@@ -25,7 +25,7 @@
      <img width="529" height="463" alt="Captura de tela 2026-12-02 001752" src="https://github.com/user-attachments/assets/09c598a8-e404-425e-857f-f2604ad34806" />
 </p>
 
-<h2 id="technologies">💻 Technologies</h2>
+<h2 id="technologies">💻 Tecnologias</h2>
 
 
 <div data-importer="techs" align="center">
