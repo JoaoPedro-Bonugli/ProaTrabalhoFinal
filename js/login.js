@@ -1,55 +1,138 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const formulario = document.querySelector('#formLogin');
-  const campoSenha = document.querySelector('#loginSenha');
-  const botaoMostrar = document.querySelector('#mostrarSenha');
-  const mensagem = document.querySelector('#mensagemLogin');
-  // VOLTAR À PÁGINA ANTERIOR
-  const botaoVoltar = document.querySelector('#voltarPagina');
+import {
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-  // Só adiciona o evento se o botão existir no HTML
-  if (botaoVoltar) {
-    botaoVoltar.addEventListener('click', () => {
-      const paginaAnterior = document.referrer;
+import { auth } from "./firebase-config.js";
 
-      if (
-        paginaAnterior &&
-        new URL(paginaAnterior).origin === window.location.origin
-      ) {
-        window.history.back();
-      } else {
-        window.location.href =
-          'https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html';
-      }
-    });
+// Elementos do formulário
+const formulario = document.getElementById("formLogin");
+const campoEmail = document.getElementById("loginUsuario");
+const campoSenha = document.getElementById("loginSenha");
+const botaoMostrar = document.getElementById("mostrarSenha");
+const mensagem = document.getElementById("mensagemLogin");
+const botaoEntrar = formulario.querySelector('button[type="submit"]');
+const botaoVoltar = document.getElementById("voltarPagina");
+
+// Exibir mensagens ao usuário
+function mostrarMensagem(texto) {
+  mensagem.textContent = texto;
+  mensagem.hidden = false;
+}
+
+// Voltar à página anterior, se o botão existir
+if (botaoVoltar) {
+  botaoVoltar.addEventListener("click", () => {
+    const paginaAnterior = document.referrer;
+
+    if (
+      paginaAnterior &&
+      new URL(paginaAnterior).origin === window.location.origin
+    ) {
+      window.history.back();
+    } else {
+      window.location.href = "../index.html";
+    }
+  });
+}
+
+// Mostrar ou ocultar senha
+botaoMostrar.addEventListener("click", () => {
+  const senhaVisivel = campoSenha.type === "password";
+
+  campoSenha.type = senhaVisivel ? "text" : "password";
+
+  botaoMostrar.textContent = senhaVisivel
+    ? "Ocultar"
+    : "Mostrar";
+
+  botaoMostrar.setAttribute(
+    "aria-label",
+    senhaVisivel ? "Ocultar senha" : "Mostrar senha"
+  );
+
+  botaoMostrar.setAttribute(
+    "aria-pressed",
+    String(senhaVisivel)
+  );
+});
+
+// Realizar login com e-mail e senha
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+
+  if (!formulario.reportValidity()) {
+    return;
   }
 
-  // Mostrar ou ocultar a senha
-  botaoMostrar.addEventListener('click', () => {
-    const senhaVisivel = campoSenha.type === 'password';
+  const email = campoEmail.value.trim();
+  const senha = campoSenha.value;
 
-    campoSenha.type = senhaVisivel ? 'text' : 'password';
+  botaoEntrar.disabled = true;
+  mostrarMensagem("Verificando seus dados...");
 
-    botaoMostrar.textContent = senhaVisivel ? 'Ocultar' : 'Mostrar';
+  let loginConcluido = false;
 
-    botaoMostrar.setAttribute(
-      'aria-label',
-      senhaVisivel ? 'Ocultar senha' : 'Mostrar senha',
+  try {
+    // Autenticar usuário no Firebase
+    const resultado = await signInWithEmailAndPassword(
+      auth,
+      email,
+      senha
     );
 
-    botaoMostrar.setAttribute('aria-pressed', String(senhaVisivel));
-  });
+    const usuario = resultado.user;
+    const nome = usuario.displayName || "leitor(a)";
 
-  // Demonstração do formulário
-  formulario.addEventListener('submit', (evento) => {
-    evento.preventDefault();
+    loginConcluido = true;
 
-    if (!formulario.reportValidity()) {
-      return;
+    mostrarMensagem(
+      `Login realizado! Bem-vindo(a) de volta, ${nome}!`
+    );
+
+    // Redirecionar para a Home
+    window.setTimeout(() => {
+      window.location.replace("../index.html");
+    }, 1800);
+
+  } catch (erro) {
+    console.error("Erro no login:", erro.code);
+
+    switch (erro.code) {
+      case "auth/invalid-credential":
+      case "auth/wrong-password":
+      case "auth/user-not-found":
+        mostrarMensagem("E-mail ou senha incorretos.");
+        break;
+
+      case "auth/invalid-email":
+        mostrarMensagem("Digite um e-mail válido.");
+        break;
+
+      case "auth/user-disabled":
+        mostrarMensagem("Esta conta está desativada.");
+        break;
+
+      case "auth/too-many-requests":
+        mostrarMensagem(
+          "Muitas tentativas de login. Tente novamente mais tarde."
+        );
+        break;
+
+      case "auth/network-request-failed":
+        mostrarMensagem(
+          "Erro de conexão. Verifique sua internet."
+        );
+        break;
+
+      default:
+        mostrarMensagem(
+          "Não foi possível entrar. Tente novamente."
+        );
     }
 
-    mensagem.hidden = false;
-    mensagem.textContent =
-      'Este é um protótipo visual. ' +
-      'A autenticação ainda não foi integrada.';
-  });
+  } finally {
+    if (!loginConcluido) {
+      botaoEntrar.disabled = false;
+    }
+  }
 });
