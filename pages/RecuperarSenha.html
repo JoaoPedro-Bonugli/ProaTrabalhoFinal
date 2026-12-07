@@ -58,20 +58,18 @@
               <h1>Esqueceu a senha?</h1>
 
               <p>
-                Insira seu nome de usuário ou email para recuperar o acesso à
-                sua conta.
+                Informe o e-mail cadastrado na sua conta para receber um link de
+                recuperação de senha.
               </p>
             </div>
 
             <!-- FORMULÁRIO -->
             <form id="formRecuperacaoAlt">
               <div class="recuperacao-alt-campo">
-                <label for="recuperacaoAltUsuario">
-                  Nome de usuário ou email
-                </label>
+                <label for="recuperacaoAltUsuario"> E-mail cadastrado </label>
 
                 <div class="recuperacao-alt-input">
-                  <!-- ÍCONE DE EMAIL -->
+                  <!-- ÍCONE DE E-MAIL -->
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -89,11 +87,11 @@
                   </svg>
 
                   <input
-                    type="text"
+                    type="email"
                     id="recuperacaoAltUsuario"
-                    name="usuario"
-                    placeholder="Nome de usuário ou email"
-                    autocomplete="username"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
                     required
                   />
                 </div>
@@ -104,8 +102,17 @@
                 e login.
               </p>
 
+              <!-- MENSAGENS DO SISTEMA -->
+              <p
+                id="mensagemRecuperacaoAlt"
+                class="recuperacao-alt-mensagem"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+
               <button
-                type="button"
+                type="submit"
                 class="recuperacao-alt-botao"
                 id="botaoRecuperacaoAlt"
               >
@@ -146,18 +153,11 @@
             <a href="../pages/login.html" class="recuperacao-alt-voltar">
               Voltar para o login
             </a>
-
-            <!-- MENSAGENS DO SISTEMA -->
-            <p
-              id="mensagemRecuperacaoAlt"
-              class="recuperacao-alt-mensagem"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></p>
           </div>
         </div>
       </section>
     </main>
+    <!-- RECUPERAÇÃO DE SENHA COM FIREBASE -->
+    <script type="module" src="../js/recuperar.js"></script>
   </body>
 </html>

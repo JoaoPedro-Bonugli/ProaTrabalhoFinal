@@ -9,10 +9,6 @@ function showNotice(message) {
   closeDialogButton.focus();
 }
 
-document.querySelector(".login").addEventListener("click", () => {
-  showNotice("O acesso à conta ainda não está disponível nesta demonstração.");
-});
-
 document.querySelectorAll("[data-notice]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
@@ -41,7 +37,7 @@ document.querySelectorAll(".plan-button").forEach((button) => {
 });
 
 const accessibilityButton = document.querySelector(".accessibility");
-accessibilityButton.addEventListener("click", () => {
+accessibilityButton?.addEventListener("click", () => {
   const isEnabled = document.body.classList.toggle("accessible-mode");
   accessibilityButton.setAttribute("aria-pressed", String(isEnabled));
   accessibilityButton.setAttribute(

@@ -1,3 +1,5 @@
+import { autorizarAdicao } from './autorizacao-estante.js';
+
 // prévia dinâmica da leitura
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -212,9 +214,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const botaoSalvar = formularioCadastro.querySelector('.adicionar-salvar');
 
+    if (botaoSalvar.disabled) return;
     botaoSalvar.disabled = true;
 
     try {
+      if (!(await autorizarAdicao(botaoSalvar))) return;
+
       const arquivo = campoImagem.files[0];
 
       let capa = null;
@@ -229,6 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         capa = await compactarCapa(arquivo);
+        if (!(await autorizarAdicao(botaoSalvar))) return;
       }
 
       // RECOLHER OS DADOS DO FORMULÁRIO

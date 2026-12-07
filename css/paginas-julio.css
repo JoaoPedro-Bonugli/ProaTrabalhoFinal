@@ -1,4 +1,4 @@
-@import url('./perfil.css');
+@import url("./perfil.css");
 
 /* CORES DO PROJETO */
 .pagina-descobrir {
@@ -2729,6 +2729,14 @@
   font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
+}
+
+button.modal-login-voltar {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .modal-login-voltar:hover {

@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
@@ -13,16 +14,24 @@ const mensagemCadastro = document.getElementById("mensagemCadastroAlt");
 // Exibir mensagens ao usuário
 function mostrarMensagem(texto) {
   mensagemCadastro.textContent = texto;
-  mensagemCadastro.hidden = false;
 }
 
 // Cadastro com Firebase
-botaoCadastro.addEventListener("click", async () => {
+const campoSenha = document.getElementById("cadastroAltSenha");
+const botaoMostrar = document.getElementById("mostrarSenhaCadastroAlt");
 
-  // Validar os campos obrigatórios do HTML
-  if (!formulario.reportValidity()) {
-    return;
-  }
+botaoMostrar.addEventListener("click", () => {
+  const mostrar = campoSenha.type === "password";
+  campoSenha.type = mostrar ? "text" : "password";
+  botaoMostrar.textContent = mostrar ? "Ocultar" : "Mostrar";
+  botaoMostrar.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+  botaoMostrar.setAttribute("aria-pressed", String(mostrar));
+});
+
+botaoCadastro.disabled = false;
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  if (botaoCadastro.disabled) return;
 
   // Obter os dados do formulário
   const nome = document.getElementById("cadastroAltNome").value.trim();
@@ -31,7 +40,13 @@ botaoCadastro.addEventListener("click", async () => {
 
   const confirmarEmail = document.getElementById("cadastroAltConfirmarEmail").value.trim();
 
-  const senha = document.getElementById("cadastroAltSenha").value;
+  const senha = campoSenha.value;
+
+  if (!nome) {
+    mostrarMensagem("Digite seu nome.");
+    document.getElementById("cadastroAltNome").focus();
+    return;
+  }
 
   // Verificar se os e-mails coincidem
   if (email.toLowerCase() !== confirmarEmail.toLowerCase()) {
@@ -68,17 +83,24 @@ botaoCadastro.addEventListener("click", async () => {
       console.error("Erro ao salvar nome:", erroPerfil);
     }
 
-    // Confirmar o cadastro
-    if (nomeSalvo) {
-      mostrarMensagem(`Conta criada com sucesso! Bem-vindo(a), ${nome}!`);
-    } else {
-      mostrarMensagem("Conta criada, mas não foi possível salvar seu nome no perfil.");
+    const mensagemConta = nomeSalvo
+      ? `Conta criada com sucesso! Bem-vindo(a), ${nome}!`
+      : "Conta criada. Não foi possível salvar seu nome no perfil.";
+
+    mostrarMensagem(`${mensagemConta} Enviando o e-mail de verificação...`);
+
+    try {
+      await sendEmailVerification(resultado.user);
+      mostrarMensagem(`${mensagemConta} Confira sua caixa de entrada para verificar seu e-mail.`);
+    } catch (erroEnvio) {
+      console.error("Erro ao enviar verificação:", erroEnvio.code);
+      mostrarMensagem(`${mensagemConta} Não foi possível enviar o e-mail de verificação. Você já pode acessar sua conta.`);
     }
 
     // Redirecionar para a Home
     window.setTimeout(() => {
       window.location.replace("../index.html");
-    }, 1800);
+    }, 5000);
 
   } catch (erro) {
     console.error("Erro ao criar conta:", erro.code);

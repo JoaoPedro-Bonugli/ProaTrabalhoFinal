@@ -1,3 +1,5 @@
+import { autorizarAdicao, usuarioDaEstante } from './autorizacao-estante.js';
+
 /*apresentação dinâmica do livro*/
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -81,10 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (botaoAdicionar && avisoEstante) {
     // VERIFICAR SE O LIVRO JÁ ESTAVA SALVO
-    atualizarBotaoEstante();
+    usuarioDaEstante().then((usuario) => {
+      if (usuario) atualizarBotaoEstante();
+    });
 
-    // ADICIONAR AO CLICAR
-    botaoAdicionar.addEventListener('click', () => {
+    botaoAdicionar.addEventListener('click', async () => {
+      if (!(await autorizarAdicao(botaoAdicionar))) return;
+
       const resultado = window.LPF_ESTANTE.adicionar(idLivro);
 
       if (!resultado.sucesso) {

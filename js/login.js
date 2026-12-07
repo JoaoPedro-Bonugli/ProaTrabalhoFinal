@@ -11,12 +11,12 @@ const campoSenha = document.getElementById("loginSenha");
 const botaoMostrar = document.getElementById("mostrarSenha");
 const mensagem = document.getElementById("mensagemLogin");
 const botaoEntrar = formulario.querySelector('button[type="submit"]');
+const botaoGoogle = document.getElementById("btnLoginGoogle");
 const botaoVoltar = document.getElementById("voltarPagina");
 
 // Exibir mensagens ao usuário
 function mostrarMensagem(texto) {
   mensagem.textContent = texto;
-  mensagem.hidden = false;
 }
 
 // Voltar à página anterior, se o botão existir
@@ -57,10 +57,11 @@ botaoMostrar.addEventListener("click", () => {
 });
 
 // Realizar login com e-mail e senha
+botaoEntrar.disabled = false;
 formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
-  if (!formulario.reportValidity()) {
+  if (botaoEntrar.disabled || !formulario.reportValidity()) {
     return;
   }
 
@@ -68,6 +69,7 @@ formulario.addEventListener("submit", async (evento) => {
   const senha = campoSenha.value;
 
   botaoEntrar.disabled = true;
+  botaoGoogle.disabled = true;
   mostrarMensagem("Verificando seus dados...");
 
   let loginConcluido = false;
@@ -133,6 +135,7 @@ formulario.addEventListener("submit", async (evento) => {
   } finally {
     if (!loginConcluido) {
       botaoEntrar.disabled = false;
+      botaoGoogle.disabled = false;
     }
   }
 });
