@@ -1,7 +1,11 @@
 <h1 align="center" style="font-weight: bold;">Livros Para o Futuro📚 </h1>
 
 <p align="center">
- <a href="#tech">Technologies</a> • 
+<img width="217" height="218" alt="Design sem nome (3)" src="https://github.com/user-attachments/assets/f883e63d-0344-4d1a-9973-d947398aeb2c" />
+</p>
+
+<p align="center">
+ <a href="#technologies">Technologies</a> • 
  <a href="#started">Getting Started</a> • 
   <a href="#colab">Collaborators</a> •
  <a href="#contribute">Contribute</a>
@@ -12,7 +16,7 @@
 </p>
 
 <p align="center">
-     <a href="PROJECT__URL">📱 Visit this Project</a>
+     <a href="https://joaopedro-bonugli.github.io/ProaTrabalhoFinal/index.html">📱 Visit this Project</a>
 </p>
 
 <h2 id="layout">🎨 Layout</h2>
@@ -25,9 +29,20 @@
 
 <h2 id="technologies">💻 Technologies</h2>
 
-- HTML semântico
-- CSS
-- JavaScript
+
+<div data-importer="techs" align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="60" alt="html5 logo"  />
+  <img width="12" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="60" alt="css logo"  />
+  <img width="12" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="60" alt="javascript logo"  />
+  <img width="12" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" height="60" alt="figma logo"  />
+  <img width="12" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="60" alt="vscode logo"  />
+  <img width="12" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="60" alt="github logo"  />
+</div>
 
 <h2 id="started">🚀 Getting started</h2>
 
@@ -64,7 +79,8 @@ Special thank you for all people that contributed for this project.
 <table>
   <tr>
     <td align="center">
-      <a href="#">
+     <img width="100" height="56" alt="Camila" src="https://github.com/user-attachments/assets/50a4bbe7-0b6d-46af-8c86-81ad88471945" />
+      <a href="https://github.com/Devcamisvic">
        <br>
         <sub>
           <b>Camila Oliveira</b>
@@ -72,7 +88,8 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+     <img width="100" height="100" alt="width_200" src="https://github.com/user-attachments/assets/a51168ac-9534-4dec-b7cf-ed3dd867c255" />
+      <a href="https://github.com/Gabrielly-SC">
        <br>
         <sub>
           <b>Gabrielly Silva</b>
@@ -80,7 +97,8 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+     <img width="100" height="100" alt="João Pedro" src="https://github.com/user-attachments/assets/a02f267d-0595-4b3b-8dbd-5ff284e9b383" />
+      <a href="https://github.com/JoaoPedro-Bonugli">
     <br>
         <sub>
           <b>João Pedro</b>
@@ -88,7 +106,8 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+     <img width="56" height="100" alt="Júlio César" src="https://github.com/user-attachments/assets/0ca8386f-bd77-4fde-8d7c-197c1242bf6f" />
+      <a href="https://github.com/Dev-JulioCesar">
        <br>
         <sub>
           <b>Júlio César</b>
@@ -96,7 +115,8 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+     <img width="100" height="100" alt="Kaiky" src="https://github.com/user-attachments/assets/e1289867-285a-4baa-b160-8c878c10505d" />
+      <a href="https://github.com/Kaikymitzel">
        <br>
         <sub>
           <b>Kaiky</b>
@@ -104,7 +124,8 @@ Special thank you for all people that contributed for this project.
       </a>
     </td>
     <td align="center">
-      <a href="#">
+     <img width="100" height="100" alt="Matheus" src="https://github.com/user-attachments/assets/4a152ebf-4a99-474d-90a4-ff48e74732ae" />
+      <a href="https://github.com/MatheusOmar">
        <br>
         <sub>
           <b>Matheus</b>
