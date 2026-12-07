@@ -1,0 +1,1758 @@
+:root {
+  --marrom: #654331;
+  --marrom-escuro: #3e2a20;
+  --marrom-hover: #4d3023;
+
+  --fundo: #eee8e0;
+  --card: #fbf8f3;
+  --campo: #fffdfa;
+
+  --texto: #3e2a20;
+  --texto-secundario: #79685c;
+  --borda: #d6c7b9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.pagina-login {
+  min-height: 100vh;
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+/* CONTAINER PRINCIPAL */
+
+.login-area {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 48px 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 1120px;
+
+  overflow: hidden;
+
+  background-color: var(--card);
+  border: 1px solid #e4d9ce;
+  border-radius: 22px;
+
+  box-shadow: 0 18px 48px rgba(62, 42, 32, 0.10);
+}
+
+/* CABEÇALHO */
+
+.login-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 24px 48px;
+}
+
+.login-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--marrom);
+  text-decoration: none;
+}
+
+.login-marca img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.login-marca-texto {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-marca strong {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.login-marca small {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 250, 244, 0.4);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.login-cadastro-topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-size: 14px;
+}
+
+/* CONTEÚDO EM DUAS COLUNAS */
+
+.login-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  min-height: 570px;
+}
+
+/* FORMULÁRIO */
+
+.login-formulario {
+  min-width: 0;
+  padding: 46px 30px 72px 76px;
+}
+
+.login-formulario h1 {
+  margin: 0 0 40px;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+
+  color: var(--marrom-escuro);
+}
+
+.login-campo {
+  margin-bottom: 24px;
+}
+
+.login-campo label {
+  display: block;
+  margin-bottom: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+/* INPUTS */
+
+.login-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-container input {
+  width: 100%;
+  min-height: 54px;
+
+  padding: 14px 16px 14px 48px;
+
+  background-color: var(--campo);
+  color: var(--texto);
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.login-input-container input::placeholder {
+  color: #97877a;
+}
+
+.login-input-container input:focus {
+  border-color: var(--marrom);
+  outline: none;
+
+  box-shadow: 0 0 0 3px rgba(101, 67, 49, 0.12);
+}
+
+.login-icone {
+  position: absolute;
+  left: 16px;
+
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: #806454;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+/* MOSTRAR OU OCULTAR SENHA */
+
+.login-campo-senha input {
+  padding-right: 92px;
+}
+
+.login-visibilidade {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  padding: 8px;
+
+  background: transparent;
+  color: var(--marrom);
+
+  border: none;
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* BOTÃO ENTRAR */
+
+.login-botao {
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 12px;
+
+  background-color: var(--marrom);
+  color: white;
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.login-botao:hover {
+  background-color: var(--marrom-hover);
+  transform: translateY(-2px);
+}
+
+/* RECUPERAÇÃO DE SENHA */
+
+.login-recuperar {
+  display: block;
+
+  margin-top: 18px;
+  text-align: center;
+
+  color: var(--marrom);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* MENSAGEM DO FORMULÁRIO */
+
+.login-mensagem {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.login-mensagem[hidden] {
+  display: none;
+}
+
+/* LOGIN SOCIAL */
+
+.login-social {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-top: 44px;
+
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.login-social-botoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-social-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  font-size: 24px;
+}
+
+.login-social-botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+/* ÍCONES VISUAIS - NÃO SÃO LOGIN REAL */
+
+.login-google {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+
+  background: conic-gradient(
+    #4285f4 0deg 90deg,
+    #34a853 90deg 180deg,
+    #fbbc05 180deg 260deg,
+    #ea4335 260deg 360deg
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-facebook {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  color: #1877f2;
+}
+
+/* ILUSTRAÇÃO */
+
+.login-ilustracao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 48px 54px 16px;
+
+  background: transparent;
+}
+
+.login-livros {
+  display: block;
+
+  width: 100%;
+  max-width: 490px;
+  max-height: 490px;
+
+  object-fit: contain;
+
+  /* DIMINUI A SATURAÇÃO PARA UM VISUAL MAIS SÓBRIO */
+  filter: saturate(0.72) contrast(0.97);
+}
+
+/* ACESSIBILIDADE */
+
+.login-card :is(a, button, input):focus-visible {
+  outline: 3px solid #a17457;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+  .login-topo {
+    padding: 22px 30px;
+  }
+
+  .login-formulario {
+    padding: 40px 22px 58px 40px;
+  }
+
+  .login-formulario h1 {
+    font-size: 42px;
+  }
+
+  .login-ilustracao {
+    padding: 20px 24px 40px 10px;
+  }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+  .login-area {
+    padding: 16px 12px;
+  }
+
+  .login-card {
+    border-radius: 16px;
+  }
+
+  .login-topo {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .login-marca img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .login-marca strong {
+    font-size: 21px;
+  }
+
+  .login-marca small,
+  .login-cadastro-topo span {
+    display: none;
+  }
+
+  .login-cadastrar {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .login-conteudo {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .login-formulario {
+    padding: 38px 24px 26px;
+  }
+
+  .login-formulario h1 {
+    margin-bottom: 34px;
+    font-size: 30px;
+  }
+
+  .login-campo {
+    margin-bottom: 20px;
+  }
+
+  .login-campo label {
+    font-size: 14px;
+  }
+
+  .login-input-container input {
+    min-height: 50px;
+    font-size: 14px;
+  }
+
+  .login-social {
+    margin-top: 34px;
+  }
+
+  .login-ilustracao {
+    padding: 10px 24px 28px;
+  }
+
+  .login-livros {
+    width: min(100%, 240px);
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-formulario {
+    padding: 30px 18px 24px;
+  }
+
+  .login-input-container input {
+    font-size: 13px;
+  }
+
+  .login-social {
+    gap: 14px;
+  }
+}
+
+/* RESPEITAR PREFERÊNCIA POR MENOS ANIMAÇÕES */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-botao,
+  .login-cadastrar {
+    transition: none;
+  }
+
+  .login-botao:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   REFINAMENTO FINAL — LOGIN ALTERNATIVO
+========================================== */
+
+/* CABEÇALHO MARROM */
+
+.login-topo {
+  background-color: #5d3a29;
+  border-bottom: 1px solid #785441;
+}
+
+/* LOGO E TEXTOS DO CABEÇALHO */
+
+.login-marca,
+.login-marca strong,
+.login-marca small,
+.login-cadastro-topo span {
+  color: #fffaf4;
+}
+
+/* BOTÃO CADASTRE-SE */
+
+.login-cadastrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 45px;
+  padding: 10px 24px;
+
+  background-color: #fff7ed;
+  color: #5d3a29;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-cadastrar:hover {
+  background-color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.login-cadastrar:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   LPF - CADASTRO ALTERNATIVO
+========================================== */
+
+/* CONFIGURAÇÕES DA PÁGINA */
+
+.pagina-cadastro-alt {
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: #eee8e0;
+  color: #3e2a20;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.cadastro-alt-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  padding: 48px 24px;
+}
+
+/* CARTÃO DE CADASTRO */
+
+.cadastro-alt-card {
+  width: 100%;
+  max-width: 1120px;
+
+  overflow: hidden;
+
+  background-color: #fbf8f3;
+  border: 1px solid #e4d9ce;
+  border-radius: 22px;
+
+  box-shadow: 0 18px 48px rgba(62, 42, 32, 0.10);
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.cadastro-alt-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 24px 48px;
+
+  background-color: #5d3a29;
+  border-bottom: 1px solid #785441;
+}
+
+/* MARCA DO CADASTRO — PADRÃO DO LOGIN */
+
+.cadastro-alt-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #fffaf4;
+  text-decoration: none;
+}
+
+.cadastro-alt-marca img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cadastro-alt-marca-texto {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.cadastro-alt-marca strong {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cadastro-alt-marca-texto span {
+  padding-left: 12px;
+
+  color: #fffaf4;
+  border-left: 1px solid rgba(255, 250, 244, 0.4);
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ACESSO AO LOGIN */
+
+.cadastro-alt-acesso {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: #fffaf4;
+  font-size: 14px;
+}
+
+/* BOTÃO ENTRAR - PADRÃO LPF */
+
+.cadastro-alt-entrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 45px;
+  padding: 10px 24px;
+
+  background-color: #fff7ed;
+  color: #5d3a29;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cadastro-alt-entrar:hover {
+  transform: scale(1.08);
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   CONTEÚDO EM DUAS COLUNAS
+========================================== */
+
+.cadastro-alt-conteudo {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+
+  min-height: 650px;
+}
+
+/* ==========================================
+   COLUNA DA ILUSTRAÇÃO
+========================================== */
+
+.cadastro-alt-ilustracao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  height: 100%;
+
+  padding: 40px 32px;
+
+  background-color: transparent;
+}
+
+.cadastro-alt-livros {
+  display: block;
+
+  width: 100%;
+  max-width: 430px;
+  max-height: 480px;
+
+  object-fit: contain;
+
+  filter: saturate(0.72) contrast(0.97);
+}
+
+/* ==========================================
+   COLUNA DO FORMULÁRIO
+========================================== */
+
+.cadastro-alt-formulario {
+  min-width: 0;
+  padding: 42px 64px 50px 24px;
+}
+
+/* TÍTULO E SUBTÍTULO */
+
+.cadastro-alt-introducao {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.cadastro-alt-introducao h1 {
+  margin: 0 0 10px;
+
+  color: #3e2a20;
+
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cadastro-alt-introducao p {
+  margin: 0;
+
+  color: #79685c;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   CAMPOS DO FORMULÁRIO
+========================================== */
+
+.cadastro-alt-campo {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.cadastro-alt-campo label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #3e2a20;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* CONTAINER DOS INPUTS */
+
+.cadastro-alt-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+}
+
+/* INPUTS */
+
+.cadastro-alt-input-container input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 13px 16px;
+
+  background-color: #fffdfa;
+  color: #3e2a20;
+
+  border: 1px solid #d6c7b9;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 15px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cadastro-alt-input-container input::placeholder {
+  color: #97877a;
+  opacity: 1;
+}
+
+/* FOCO NOS INPUTS */
+
+.cadastro-alt-input-container input:focus {
+  border-color: #654331;
+  outline: none;
+
+  box-shadow: 0 0 0 3px rgba(101, 67, 49, 0.12);
+}
+
+/* ==========================================
+   CAMPO DE SENHA
+========================================== */
+
+.cadastro-alt-senha-container input {
+  padding-right: 95px;
+}
+
+/* BOTÃO MOSTRAR SENHA */
+
+.cadastro-alt-mostrar-senha {
+  position: absolute;
+
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+
+  padding: 9px;
+
+  background-color: transparent;
+  color: #654331;
+
+  border: none;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cadastro-alt-mostrar-senha:hover {
+  background-color: #f4ece4;
+}
+
+/* ==========================================
+   BOTÃO CRIAR CONTA
+========================================== */
+
+.cadastro-alt-botao {
+  display: block;
+
+  width: 100%;
+  min-height: 54px;
+
+  margin-top: 30px;
+  padding: 12px 24px;
+
+  background-color: #654331;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cadastro-alt-botao:hover {
+  background-color: #4d3023;
+  transform: translateY(-2px);
+}
+
+/* TERMOS E PRIVACIDADE */
+
+.cadastro-alt-termos {
+  margin: 22px 0 0;
+
+  color: #79685c;
+
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.cadastro-alt-termos strong {
+  color: #5d3a29;
+  font-weight: 600;
+}
+
+/* MENSAGENS DO FORMULÁRIO */
+
+.cadastro-alt-mensagem {
+  margin: 16px 0 0;
+
+  color: #5d3a29;
+
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cadastro-alt-mensagem[hidden] {
+  display: none;
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+.pagina-cadastro-alt
+:is(a, button, input):focus-visible {
+  outline: 3px solid #a17457;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLETS - ATÉ 900 PX
+========================================== */
+
+@media (max-width: 900px) {
+  .cadastro-alt-topo {
+    padding: 22px 30px;
+  }
+
+  .cadastro-alt-conteudo {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .cadastro-alt-ilustracao {
+    padding: 30px 16px;
+  }
+
+  .cadastro-alt-formulario {
+    padding: 40px 30px 48px 18px;
+  }
+
+  .cadastro-alt-introducao h1 {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   CELULARES - ATÉ 700 PX
+========================================== */
+
+@media (max-width: 700px) {
+  .cadastro-alt-area {
+    padding: 16px 12px;
+  }
+
+  .cadastro-alt-card {
+    border-radius: 16px;
+  }
+
+  /* CABEÇALHO MOBILE */
+
+  .cadastro-alt-topo {
+    gap: 12px;
+    padding: 18px;
+  }
+
+.cadastro-alt-marca {
+  gap: 8px;
+}
+
+.cadastro-alt-marca img {
+  width: 36px;
+  height: 36px;
+}
+
+.cadastro-alt-marca-texto {
+  gap: 7px;
+}
+
+.cadastro-alt-marca strong {
+  font-size: 21px;
+}
+
+.cadastro-alt-marca-texto span {
+  display: inline-block;
+  padding-left: 7px;
+  font-size: 10px;
+}
+
+  /* TRANSFORMAR EM UMA COLUNA */
+
+  .cadastro-alt-conteudo {
+    display: flex;
+    flex-direction: column;
+
+    min-height: auto;
+  }
+
+  /* FORMULÁRIO PRIMEIRO */
+
+  .cadastro-alt-formulario {
+    order: 1;
+
+    width: 100%;
+    padding: 38px 24px 26px;
+  }
+
+  .cadastro-alt-introducao {
+    margin-bottom: 28px;
+  }
+
+  .cadastro-alt-introducao h1 {
+    font-size: 29px;
+  }
+
+  .cadastro-alt-introducao p {
+    font-size: 14px;
+  }
+
+  .cadastro-alt-campo {
+    margin-bottom: 18px;
+  }
+
+  .cadastro-alt-campo label {
+    font-size: 14px;
+  }
+
+  .cadastro-alt-input-container input {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .cadastro-alt-botao {
+    min-height: 52px;
+    margin-top: 24px;
+
+    font-size: 16px;
+  }
+
+  .cadastro-alt-termos {
+    font-size: 12px;
+  }
+
+  /* ILUSTRAÇÃO ABAIXO DO FORMULÁRIO */
+
+  .cadastro-alt-ilustracao {
+    order: 2;
+
+    width: 100%;
+    height: auto;
+
+    padding: 0 24px 28px;
+  }
+
+  .cadastro-alt-livros {
+    width: min(100%, 220px);
+    max-height: 220px;
+  }
+}
+
+/* CABEÇALHO DO CADASTRO — VERSÃO MOBILE */
+
+@media (max-width: 700px) {
+
+  /* Ocultar "Livros para o Futuro" */
+  .pagina-cadastro-alt .cadastro-alt-marca-texto span {
+    display: none;
+  }
+
+  /* Ocultar "Já tem uma conta?" */
+  .pagina-cadastro-alt .cadastro-alt-acesso span {
+    display: none;
+  }
+
+}
+
+/* ==========================================
+   CELULARES PEQUENOS - ATÉ 360 PX
+========================================== */
+
+@media (max-width: 360px) {
+  .cadastro-alt-formulario {
+    padding: 30px 18px 24px;
+  }
+
+  .cadastro-alt-introducao h1 {
+    font-size: 26px;
+  }
+
+  .cadastro-alt-marca strong {
+    font-size: 19px;
+  }
+
+  .cadastro-alt-entrar {
+    padding: 9px 12px;
+  }
+}
+
+/* ==========================================
+   MOVIMENTO REDUZIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cadastro-alt-entrar,
+  .cadastro-alt-botao,
+  .cadastro-alt-input-container input {
+    transition: none;
+  }
+
+  .cadastro-alt-entrar:hover,
+  .cadastro-alt-botao:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   LPF - RECUPERAÇÃO DE SENHA ALTERNATIVA
+========================================== */
+
+/* CONTAINER PRINCIPAL */
+
+.pagina-recuperacao-alt .cadastro-alt-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  padding: 32px 20px;
+
+  background-color: #fdf6ec;
+}
+
+.pagina-recuperacao-alt .cadastro-alt-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 950px;
+  min-height: 0;
+  height: auto;
+  margin: 0 auto;
+
+  overflow: hidden;
+}
+
+/* ÁREA INTERNA CENTRALIZADA */
+
+.pagina-recuperacao-alt .recuperacao-alt-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 22px 50px 42px;
+
+  background-color: #fff9f1;
+}
+
+/* ILUSTRAÇÃO SUPERIOR */
+
+.pagina-recuperacao-alt .recuperacao-alt-ilustracao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-ilustracao img {
+  display: block;
+
+  max-width: 100%;
+  width: auto;
+  height: 175px;
+
+  object-fit: contain;
+}
+
+/* FORMULÁRIO */
+
+.pagina-recuperacao-alt .recuperacao-alt-formulario {
+  width: 100%;
+  max-width: 570px;
+
+  text-align: center;
+}
+
+/* TÍTULO E DESCRIÇÃO */
+
+.pagina-recuperacao-alt .recuperacao-alt-introducao {
+  margin-bottom: 26px;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-introducao h1 {
+  margin: 0 0 12px;
+
+  color: #3e2a20;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-introducao p {
+  margin: 0;
+
+  color: #6a5142;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* CAMPO DO FORMULÁRIO */
+
+.pagina-recuperacao-alt .recuperacao-alt-campo {
+  width: 100%;
+  text-align: left;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-campo label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #5d3a29;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* INPUT COM ÍCONE */
+
+.pagina-recuperacao-alt .recuperacao-alt-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+
+  background-color: #fffaf5;
+  border: 1px solid #bda38f;
+  border-radius: 10px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-input svg {
+  flex-shrink: 0;
+  color: #755343;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  color: #3e2a20;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.pagina-recuperacao-alt
+.recuperacao-alt-input input::placeholder {
+  color: #967e6f;
+  opacity: 1;
+}
+
+.pagina-recuperacao-alt
+.recuperacao-alt-input:focus-within {
+  border-color: #755343;
+  box-shadow: 0 0 0 3px rgba(117, 83, 67, 0.13);
+}
+
+/* TEXTO DE ORIENTAÇÃO */
+
+.pagina-recuperacao-alt .recuperacao-alt-orientacao {
+  margin: 16px 0 24px;
+
+  color: #6a5142;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* BOTÃO CONTINUAR */
+
+.pagina-recuperacao-alt .recuperacao-alt-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+
+  background-color: #755343;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-botao:hover {
+  background-color: #5d3a29;
+  transform: translateY(-2px);
+}
+
+/* INFORMAÇÃO DE SEGURANÇA */
+
+.pagina-recuperacao-alt .recuperacao-alt-seguranca {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin-top: 26px;
+  padding: 16px 20px;
+
+  background-color: #f4e7d8;
+  border-radius: 12px;
+
+  text-align: left;
+}
+
+.pagina-recuperacao-alt
+.recuperacao-alt-seguranca-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #755343;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-seguranca strong {
+  display: block;
+  margin-bottom: 4px;
+
+  color: #5d3a29;
+  font-size: 15px;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-seguranca p {
+  margin: 0;
+
+  color: #6a5142;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* LINK VOLTAR AO LOGIN */
+
+.pagina-recuperacao-alt .recuperacao-alt-voltar {
+  display: inline-block;
+  margin-top: 24px;
+
+  color: #5d3a29;
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pagina-recuperacao-alt .recuperacao-alt-voltar:hover {
+  color: #3e2a20;
+}
+
+/* MENSAGENS */
+
+.pagina-recuperacao-alt .recuperacao-alt-mensagem {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pagina-recuperacao-alt
+.recuperacao-alt-mensagem[hidden] {
+  display: none;
+}
+
+/* ACESSIBILIDADE */
+
+.pagina-recuperacao-alt
+:is(a, button):focus-visible {
+  outline: 3px solid #956b51;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLET
+========================================== */
+
+@media (max-width: 768px) {
+
+  .pagina-recuperacao-alt .recuperacao-alt-conteudo {
+    padding: 28px 30px 38px;
+  }
+
+  .pagina-recuperacao-alt .recuperacao-alt-ilustracao img {
+    height: 155px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-introducao h1 {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - CELULAR
+========================================== */
+
+@media (max-width: 480px) {
+
+  .pagina-recuperacao-alt .cadastro-alt-area {
+    padding: 14px 10px;
+  }
+
+  .pagina-recuperacao-alt .recuperacao-alt-conteudo {
+    padding: 22px 18px 32px;
+  }
+
+  .pagina-recuperacao-alt .recuperacao-alt-ilustracao {
+  margin-bottom: -18px;
+}
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-ilustracao img {
+    height: 170px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-introducao {
+    margin-bottom: 22px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-introducao h1 {
+    font-size: 27px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-introducao p {
+    font-size: 14px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-input input {
+    font-size: 14px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-seguranca {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-seguranca strong {
+    font-size: 14px;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-seguranca p {
+    font-size: 12px;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pagina-recuperacao-alt .recuperacao-alt-botao {
+    transition: none;
+  }
+
+  .pagina-recuperacao-alt
+  .recuperacao-alt-botao:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   LOGIN E CADASTRO ALTERNATIVOS - MOBILE
+   IMAGEM ACIMA DO FORMULÁRIO
+========================================== */
+
+@media (max-width: 700px) {
+
+  /* Organizar os conteúdos verticalmente */
+  .pagina-login .login-conteudo,
+  .pagina-cadastro-alt .cadastro-alt-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Colocar as imagens primeiro */
+  .pagina-login .login-ilustracao,
+  .pagina-cadastro-alt .cadastro-alt-ilustracao {
+    display: flex;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Colocar os formulários depois */
+  .pagina-login .login-formulario,
+  .pagina-cadastro-alt .cadastro-alt-formulario {
+    order: 2;
+    width: 100%;
+  }
+
+  /* Imagem do Login */
+  .pagina-login .login-ilustracao img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 115px;
+    object-fit: contain;
+  }
+
+  /* Imagem do Cadastro */
+  .pagina-cadastro-alt .cadastro-alt-ilustracao img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 105px;
+    object-fit: contain;
+  }
+
+}
+
+/* Aproximar as imagens dos formulários no mobile */
+
+.pagina-login .login-ilustracao,
+.pagina-cadastro-alt:not(.pagina-recuperacao-alt)
+.cadastro-alt-ilustracao {
+  margin-bottom: -28px;
+}
+
+/* ==========================================
+   AJUSTE VISUAL - LOGIN SOCIAL
+========================================== */
+
+.pagina-login .login-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  margin: 25px auto 0;
+  gap: 18px;
+}
+
+/* Separador com "ou" */
+.pagina-login .login-social-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  margin: 0;
+  color: #755343;
+  font-size: 14px;
+}
+
+.pagina-login .login-social-titulo::before,
+.pagina-login .login-social-titulo::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #d9c7b8;
+}
+
+/* Centralizar os três ícones */
+.pagina-login .login-social-botoes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  width: 100%;
+  gap: 16px;
+}
+
+/* Formato dos botões */
+.pagina-login .login-social-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  padding: 9px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border: 1px solid #dfcbbb;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Tamanho dos logotipos */
+.pagina-login .login-social-botao img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* Botões ainda não funcionais */
+.pagina-login .login-social-botao:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+
+  .pagina-login .login-social {
+    margin-top: 22px;
+    gap: 14px;
+  }
+
+  .pagina-login .login-social-botoes {
+    gap: 12px;
+  }
+
+  .pagina-login .login-social-botao {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    padding: 8px;
+  }
+
+  .pagina-login .login-social-botao img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* GOOGLE — INDICAR QUE O BOTÃO É CLICÁVEL */
+
+.pagina-login #btnLoginGoogle:not(:disabled) {
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+.pagina-login #btnLoginGoogle:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.06);
+  border-color: #755343;
+  box-shadow: 0 4px 12px rgba(93, 58, 41, 0.18);
+}
+
+/* Destaque ao navegar pelo teclado */
+.pagina-login #btnLoginGoogle:focus-visible {
+  outline: 3px solid #956b51;
+  outline-offset: 3px;
+}
+
+/* Durante o carregamento */
+.pagina-login #btnLoginGoogle:disabled {
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-login #btnLoginGoogle {
+    transition: none;
+  }
+
+  .pagina-login #btnLoginGoogle:not(:disabled):hover {
+    transform: none;
+  }
+}
