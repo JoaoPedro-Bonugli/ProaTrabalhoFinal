@@ -3,202 +3,184 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Login | LPF</title>
-    <link rel="stylesheet" href="../css/layout-lpf.css" />
-    <link rel="stylesheet" href="../css/autenticacao.css">
+
+    <link rel="stylesheet" href="../css/autenticacao-alt.css" />
+    <script src="../js/login.js" defer></script>
+    <script type="module" src="../js/login-google.js"></script>
   </head>
 
-  <body class="pagina-lpf pagina-login">
-    <header class="cabecalho">
-      <div class="cabecalho-conteudo">
-        <a href="../index.html" class="logo">
-          <img
-            src="../assets/1_HOME_1/Logo.png"
-            alt="Logo dos Livros para o Futuro"
-          />
-          <span>L.P.F</span>
-        </a>
-        <!--botão MENU HAMBURGUER-->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="botaoMenu"
-          aria-label="Abrir menu de navegação"
-          aria-controls="menuPrincipal"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+  <body class="pagina-login">
+    <main class="login-area">
+      <section class="login-card" aria-labelledby="tituloLogin">
+        <!-- CABEÇALHO DO CARTÃO -->
+        <header class="login-topo">
+          <a href="../index.html" class="login-marca">
+            <img src="../assets/1_HOME_1/autenticacao/logo-lpf.png" alt="" />
 
-        <!--nav principal-->
-        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
+            <div class="login-marca-texto">
+              <strong>L.P.F</strong>
+              <small>Livros para o Futuro</small>
+            </div>
+          </a>
 
-          <a href="MinhaEstante.html"> Minha Estante </a>
+          <div class="login-cadastro-topo">
+            <span>Ainda não tem uma conta?</span>
 
-          <a href="Descobrir.html"> Descobrir </a>
+            <a href="cadastro.html" class="login-cadastrar"> Cadastre-se </a>
+          </div>
+        </header>
 
-          <a href="Comunidade.html"> Comunidade </a>
+        <!-- CONTEÚDO -->
+        <div class="login-conteudo">
+          <!-- FORMULÁRIO -->
+          <div class="login-formulario">
+            <h1 id="tituloLogin">Login</h1>
 
-          <a href="planosdefidelidade.html"> Planos </a>
-        </nav>
+            <form id="formLogin">
+              <!-- USUÁRIO -->
+              <div class="login-campo">
+                <label for="loginUsuario"> E-mail ou nome de usuário </label>
 
-        <a href="login.html" class="perfil">Entrar</a>
-      </div>
-    </header>
+                <div class="login-input-container">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="login-icone"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m3 7 9 6 9-6"></path>
+                  </svg>
 
-<!--conteudo principal-->
-<main class="auth-main">
+                  <input
+                    type="text"
+                    id="loginUsuario"
+                    name="usuario"
+                    placeholder="Digite seu e-mail ou usuário"
+                    autocomplete="username"
+                    required
+                  />
+                </div>
+              </div>
 
-  <section class="auth-container" aria-labelledby="tituloLogin">
+              <!-- SENHA -->
+              <div class="login-campo">
+                <label for="loginSenha">Senha</label>
 
-    <!--titulo e logo-->
-    <div class="auth-apresentacao">
-      <img
-        src="../imagens home/Logo-login 1.png"
-        alt="Ilustração de livros do LPF"
-        class="auth-logo"
-      />
+                <div class="login-input-container login-campo-senha">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="login-icone"
+                  >
+                    <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                  </svg>
 
-      <h1 id="tituloLogin">Bem-vindo!</h1>
-    </div>
+                  <input
+                    type="password"
+                    id="loginSenha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                  />
 
-    <!--form-->
-    <form id="form-login" class="auth-form">
+                  <button
+                    type="button"
+                    id="mostrarSenha"
+                    class="login-visibilidade"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false"
+                  >
+                    Mostrar
+                  </button>
+                </div>
+              </div>
 
-      <!--email ou login-->
-      <div class="auth-campo">
-        <label for="email">Email ou Login</label>
+              <!-- BOTÃO ENTRAR -->
+              <button type="submit" class="login-botao">Entrar</button>
 
-        <input
-          type="text"
-          id="email"
-          name="usuario"
-          placeholder="seuemail@exemplo.com/Login"
-          autocomplete="username"
-          required
-        />
-      </div>
+              <!-- RECUPERAÇÃO DE SENHA -->
+              <a href="../pages/RecuperarSenha.html" class="login-recuperar">
+                Esqueci a senha
+              </a>
 
-      <!--senha-->
-      <div class="auth-campo">
-        <label for="senha">Senha</label>
+              <!-- MENSAGENS DO SISTEMA -->
+              <p
+                id="mensagemLogin"
+                class="login-mensagem"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </form>
 
-        <div class="auth-senha-container">
-          <input
-            type="password"
-            id="senha"
-            name="senha"
-            placeholder="Digite sua senha"
-            autocomplete="current-password"
-            required
-          />
+            <!-- LOGIN SOCIAL - AGUARDANDO INTEGRAÇÃO -->
+            <div class="login-social">
+              <p class="login-social-titulo">
+                <span>ou</span>
+              </p>
 
-          <button
-            type="button"
-            id="alternarSenha"
-            class="auth-mostrar-senha"
-            aria-label="Mostrar senha"
-            aria-pressed="false"
-          >
-            Mostrar
-          </button>
-        </div>
-      </div>
+              <div class="login-social-botoes">
+                <!-- FACEBOOK -->
+                <button
+                  type="button"
+                  class="login-social-botao"
+                  aria-label="Entrar com Facebook - em breve"
+                  title="Disponível após integração"
+                  disabled
+                >
+                  <img
+                    src="../assets/1_HOME_1/autenticacao/facebook.png"
+                    alt=""
+                  />
+                </button>
 
-      <!--opções add-->
-      <div class="auth-opcoes">
+                <!-- APPLE -->
+                <button
+                  type="button"
+                  class="login-social-botao"
+                  aria-label="Entrar com Apple - em breve"
+                  title="Disponível após integração"
+                  disabled
+                >
+                  <img src="../assets/1_HOME_1/autenticacao/apple.png" alt="" />
+                </button>
 
-        <label class="auth-lembrar">
-          <input type="checkbox" id="lembrar">
-          Lembrar-me
-        </label>
+                <!-- GOOGLE -->
+                <button
+                  type="button"
+                  id="btnLoginGoogle"
+                  class="login-social-botao"
+                  aria-label="Entrar com Google"
+                  title="Entrar com Google"
+                  disabled
+                >
+                  <img
+                    src="../assets/1_HOME_1/autenticacao/google.png"
+                    alt=""
+                  />
+                </button>
+              </div>
 
-        <a href="RecuperarSenha.html">
-          Esqueci a senha
-        </a>
-
-      </div>
-
-      <!--botão LOGIN-->
-      <button
-        type="button"
-        id="btn-login"
-        class="auth-botao"
-      >
-        Login
-      </button>
-
-      <!--cadastro-->
-      <p class="auth-cadastro-link">
-        Não tem uma conta?
-        <a href="Cadastro.html">Cadastre-se</a>
-      </p>
-
-      <!--msg do sitema-->
-      <p
-        id="mensagemLogin"
-        class="auth-mensagem"
-        role="status"
-        aria-live="polite"
-        hidden
-      ></p>
-
-    </form>
-
-  </section>
-
-</main>
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <img src="../assets/1_HOME_1/Logo.png" alt="" />
-
-            <strong>LPF - Livros para o Futuro</strong>
+              <p class="login-social-aviso">
+                Acesso com redes sociais em breve.
+              </p>
+            </div>
           </div>
 
-          <div class="footer-social">
+          <!-- ILUSTRAÇÃO -->
+          <div class="login-ilustracao">
             <img
-              src="../assets/1_HOME_1/redes.png"
-              alt="Facebook, YouTube e Instagram"
+              src="../assets/1_HOME_1/autenticacao/livros-login.png"
+              alt=""
+              class="login-livros"
             />
           </div>
         </div>
-
-        <div class="footer-info">
-          <div class="footer-column">
-            <h3>Contatos:</h3>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Central de ajuda para associados:</h3>
-            <p>Termos de serviço e política de privacidade</p>
-            <p>Políticas de cookies</p>
-            <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
-            </p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Suporte:</h3>
-            <p>SAC: 1140028922</p>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© 2026 LPF - Livros para o Futuro</p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="../js/menu-lpf.js" defer></script>
+      </section>
+    </main>
   </body>
 </html>

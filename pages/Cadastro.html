@@ -1,221 +1,163 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Cadastro | LPF</title>
-    <link rel="stylesheet" href="../css/layout-lpf.css" />
-    <link rel="stylesheet" href="../css/autenticacao.css" />
+
+    <link rel="stylesheet" href="../css/autenticacao-alt.css" />
   </head>
-  <body class="pagina-lpf pagina-cadastro">
-    <header class="cabecalho">
-      <div class="cabecalho-conteudo">
-        <a href="../index.html" class="logo">
-          <img
-            src="../assets/1_HOME_1/Logo.png"
-            alt="Logo dos Livros para o Futuro"
-          />
-          <span>L.P.F</span>
-        </a>
-        <!--botão MENU HAMBURGUER-->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="botaoMenu"
-          aria-label="Abrir menu de navegação"
-          aria-controls="menuPrincipal"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
 
-        <!--nav principal-->
-        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
+  <body class="pagina-cadastro-alt">
+    <main class="cadastro-alt-area">
+      <section class="cadastro-alt-card" aria-labelledby="tituloCadastroAlt">
+        <!-- CABEÇALHO -->
+        <header class="cadastro-alt-topo">
+          <a href="../index.html" class="cadastro-alt-marca">
+            <img src="../assets/1_HOME_1/autenticacao/logo-lpf.png" alt="" />
 
-          <a href="MinhaEstante.html"> Minha Estante </a>
+            <div class="cadastro-alt-marca-texto">
+              <strong>L.P.F</strong>
+              <span>Livros para o Futuro</span>
+            </div>
+          </a>
 
-          <a href="Descobrir.html" aria-current="page"> Descobrir </a>
+          <div class="cadastro-alt-acesso">
+            <span>Já tem uma conta?</span>
 
-          <a href="Comunidade.html"> Comunidade </a>
+            <a href="../pages/login.html" class="cadastro-alt-entrar">
+              Entrar
+            </a>
+          </div>
+        </header>
 
-          <a href="planosdefidelidade.html"> Planos </a>
-        </nav>
-
-        <a href="login.html" class="perfil">Entrar</a>
-      </div>
-    </header>
-
-    <!-- CONTEÚDO PRINCIPAL DO CADASTRO -->
-    <main class="cadastro-main">
-      <section class="cadastro-container" aria-labelledby="tituloCadastro">
-        <!-- ILUSTRAÇÃO E TÍTULO -->
-        <div class="cadastro-apresentacao">
-          <img
-            src="../imagens home/Logo-login 1.png"
-            alt=""
-            class="cadastro-logo"
-          />
-
-          <h1 id="tituloCadastro">Bem-vindo!</h1>
-        </div>
-
-        <!-- FORMULÁRIO DE CADASTRO -->
-        <form id="formCadastro" class="cadastro-form">
-          <!-- NOME COMPLETO -->
-          <div class="cadastro-campo">
-            <label for="cadastroNome">Nome e sobrenome:</label>
-
-            <input
-              type="text"
-              id="cadastroNome"
-              name="nome"
-              placeholder="Digite aqui seu nome e sobrenome"
-              autocomplete="name"
-              required
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="cadastro-alt-conteudo">
+          <!-- COLUNA ESQUERDA: ILUSTRAÇÃO -->
+          <div class="cadastro-alt-ilustracao">
+            <img
+              src="../assets/1_HOME_1/autenticacao/livros-cadastro.png"
+              alt=""
+              class="cadastro-alt-livros"
             />
           </div>
 
-          <!-- E-MAIL -->
-          <div class="cadastro-campo">
-            <label for="cadastroEmail">E-mail:</label>
+          <!-- COLUNA DIREITA: FORMULÁRIO -->
+          <div class="cadastro-alt-formulario">
+            <div class="cadastro-alt-introducao">
+              <h1 id="tituloCadastroAlt">Crie sua conta</h1>
 
-            <input
-              type="email"
-              id="cadastroEmail"
-              name="email"
-              placeholder="Digite aqui seu e-mail"
-              autocomplete="email"
-              required
-            />
-          </div>
+              <p>Faça parte da comunidade do LPF.</p>
+            </div>
 
-          <!-- CONFIRMAÇÃO DO E-MAIL -->
-          <div class="cadastro-campo">
-            <label for="cadastroConfirmarEmail"> Confirme seu e-mail: </label>
+            <form id="formCadastroAlternativo">
+              <!-- NOME COMPLETO -->
+              <div class="cadastro-alt-campo">
+                <label for="cadastroAltNome"> Nome e sobrenome </label>
 
-            <input
-              type="email"
-              id="cadastroConfirmarEmail"
-              name="confirmarEmail"
-              placeholder="Digite e confirme aqui seu e-mail"
-              autocomplete="off"
-              required
-            />
-          </div>
+                <div class="cadastro-alt-input-container">
+                  <input
+                    type="text"
+                    id="cadastroAltNome"
+                    name="nome"
+                    placeholder="Digite aqui seu nome e sobrenome"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+              </div>
 
-          <!-- SENHA -->
-          <div class="cadastro-campo">
-            <label for="cadastroSenha"> Cadastre sua senha: </label>
+              <!-- E-MAIL -->
+              <div class="cadastro-alt-campo">
+                <label for="cadastroAltEmail"> E-mail </label>
 
-            <div class="cadastro-senha-container">
-              <input
-                type="password"
-                id="cadastroSenha"
-                name="senha"
-                placeholder="Digite sua senha"
-                autocomplete="new-password"
-                required
-              />
+                <div class="cadastro-alt-input-container">
+                  <input
+                    type="email"
+                    id="cadastroAltEmail"
+                    name="email"
+                    placeholder="Digite aqui seu e-mail"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
 
+              <!-- CONFIRMAR E-MAIL -->
+              <div class="cadastro-alt-campo">
+                <label for="cadastroAltConfirmarEmail">
+                  Confirme seu e-mail
+                </label>
+
+                <div class="cadastro-alt-input-container">
+                  <input
+                    type="email"
+                    id="cadastroAltConfirmarEmail"
+                    name="confirmarEmail"
+                    placeholder="Digite novamente seu e-mail"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- SENHA -->
+              <div class="cadastro-alt-campo">
+                <label for="cadastroAltSenha"> Cadastre sua senha </label>
+
+                <div
+                  class="cadastro-alt-input-container cadastro-alt-senha-container"
+                >
+                  <input
+                    type="password"
+                    id="cadastroAltSenha"
+                    name="senha"
+                    placeholder="Crie uma senha"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    id="mostrarSenhaCadastroAlt"
+                    class="cadastro-alt-mostrar-senha"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false"
+                  >
+                    Mostrar
+                  </button>
+                </div>
+              </div>
+
+              <!-- BOTÃO CRIAR CONTA -->
               <button
                 type="button"
-                id="alternarSenhaCadastro"
-                class="cadastro-mostrar-senha"
-                aria-label="Mostrar senha"
-                aria-pressed="false"
+                id="botaoCadastroAlt"
+                class="cadastro-alt-botao"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
+                Criar conta
               </button>
-            </div>
+
+              <!-- TERMOS -->
+              <p class="cadastro-alt-termos">
+                Ao criar sua conta, você concorda com os
+                <strong>Termos de Uso e a Política de Privacidade.</strong>
+              </p>
+
+              <!-- MENSAGENS -->
+              <p
+                id="mensagemCadastroAlt"
+                class="cadastro-alt-mensagem"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </form>
           </div>
-
-          <!-- CRIAR CONTA -->
-          <button type="button" id="botaoCriarConta" class="cadastro-botao">
-            Criar conta
-          </button>
-
-          <!-- TERMOS -->
-          <p class="cadastro-termos">
-            Ao criar a conta você concorda com os Termos e Políticas de
-            Privacidade.
-          </p>
-
-          <!-- MENSAGENS DO FORMULÁRIO -->
-          <p
-            id="mensagemCadastro"
-            class="cadastro-mensagem"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></p>
-        </form>
+        </div>
       </section>
     </main>
-    <!--footer-->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <img src="../assets/1_HOME_1/Logo.png" alt="" />
-
-            <strong>LPF - Livros para o Futuro</strong>
-          </div>
-
-          <div class="footer-social">
-            <img
-              src="../assets/1_HOME_1/redes.png"
-              alt="Facebook, YouTube e Instagram"
-            />
-          </div>
-        </div>
-
-        <div class="footer-info">
-          <div class="footer-column">
-            <h3>Contatos:</h3>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Central de ajuda para associados:</h3>
-            <p>Termos de serviço e política de privacidade</p>
-            <p>Políticas de cookies</p>
-            <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
-            </p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Suporte:</h3>
-            <p>SAC: 1140028922</p>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© 2026 LPF - Livros para o Futuro</p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="../js/menu-lpf.js" defer></script>
   </body>
 </html>

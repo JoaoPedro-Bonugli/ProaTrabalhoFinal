@@ -1,158 +1,163 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recuperar a senha | LPF</title>
-    <link rel="stylesheet" href="../css/layout-lpf.css" />
-    <link rel="stylesheet" href="../css/autenticacao.css" />
+
+    <title>Recuperar senha | LPF</title>
+
+    <link rel="stylesheet" href="../css/autenticacao-alt.css" />
   </head>
-  <body class="pagina-lpf pagina-recuperacao">
-    <header class="cabecalho">
-      <div class="cabecalho-conteudo">
-        <a href="../index.html" class="logo">
-          <img
-            src="../assets/1_HOME_1/Logo.png"
-            alt="Logo dos Livros para o Futuro"
-          />
-          <span>L.P.F</span>
-        </a>
-        <!--botão MENU HAMBURGUER-->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="botaoMenu"
-          aria-label="Abrir menu de navegação"
-          aria-controls="menuPrincipal"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
 
-        <!--nav principal-->
-        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
+  <body class="pagina-cadastro-alt pagina-recuperacao-alt">
+    <main class="cadastro-alt-area">
+      <section class="cadastro-alt-card" aria-labelledby="tituloCadastroAlt">
+        <!-- CABEÇALHO -->
+        <header class="cadastro-alt-topo">
+          <a href="../index.html" class="cadastro-alt-marca">
+            <img src="../assets/1_HOME_1/autenticacao/logo-lpf.png" alt="" />
 
-          <a href="MinhaEstante.html"> Minha Estante </a>
-
-          <a href="Descobrir.html" aria-current="page"> Descobrir </a>
-
-          <a href="Comunidade.html"> Comunidade </a>
-
-          <a href="planosdefidelidade.html"> Planos </a>
-        </nav>
-
-        <a href="login.html" class="perfil">Entrar</a>
-      </div>
-    </header>
-
-    <!-- RECUPERAÇÃO DE SENHA -->
-    <main class="recuperacao-main">
-      <section
-        class="recuperacao-container"
-        aria-labelledby="tituloRecuperacao"
-      >
-        <!-- TÍTULO E ORIENTAÇÃO -->
-        <div class="recuperacao-apresentacao">
-          <h1 id="tituloRecuperacao">Esqueceu a senha?</h1>
-
-          <p>Insira seu nome de usuário ou email.</p>
-        </div>
-
-        <!-- FORMULÁRIO -->
-        <form id="formRecuperacao" class="recuperacao-form">
-          <div class="recuperacao-campo">
-            <label for="recuperacaoUsuario"> Nome de usuário ou email </label>
-
-            <input
-              type="text"
-              id="recuperacaoUsuario"
-              name="usuario"
-              placeholder="Digite seu nome de usuário ou email"
-              autocomplete="username"
-              aria-describedby="orientacaoRecuperacao"
-              required
-            />
-          </div>
-
-          <!-- INFORMAÇÃO ADICIONAL -->
-          <p id="orientacaoRecuperacao" class="recuperacao-orientacao">
-            Você pode receber notificações nossas pelo Email para fins de
-            segurança e login.
-          </p>
-
-          <!-- BOTÃO CONTINUAR -->
-          <button type="button" id="botaoRecuperacao" class="recuperacao-botao">
-            Continuar
-          </button>
-
-          <!-- VOLTAR AO LOGIN -->
-          <a href="login.html" class="recuperacao-voltar">
-            Voltar para o login
+            <div class="cadastro-alt-marca-texto">
+              <strong>L.P.F</strong>
+              <span>Livros para o Futuro</span>
+            </div>
           </a>
 
-          <!-- MENSAGENS DO SISTEMA -->
-          <p
-            id="mensagemRecuperacao"
-            class="recuperacao-mensagem"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></p>
-        </form>
+          <div class="cadastro-alt-acesso">
+            <span>Já tem uma conta?</span>
+
+            <a href="../pages/login.html" class="cadastro-alt-entrar">
+              Entrar
+            </a>
+          </div>
+        </header>
+
+        <!-- CONTEÚDO DA RECUPERAÇÃO DE SENHA -->
+        <div class="recuperacao-alt-conteudo">
+          <!-- ILUSTRAÇÃO SUPERIOR -->
+          <!-- ILUSTRAÇÃO RESPONSIVA -->
+          <div class="recuperacao-alt-ilustracao">
+            <picture>
+              <!-- Imagem para celulares -->
+              <source
+                media="(max-width: 700px)"
+                srcset="../assets/1_HOME_1/autenticacao/recuperacao-mobile.png"
+              />
+
+              <!-- Imagem para desktop -->
+              <img
+                src="../assets/1_HOME_1/autenticacao/recuperacao-desktop.png"
+                alt=""
+              />
+            </picture>
+          </div>
+
+          <!-- ÁREA CENTRAL -->
+          <div class="recuperacao-alt-formulario">
+            <div class="recuperacao-alt-introducao">
+              <h1>Esqueceu a senha?</h1>
+
+              <p>
+                Insira seu nome de usuário ou email para recuperar o acesso à
+                sua conta.
+              </p>
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form id="formRecuperacaoAlt">
+              <div class="recuperacao-alt-campo">
+                <label for="recuperacaoAltUsuario">
+                  Nome de usuário ou email
+                </label>
+
+                <div class="recuperacao-alt-input">
+                  <!-- ÍCONE DE EMAIL -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
+                  </svg>
+
+                  <input
+                    type="text"
+                    id="recuperacaoAltUsuario"
+                    name="usuario"
+                    placeholder="Nome de usuário ou email"
+                    autocomplete="username"
+                    required
+                  />
+                </div>
+              </div>
+
+              <p class="recuperacao-alt-orientacao">
+                Você pode receber notificações por email para fins de segurança
+                e login.
+              </p>
+
+              <button
+                type="button"
+                class="recuperacao-alt-botao"
+                id="botaoRecuperacaoAlt"
+              >
+                Continuar
+              </button>
+            </form>
+
+            <!-- INFORMAÇÃO DE SEGURANÇA -->
+            <div class="recuperacao-alt-seguranca">
+              <div class="recuperacao-alt-seguranca-icone" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <rect x="9" y="11" width="6" height="5" rx="1" />
+                  <path d="M10 11V9a2 2 0 0 1 4 0v2" />
+                </svg>
+              </div>
+
+              <div>
+                <strong>Recuperação de conta</strong>
+                <p>
+                  Nunca compartilhe sua senha ou códigos de recuperação com
+                  outras pessoas.
+                </p>
+              </div>
+            </div>
+
+            <!-- VOLTAR -->
+            <a href="../pages/login.html" class="recuperacao-alt-voltar">
+              Voltar para o login
+            </a>
+
+            <!-- MENSAGENS DO SISTEMA -->
+            <p
+              id="mensagemRecuperacaoAlt"
+              class="recuperacao-alt-mensagem"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+          </div>
+        </div>
       </section>
     </main>
-    <!--footer-->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <img src="../assets/1_HOME_1/Logo.png" alt="" />
-
-            <strong>LPF - Livros para o Futuro</strong>
-          </div>
-
-          <div class="footer-social">
-            <img
-              src="../assets/1_HOME_1/redes.png"
-              alt="Facebook, YouTube e Instagram"
-            />
-          </div>
-        </div>
-
-        <div class="footer-info">
-          <div class="footer-column">
-            <h3>Contatos:</h3>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Central de ajuda para associados:</h3>
-            <p>Termos de serviço e política de privacidade</p>
-            <p>Políticas de cookies</p>
-            <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
-            </p>
-          </div>
-
-          <div class="footer-column">
-            <h3>Suporte:</h3>
-            <p>SAC: 1140028922</p>
-            <p>WhatsApp: +55 1140228922</p>
-            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© 2026 LPF - Livros para o Futuro</p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="../js/menu-lpf.js" defer></script>
   </body>
 </html>
