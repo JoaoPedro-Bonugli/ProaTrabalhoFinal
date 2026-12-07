@@ -6,7 +6,7 @@
 
 <p align="center">
  <a href="#technologies">Tecnologias</a> • 
- <a href="#started">Getting Started</a> • 
+ <a href="#started">Clonando o projeto</a> • 
   <a href="#colab">Colaboradores</a> •
  <a href="#contribute">Contribute</a>
 </p>
@@ -44,38 +44,25 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="60" alt="github logo"  />
 </div>
 
-<h2 id="started">🚀 Getting started</h2>
+<h2 id="started">🚀 Clonando o projeto</h2>
 
-Here you describe 
-
-<h3>Prerequisites</h3>
-
-Here you list all prerequisites necessary for running your project. For example:
-
-- [NodeJS](https://github.com/)
-- [Git 2](https://github.com)
-
-<h3>Cloning</h3>
-
-How to clone your project
+<h3>Primeiro passo</h3>
 
 ```bash
 git clone https://github.com/JoaoPedro-Bonugli/ProaTrabalhoFinal.git
 ```
 
-<h3>Starting</h3>
+<h3>Segundo passo</h3>
 
-How to start your project
+
 
 ```bash
-cd project-name
-npm some-command-to-run
+cd ProaTrabalhoFinal
 ```
 
 <h2 id="colab">🤝 Colaboradores</h2>
 
-Special thank you for all people that contributed for this project.
-
+integrantes que fizeram o projeto acontecer.
 <table>
   <tr>
     <td align="center">
@@ -135,16 +122,10 @@ Special thank you for all people that contributed for this project.
   </tr>
 </table>
 
-<h2 id="contribute">📫 Contribute</h2>
+<h2 id="contribute"> Objetios</h2>
 
-Here you will explain how other developers can contribute to your project. For example, explaining how can create their branches, which patterns to follow and how to open an pull request
 
-1. `git clone https://github.com/Fernanda-Kipper/text-editor.git`
-2. `git checkout -b feature/NAME`
-3. Follow commit patterns
-4. Open a Pull Request explaining the problem solved or feature made, if exists, append screenshot of visual modifications and wait for the review!
-
-<h3>Documentations that might help</h3>
+<h3>Documentação que possa te ajudar</h3>
 
 [📝 How to create a Pull Request](https://www.atlassian.com/br/git/tutorials/making-a-pull-request)
 
