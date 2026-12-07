@@ -145,8 +145,6 @@
           <p>Escolha seu plano e transforme tempo de leitura em recompensas.</p>
         </section>
 
-      
-
         <section class="plans" aria-label="Planos">
           <article class="plan">
             <h2>Grátis</h2>
@@ -181,7 +179,9 @@
               <li>Cupons liberados a cada semestre completo</li>
               <li>Vantagens que crescem com sua fidelidade</li>
             </ul>
-            <button class="plan-button">Escolher Semestral</button>
+            <button class="plan-button" type="button" data-payment-trigger>
+              Escolher Semestral
+            </button>
             <p class="fineprint">Fidelidade ganhaida a partir da assinatura.</p>
           </article>
         </section>
@@ -277,6 +277,114 @@
         <p class="dialog-message"></p>
         <button class="dialog-close" type="button">Fechar</button>
       </div>
+    </dialog>
+    <dialog class="payment-dialog" aria-labelledby="payment-title">
+      <form class="payment-form">
+        <button
+          class="payment-close"
+          type="button"
+          aria-label="Fechar pagamento"
+        >
+          &times;
+        </button>
+        <h2 id="payment-title">Assinatura Semestral</h2>
+        <p class="payment-summary">R$ 25,00 <span>por semestre</span></p>
+        <div class="payment-method-step">
+          <fieldset class="payment-options">
+            <legend>Escolha a forma de pagamento</legend>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="pix" required />
+              <span><strong>PIX</strong><small>Pagamento à vista</small></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment-method" value="cartao" />
+              <span
+                ><strong>Cartão de crédito</strong
+                ><small>Pagamento à vista</small></span
+              >
+            </label>
+          </fieldset>
+          <p class="payment-disclaimer">
+            Checkout demonstrativo. Nenhuma cobrança será feita.
+          </p>
+          <button class="payment-submit" type="submit">Continuar</button>
+        </div>
+        <section class="payment-pix-step" aria-labelledby="pix-title" hidden>
+          <h3 id="pix-title">Pagamento por PIX</h3>
+          <div
+            class="fake-qr"
+            role="img"
+            aria-label="Imagem decorativa de QR Code, não pode ser escaneada para pagamento"
+          >
+            <div class="fake-qr-grid" aria-hidden="true"></div>
+          </div>
+          <p class="pix-demo-caption">
+            Este QR é apenas visual e não representa uma cobrança.
+          </p>
+          <button class="payment-back pix-back" type="button">Voltar</button>
+        </section>
+        <section
+          class="payment-card-step"
+          aria-labelledby="card-details-title"
+          hidden
+        >
+          <h3 id="card-details-title">Dados do cartão</h3>
+          <p class="payment-disclaimer">
+            Use somente dados fictícios. Não informe um cartão real: esta tela
+            não processa pagamentos.
+          </p>
+          <label class="card-field card-field-full">
+            Nome impresso no cartão
+            <input name="cardholder" type="text" autocomplete="off" required />
+          </label>
+          <label class="card-field card-field-full">
+            Número do cartão
+            <input
+              name="card-number"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="19"
+              pattern="[0-9 ]{12,19}"
+              placeholder="0000 0000 0000 0000"
+              required
+            />
+          </label>
+          <div class="card-fields-row">
+            <label class="card-field">
+              Validade
+              <input
+                name="card-expiry"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="5"
+                pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                placeholder="MM/AA"
+                required
+              />
+            </label>
+            <label class="card-field">
+              Código de segurança
+              <input
+                name="card-cvv"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="4"
+                pattern="[0-9]{3,4}"
+                required
+              />
+            </label>
+          </div>
+          <div class="card-actions">
+            <button class="payment-back" type="button">Voltar</button>
+            <button class="payment-submit" type="submit">
+              Confirmar dados
+            </button>
+          </div>
+        </section>
+      </form>
     </dialog>
     <p class="interaction-status" role="status" aria-live="polite"></p>
     <script src="../js/plano.js" defer></script>
