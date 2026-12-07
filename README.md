@@ -7,7 +7,7 @@
 <p align="center">
  <a href="#technologies">Technologies</a> • 
  <a href="#started">Getting Started</a> • 
-  <a href="#colab">Collaborators</a> •
+  <a href="#colab">Colaboradores</a> •
  <a href="#contribute">Contribute</a>
 </p>
 
@@ -58,7 +58,7 @@ Here you list all prerequisites necessary for running your project. For example:
 How to clone your project
 
 ```bash
-git clone your-project-url-in-github
+git clone https://github.com/JoaoPedro-Bonugli/ProaTrabalhoFinal.git
 ```
 
 <h3>Starting</h3>
@@ -70,7 +70,7 @@ cd project-name
 npm some-command-to-run
 ```
 
-<h2 id="colab">🤝 Collaborators</h2>
+<h2 id="colab">🤝 Colaboradores</h2>
 
 Special thank you for all people that contributed for this project.
 
