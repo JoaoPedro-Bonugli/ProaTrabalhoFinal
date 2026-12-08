@@ -7,6 +7,7 @@
     <title>Recuperar senha | LPF</title>
 
     <link rel="stylesheet" href="../css/autenticacao-alt.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
   </head>
 
   <body class="pagina-cadastro-alt pagina-recuperacao-alt">
@@ -64,7 +65,7 @@
             </div>
 
             <!-- FORMULÁRIO -->
-            <form id="formRecuperacaoAlt">
+            <form id="formRecuperacaoAlt" method="post">
               <div class="recuperacao-alt-campo">
                 <label for="recuperacaoAltUsuario"> E-mail cadastrado </label>
 
@@ -89,7 +90,6 @@
                   <input
                     type="email"
                     id="recuperacaoAltUsuario"
-                    name="email"
                     placeholder="Digite seu e-mail"
                     autocomplete="email"
                     required
@@ -115,6 +115,7 @@
                 type="submit"
                 class="recuperacao-alt-botao"
                 id="botaoRecuperacaoAlt"
+                disabled
               >
                 Continuar
               </button>

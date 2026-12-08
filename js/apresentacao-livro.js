@@ -1,4 +1,4 @@
-import { autorizarAdicao, usuarioDaEstante } from './autorizacao-estante.js';
+import { autorizarAdicao } from './autorizacao-estante.js';
 
 /*apresentação dinâmica do livro*/
 
@@ -69,50 +69,126 @@ document.addEventListener('DOMContentLoaded', () => {
   const botaoAdicionar = document.querySelector('#adicionarEstante');
   const avisoEstante = document.querySelector('.apresentacao-aviso');
 
-  // ATUALIZAR O BOTÃO QUANDO O LIVRO JÁ ESTIVER SALVO
-  function atualizarBotaoEstante() {
-    const livroSalvo = window.LPF_ESTANTE.buscar(idLivro);
-
-    if (livroSalvo) {
-      botaoAdicionar.disabled = true;
-      botaoAdicionar.textContent = 'Livro já está na Minha Estante';
-
-      avisoEstante.textContent = 'Este livro já foi adicionado à sua estante.';
-    }
-  }
-
   if (botaoAdicionar && avisoEstante) {
-    // VERIFICAR SE O LIVRO JÁ ESTAVA SALVO
-    usuarioDaEstante().then((usuario) => {
-      if (usuario) atualizarBotaoEstante();
-    });
+    const textoOriginal = botaoAdicionar.textContent;
+    const avisoOriginal = avisoEstante.textContent;
+    const roleOriginal = avisoEstante.getAttribute('role');
 
+    let auth = null;
+    let uidExibido = null;
+    let sessaoInicializada = false;
+    let operacaoEmAndamento = false;
+    let livroSalvo = false;
+
+    // ATUALIZAR O BOTÃO CONFORME A CONTA AUTENTICADA
+    function atualizarBotaoEstante() {
+      livroSalvo = Boolean(
+        uidExibido &&
+        auth.currentUser?.uid === uidExibido &&
+        window.LPF_ESTANTE.buscar(idLivro),
+      );
+
+      botaoAdicionar.disabled =
+        !sessaoInicializada || operacaoEmAndamento || livroSalvo;
+
+      botaoAdicionar.textContent = livroSalvo
+        ? 'Livro já está na Minha Estante'
+        : textoOriginal;
+
+      avisoEstante.textContent = livroSalvo
+        ? 'Este livro já foi adicionado à sua estante.'
+        : avisoOriginal;
+
+      avisoEstante.classList.remove('aviso-limite');
+
+      if (roleOriginal === null) {
+        avisoEstante.removeAttribute('role');
+      } else {
+        avisoEstante.setAttribute('role', roleOriginal);
+      }
+    }
+
+    // AGUARDAR A INICIALIZAÇÃO DA AUTENTICAÇÃO
+    botaoAdicionar.disabled = true;
+
+    // CARREGAR A AUTENTICAÇÃO SEM BLOQUEAR O CATÁLOGO
+    async function iniciarAutenticacaoEstante() {
+      try {
+        const moduloFirebase = await import('./firebase-config.js');
+
+        await import('./estante.js');
+
+        auth = moduloFirebase.auth;
+
+        // MONITORAR LOGIN, LOGOUT E TROCAS DE CONTA
+        auth.onAuthStateChanged((usuario) => {
+          uidExibido = usuario?.uid ?? null;
+          sessaoInicializada = true;
+
+          atualizarBotaoEstante();
+        });
+      } catch (erro) {
+        console.error(
+          'Não foi possível inicializar a autenticação:',
+          erro.code || erro.name,
+        );
+
+        botaoAdicionar.disabled = true;
+
+        avisoEstante.textContent =
+          'A Minha Estante está temporariamente indisponível. Recarregue a página para tentar novamente.';
+      }
+    }
+
+    iniciarAutenticacaoEstante();
+
+    // ADICIONAR LIVRO À ESTANTE
     botaoAdicionar.addEventListener('click', async () => {
-      if (!(await autorizarAdicao(botaoAdicionar))) return;
-
-      const resultado = window.LPF_ESTANTE.adicionar(idLivro);
-
-      if (!resultado.sucesso) {
-        avisoEstante.textContent = resultado.mensagem;
-
-        if (resultado.codigo === 'LIMITE_ATINGIDO') {
-          avisoEstante.classList.add('aviso-limite');
-          avisoEstante.setAttribute('role', 'alert');
-
-          const linkEstante = document.createElement('a');
-          linkEstante.href = 'MinhaEstante.html';
-          linkEstante.textContent = 'Ir para Minha Estante';
-
-          avisoEstante.appendChild(linkEstante);
-        }
-
+      if (!sessaoInicializada || operacaoEmAndamento || livroSalvo) {
         return;
       }
 
-      atualizarBotaoEstante();
+      const uid = uidExibido;
 
-      if (resultado.adicionado) {
-        avisoEstante.textContent = resultado.mensagem;
+      operacaoEmAndamento = true;
+      botaoAdicionar.disabled = true;
+
+      try {
+        if (!(await autorizarAdicao(botaoAdicionar))) return;
+
+        // GARANTIR QUE A CONTA NÃO MUDOU
+        if (!uid || uid !== uidExibido || auth.currentUser?.uid !== uid) {
+          return;
+        }
+
+        const resultado = window.LPF_ESTANTE.adicionar(idLivro);
+
+        if (!resultado.sucesso) {
+          avisoEstante.textContent = resultado.mensagem;
+
+          if (resultado.codigo === 'LIMITE_ATINGIDO') {
+            avisoEstante.classList.add('aviso-limite');
+            avisoEstante.setAttribute('role', 'alert');
+
+            const linkEstante = document.createElement('a');
+            linkEstante.href = 'MinhaEstante.html';
+            linkEstante.textContent = 'Ir para Minha Estante';
+
+            avisoEstante.appendChild(linkEstante);
+          }
+
+          return;
+        }
+
+        atualizarBotaoEstante();
+
+        if (resultado.adicionado) {
+          avisoEstante.textContent = resultado.mensagem;
+        }
+      } finally {
+        operacaoEmAndamento = false;
+
+        botaoAdicionar.disabled = !sessaoInicializada || livroSalvo;
       }
     });
   }

@@ -1,5 +1,29 @@
 import { autorizarAdicao } from './autorizacao-estante.js';
 
+let auth = null;
+let falhaAutenticacao = false;
+
+// INICIALIZAR A AUTENTICAÇÃO SEM BLOQUEAR O FORMULÁRIO
+async function iniciarAutenticacaoEstante() {
+  try {
+    const moduloFirebase = await import('./firebase-config.js');
+
+    await import('./estante.js');
+    await moduloFirebase.auth.authStateReady();
+
+    auth = moduloFirebase.auth;
+  } catch (erro) {
+    falhaAutenticacao = true;
+
+    console.error(
+      'Não foi possível inicializar a autenticação:',
+      erro.code || erro.name,
+    );
+  }
+}
+
+iniciarAutenticacaoEstante();
+
 // prévia dinâmica da leitura
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -217,8 +241,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (botaoSalvar.disabled) return;
     botaoSalvar.disabled = true;
 
+    // IDENTIFICAR A CONTA QUE INICIOU O CADASTRO
+    const uidInicial = auth?.currentUser?.uid;
+
     try {
+      // VERIFICAR A DISPONIBILIDADE DA AUTENTICAÇÃO
+      if (!auth) {
+        mostrarMensagem(
+          falhaAutenticacao
+            ? 'A Minha Estante está temporariamente indisponível. Recarregue a página para tentar novamente.'
+            : 'A autenticação ainda está sendo carregada. Tente novamente.',
+        );
+        return;
+      }
+
       if (!(await autorizarAdicao(botaoSalvar))) return;
+
+      if (!uidInicial || auth.currentUser?.uid !== uidInicial) {
+        mostrarMensagem(
+          'A sessão mudou ou ainda estava sendo carregada. Confira os dados e tente novamente.',
+        );
+        return;
+      }
 
       const arquivo = campoImagem.files[0];
 
@@ -234,7 +278,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         capa = await compactarCapa(arquivo);
-        if (!(await autorizarAdicao(botaoSalvar))) return;
+      }
+
+      // CONFIRMAR QUE A CONTA CONTINUA SENDO A MESMA
+      if (auth.currentUser?.uid !== uidInicial) {
+        mostrarMensagem(
+          'Sua sessão mudou durante o cadastro. Confira os dados e tente novamente.',
+        );
+        return;
       }
 
       // RECOLHER OS DADOS DO FORMULÁRIO

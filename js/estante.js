@@ -1,9 +1,21 @@
+import { auth } from './firebase-config.js';
 /*gerenciamento da estante*/
 
 window.LPF_ESTANTE = (() => {
   // IDENTIFICADOR DOS DADOS NO NAVEGADOR
-  const CHAVE_STORAGE = 'lpf_estante_v1';
+  const PREFIXO_STORAGE = 'lpf_estante_v1';
   const LIMITE_LIVROS = 15;
+
+  // IDENTIFICAR A ESTANTE DO USUÁRIO AUTENTICADO
+  function obterChaveStorage() {
+    const usuario = auth.currentUser;
+
+    if (!usuario || !usuario.uid) {
+      throw new Error('Usuário não autenticado.');
+    }
+
+    return `${PREFIXO_STORAGE}_${usuario.uid}`;
+  }
 
   function verificarLimite(livros) {
     if (livros.length >= LIMITE_LIVROS) {
@@ -21,7 +33,7 @@ window.LPF_ESTANTE = (() => {
 
   // LER OS LIVROS SALVOS
   function lerEstante() {
-    const dados = localStorage.getItem(CHAVE_STORAGE);
+    const dados = localStorage.getItem(obterChaveStorage());
 
     if (!dados) {
       return [];
@@ -65,6 +77,11 @@ window.LPF_ESTANTE = (() => {
         totalPaginas: total,
       };
     });
+  }
+
+  // SALVAR OS LIVROS DO USUÁRIO AUTENTICADO
+  function salvarEstante(livros) {
+    localStorage.setItem(obterChaveStorage(), JSON.stringify(livros));
   }
 
   // LISTAR OS LIVROS
@@ -133,7 +150,7 @@ window.LPF_ESTANTE = (() => {
       estante.push(novoLivro);
 
       // SALVAR NO NAVEGADOR
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estante));
+      salvarEstante(estante);
 
       return {
         sucesso: true,
@@ -221,7 +238,7 @@ window.LPF_ESTANTE = (() => {
         comentario,
       };
 
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(livros));
+      salvarEstante(livros);
 
       return {
         sucesso: true,
@@ -252,7 +269,7 @@ window.LPF_ESTANTE = (() => {
 
       const estanteAtualizada = livros.filter((livro) => livro.id !== idLivro);
 
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estanteAtualizada));
+      salvarEstante(estanteAtualizada);
 
       return {
         sucesso: true,
@@ -419,7 +436,7 @@ window.LPF_ESTANTE = (() => {
 
       livros.push(novoLivro);
 
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(livros));
+      salvarEstante(livros);
 
       return {
         sucesso: true,

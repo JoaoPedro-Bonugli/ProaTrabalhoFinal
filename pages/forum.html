@@ -10,6 +10,8 @@
     <title>Fórum da comunidade | LPF</title>
     <link rel="stylesheet" href="../css/paginas-julio.css" />
     <link rel="stylesheet" href="../css/forum-joao.css" />
+    <link rel="stylesheet" href="../css/documentos-legais.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png" />
   </head>
   <body class="pagina-lpf pagina-descobrir pagina-forum">
     <header class="cabecalho">
@@ -43,7 +45,48 @@
           <a href="planosdefidelidade.html">Planos</a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Botão exibido para visitantes -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Perfil exibido para usuários autenticados -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -61,15 +104,20 @@
         </div>
 
         <div class="forum-acoes-topo">
-          <form class="forum-busca" role="search" action="forum.html" method="get">
+          <form
+            class="forum-busca"
+            role="search"
+            action="forum.html"
+            method="get"
+          >
             <label class="sr-only" for="buscarConversa">Buscar conversas</label>
             <input
               id="buscarConversa"
               type="search"
-              name="busca"
+              disabled
               placeholder="Buscar conversas"
             />
-            <button type="submit" aria-label="Buscar conversas">
+            <button type="button" disabled aria-label="Buscar conversas">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="10.8" cy="10.8" r="6.8"></circle>
                 <path d="m16 16 5 5"></path>
@@ -115,7 +163,10 @@
               <span class="avatar-iniciais" aria-hidden="true">MC</span>
               <div>
                 <strong>Marina Costa</strong>
-                <p>há 2 horas <span aria-hidden="true">·</span> Leitura em andamento</p>
+                <p>
+                  há 2 horas <span aria-hidden="true">·</span> Leitura em
+                  andamento
+                </p>
               </div>
             </div>
 
@@ -170,16 +221,19 @@
             </div>
 
             <form class="form-resposta" action="forum.html" method="get">
-              <label class="avatar-iniciais avatar-proprio" for="responderConversa">
+              <label
+                class="avatar-iniciais avatar-proprio"
+                for="responderConversa"
+              >
                 VC
               </label>
               <input
                 id="responderConversa"
                 type="text"
-                name="resposta"
+                disabled
                 placeholder="Compartilhe sua opinião..."
               />
-              <button type="submit">Comentar</button>
+              <button type="button" disabled>Comentar</button>
             </form>
           </article>
         </section>
@@ -194,7 +248,11 @@
 
           <section class="forum-painel painel-conversas">
             <h2>Mais conversas para você</h2>
-            <a class="sugestao-conversa" href="#recomendacoes" id="recomendacoes">
+            <a
+              class="sugestao-conversa"
+              href="#recomendacoes"
+              id="recomendacoes"
+            >
               <strong>Qual livro te tirou de uma ressaca literária?</strong>
               <span>Recomendações · 18 comentários</span>
             </a>
@@ -221,15 +279,17 @@
       <section class="forum-nova-discussao" id="nova-discussao">
         <h2>Comece uma nova conversa</h2>
         <form action="forum.html" method="get">
-          <label for="tituloDiscussao">Qual assunto você quer compartilhar?</label>
+          <label for="tituloDiscussao"
+            >Qual assunto você quer compartilhar?</label
+          >
           <input
             id="tituloDiscussao"
             type="text"
-            name="titulo"
+            disabled
             placeholder="Escreva o título da discussão"
             required
           />
-          <button type="submit">Criar discussão</button>
+          <button type="button" disabled>Criar discussão</button>
         </form>
       </section>
     </main>
@@ -252,22 +312,25 @@
         <div class="footer-info">
           <div class="footer-column">
             <h3>Contatos:</h3>
-            <p>WhatsApp: +55 1140228922</p>
+            <p>WhatsApp: +55 1040228922</p>
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
+            <p>SAC: 1040028922</p>
           </div>
           <div class="footer-column">
             <h3>Central de ajuda para associados:</h3>
-            <p>Termos de serviço e política de privacidade</p>
+            <p class="links-documentos-legais">
+              <a href="./TermosDeUso.html">Termos de Uso</a> e
+              <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
             <p>Políticas de cookies</p>
             <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
             </p>
           </div>
           <div class="footer-column">
             <h3>Suporte:</h3>
-            <p>SAC: 1140028922</p>
-            <p>WhatsApp: +55 1140228922</p>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
           </div>
         </div>
@@ -286,5 +349,6 @@
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script src="../js/menu-lpf.js" defer></script>
+    <script type="module" src="../js/perfil.js"></script>
   </body>
 </html>
