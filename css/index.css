@@ -572,13 +572,13 @@ img {
 }
 
 .cta .btn {
-  align-self: flex-start; /* botão não vai pro centro */
+  align-self: flex-start; 
 }
 
 .img-cta {
   width: 180px;
   height: auto;
-  flex-shrink: 0; /* imagem não amassa */
+  flex-shrink: 0; 
 }
 /* FOOTER */
 .pagina-lpf .footer,

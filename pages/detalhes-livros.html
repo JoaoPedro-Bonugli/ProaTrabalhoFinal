@@ -9,7 +9,89 @@
 </head>
 <body class="pagina-lpf">
   <!-- SEU HEADER AQUI -->
+<!-- HEADER -->
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a href="./index.html" class="logo">
+          <img
+            src="/assets/1_HOME_1/Logo.png"
+            alt="Logo dos Livros para o Futuro"
+          />
+          <span>L.P.F</span>
+        </a>
+        <!--botão MENU HAMBURGUER-->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="botaoMenu"
+          aria-label="Abrir menu de navegação"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
+        <!--nav principal-->
+        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+          <a href="/index.html">Início</a>
+
+          <a href="/pages/MinhaEstante.html"> Minha Estante </a>
+
+          <a href="/pages/Descobrir.html"> Descobrir </a>
+
+          <a href="/pages/Comunidade.html"> Comunidade </a>
+
+          <a href="/pages/planosdefidelidade.html"> Planos </a>
+        </nav>
+
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Exibido quando não há usuário autenticado -->
+        <a href="./pages/login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Exibido quando existe uma sessão autenticada -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <!-- Botão para abrir o perfil -->
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <!-- Menu de opções do usuário -->
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
   <main class="detalhes-pagina">
     <div class="container">
       <a href="#" class="voltar">← Voltar à minha estante</a>
@@ -123,8 +205,62 @@
       </section>
     </div>
   </main>
+<!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
 
-  <!-- SEU FOOTER AQUI -->
-  <script src="../js/detalhes-livros.js"></script>
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+
+          <div class="footer-social">
+            <img
+              src="../assets/1_HOME_1/redes.png"
+              alt="Facebook, YouTube e Instagram"
+            />
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
+            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1040028922</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p class="links-documentos-legais">
+              <a href="/pages/TermosDeUso.html">Termos de Uso</a> e
+              <a href="/pages/PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
+            <p>Políticas de cookies</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
+        </div>
+      </div>
+    </footer>
+    <!--acessibilidade-->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script src="/js/menu-lpf.js"></script>
+  <script src="/js/detalhes-livros.js"></script>
 </body>
 </html>
