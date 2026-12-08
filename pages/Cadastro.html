@@ -7,6 +7,8 @@
     <title>Cadastro | LPF</title>
 
     <link rel="stylesheet" href="../css/autenticacao-alt.css" />
+    <link rel="stylesheet" href="../css/documentos-legais.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
   </head>
 
   <body class="pagina-cadastro-alt">
@@ -51,7 +53,7 @@
               <p>Faça parte da comunidade do LPF.</p>
             </div>
 
-            <form id="formCadastroAlternativo">
+            <form id="formCadastroAlternativo" method="post">
               <!-- NOME COMPLETO -->
               <div class="cadastro-alt-campo">
                 <label for="cadastroAltNome"> Nome e sobrenome </label>
@@ -60,7 +62,6 @@
                   <input
                     type="text"
                     id="cadastroAltNome"
-                    name="nome"
                     placeholder="Digite aqui seu nome e sobrenome"
                     autocomplete="name"
                     required
@@ -76,7 +77,6 @@
                   <input
                     type="email"
                     id="cadastroAltEmail"
-                    name="email"
                     placeholder="Digite aqui seu e-mail"
                     autocomplete="email"
                     required
@@ -94,7 +94,6 @@
                   <input
                     type="email"
                     id="cadastroAltConfirmarEmail"
-                    name="confirmarEmail"
                     placeholder="Digite novamente seu e-mail"
                     autocomplete="off"
                     required
@@ -112,7 +111,6 @@
                   <input
                     type="password"
                     id="cadastroAltSenha"
-                    name="senha"
                     placeholder="Crie uma senha"
                     autocomplete="new-password"
                     minlength="8"
@@ -150,9 +148,9 @@
               </button>
 
               <!-- TERMOS -->
-              <p class="cadastro-alt-termos">
-                Ao criar sua conta, você concorda com os
-                <strong>Termos de Uso e a Política de Privacidade.</strong>
+              <p class="cadastro-alt-termos links-documentos-legais">
+                Ao criar sua conta, você concorda com os <a href="./TermosDeUso.html">Termos de Uso</a>.
+                Consulte nossa <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a> para entender como seus dados são tratados.
               </p>
             </form>
           </div>

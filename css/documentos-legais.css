@@ -1,0 +1,124 @@
+.links-documentos-legais a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cadastro-alt-termos.links-documentos-legais a {
+  color: #5d3a29;
+  font-weight: 600;
+}
+
+.links-documentos-legais a:focus-visible,
+.pagina-documento-legal a:focus-visible,
+.corpo-documento:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pagina-documento-legal {
+  margin: 0;
+  background: #fdf3e7;
+  color: #3e2a20;
+  font: 1rem/1.65 'Segoe UI', Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.largura-documento {
+  box-sizing: border-box;
+  width: min(100%, 49rem);
+  padding-inline: clamp(1rem, 5vw, 2.5rem);
+  margin-inline: auto;
+}
+
+.cabecalho-documento,
+.rodape-documento {
+  background: #5d3a29;
+  color: #fff7ed;
+}
+
+.cabecalho-documento a,
+.rodape-documento a {
+  color: inherit;
+}
+
+.marca-documento {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca-documento img {
+  flex: none;
+  object-fit: contain;
+}
+
+.pular-documento {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1;
+  padding: 0.35rem 0.75rem;
+  background: #fff7ed;
+  color: #3e2a20;
+  clip-path: inset(50%);
+}
+
+.pular-documento:focus {
+  clip-path: none;
+}
+
+.corpo-documento {
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.corpo-documento h1,
+.corpo-documento h2 {
+  line-height: 1.2;
+}
+
+.corpo-documento h1 {
+  margin-block: 0 1rem;
+  font-size: clamp(1.9rem, 6vw, 2.75rem);
+}
+
+.corpo-documento h2 {
+  margin-block: 0 0.65rem;
+  font-size: 1.35rem;
+}
+
+.corpo-documento section + section {
+  margin-block-start: 2rem;
+}
+
+.corpo-documento a {
+  color: #663d2a;
+  text-underline-offset: 0.15em;
+}
+
+.aviso-documento,
+.sumario-documento {
+  padding: 0.9rem 1rem;
+  border: 1px solid #a07a66;
+  border-radius: 0.5rem;
+  background: #fff7ed;
+}
+
+.sumario-documento {
+  margin-block-end: 2rem;
+}
+
+.sumario-documento ol {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.rodape-documento nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}

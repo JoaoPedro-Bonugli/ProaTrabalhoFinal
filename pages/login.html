@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../css/autenticacao-alt.css" />
     <script type="module" src="../js/login.js"></script>
     <script type="module" src="../js/login-google.js"></script>
+    <link rel="stylesheet" href="../css/documentos-legais.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
   </head>
 
   <body class="pagina-login">
@@ -38,7 +40,7 @@
           <div class="login-formulario">
             <h1 id="tituloLogin">Login</h1>
 
-            <form id="formLogin">
+            <form id="formLogin" method="post">
               <!-- USUÁRIO -->
               <div class="login-campo">
                 <label for="loginUsuario">E-mail</label>
@@ -56,7 +58,6 @@
                   <input
                     type="email"
                     id="loginUsuario"
-                    name="email"
                     placeholder="Digite seu e-mail"
                     autocomplete="email"
                     required
@@ -81,7 +82,6 @@
                   <input
                     type="password"
                     id="loginSenha"
-                    name="senha"
                     placeholder="Digite sua senha"
                     autocomplete="current-password"
                     required
@@ -166,6 +166,10 @@
 
               <p class="login-social-aviso">
                 Facebook e Apple estarão disponíveis em breve.
+              </p>
+              <p class="login-social-aviso links-documentos-legais">
+                Antes de entrar com Google, consulte os <a href="./TermosDeUso.html">Termos de Uso</a>
+                e a <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>.
               </p>
             </div>
           </div>

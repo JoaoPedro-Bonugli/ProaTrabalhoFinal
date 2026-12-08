@@ -1,3 +1,5 @@
+import './estante.js';
+import { auth } from './firebase-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
 
 /*exibição e filtros dos livros*/
@@ -18,6 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!estante || !catalogo || !grade || !filtro || !mensagemVazia) {
     console.error('Não foi possível carregar a Minha Estante.');
     return;
+  }
+
+  // CONTROLAR A SESSÃO DA ESTANTE
+  let uidExibido = null;
+  let sessaoInicializada = false;
+
+  function sessaoDaEstanteValida(uid = uidExibido) {
+    return uid !== null && uid === uidExibido && auth.currentUser?.uid === uid;
   }
 
   const nomesStatus = {
@@ -147,6 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // EXIBIR ESTANTE
   function renderizarEstante() {
+    // NÃO EXIBIR DADOS SEM UMA SESSÃO VÁLIDA
+    if (!sessaoDaEstanteValida()) {
+      grade.replaceChildren();
+      atualizarContadores([]);
+      mensagemVazia.hidden = true;
+      return;
+    }
     const livros = estante.listar();
     const statusSelecionado = filtro.value;
 
@@ -195,9 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ATUALIZAR AO MUDAR O FILTRO
   filtro.addEventListener('change', renderizarEstante);
 
-  // CARREGAR OS LIVROS AO ABRIR A PÁGINA
-  renderizarEstante();
-
   // MODAL DE GERENCIAMENTO
 
   const modal = document.querySelector('#modalEstante');
@@ -210,6 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ABRIR MODAL
   function abrirModal(idLivro) {
+    if (!sessaoDaEstanteValida()) return;
     const registro = estante.buscar(idLivro);
     const livro = registro?.origem === 'manual' ? registro : catalogo[idLivro];
 
@@ -251,7 +266,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // EXIBIR FORMULÁRIO DE EDIÇÃO
   document.querySelector('#abrirEdicao').addEventListener('click', () => {
+    if (!sessaoDaEstanteValida()) return;
+
     const registro = estante.buscar(livroSelecionado);
+
+    if (!registro) return;
 
     document.querySelector('#edicaoStatus').value = registro.status;
 
@@ -280,7 +299,18 @@ document.addEventListener('DOMContentLoaded', () => {
   formEdicao.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     const id = livroSelecionado;
-    if (!(await usuarioDaEstante()) || !modal.open || id !== livroSelecionado) return;
+    const uid = uidExibido;
+    const usuario = await usuarioDaEstante();
+
+    if (
+      !id ||
+      !sessaoDaEstanteValida(uid) ||
+      usuario?.uid !== uid ||
+      !modal.open ||
+      id !== livroSelecionado
+    ) {
+      return;
+    }
 
     const alteracoes = {
       status: document.querySelector('#edicaoStatus').value,
@@ -301,36 +331,85 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.close();
     renderizarEstante();
   });
-  document.querySelector('#removerLivro').addEventListener('click', async () => {
-    const id = livroSelecionado;
-    if (!id || !(await usuarioDaEstante()) || !modal.open || id !== livroSelecionado) return;
+  document
+    .querySelector('#removerLivro')
+    .addEventListener('click', async () => {
+      const id = livroSelecionado;
+      const uid = uidExibido;
+      const usuario = await usuarioDaEstante();
 
-    const titulo =
-      estante.buscar(livroSelecionado)?.titulo ||
-      catalogo[livroSelecionado]?.titulo ||
-      'este livro';
+      if (
+        !id ||
+        !sessaoDaEstanteValida(uid) ||
+        usuario?.uid !== uid ||
+        !modal.open ||
+        id !== livroSelecionado
+      ) {
+        return;
+      }
 
-    // PEDIR CONFIRMAÇÃO
-    const confirmar = window.confirm(
-      `Deseja remover "${titulo}" da sua estante?\n\n` +
-        'O progresso, a avaliação e o comentário ' +
-        'também serão apagados.',
-    );
+      const titulo =
+        estante.buscar(livroSelecionado)?.titulo ||
+        catalogo[livroSelecionado]?.titulo ||
+        'este livro';
 
-    if (!confirmar) return;
+      // PEDIR CONFIRMAÇÃO
+      const confirmar = window.confirm(
+        `Deseja remover "${titulo}" da sua estante?\n\n` +
+          'O progresso, a avaliação e o comentário ' +
+          'também serão apagados.',
+      );
 
-    // EXECUTAR A REMOÇÃO
-    const resultado = estante.remover(livroSelecionado);
+      if (
+        !confirmar ||
+        !sessaoDaEstanteValida(uid) ||
+        !modal.open ||
+        id !== livroSelecionado
+      ) {
+        return;
+      }
 
-    if (!resultado.sucesso) {
-      window.alert(resultado.mensagem);
+      // EXECUTAR A REMOÇÃO
+      const resultado = estante.remover(livroSelecionado);
+
+      if (!resultado.sucesso) {
+        window.alert(resultado.mensagem);
+        return;
+      }
+
+      modal.close();
+      livroSelecionado = null;
+
+      // ATUALIZAR OS CARDS E CONTADORES
+      renderizarEstante();
+    });
+
+  // MONITORAR A SESSÃO DO USUÁRIO
+  auth.onAuthStateChanged((usuario) => {
+    const novoUid = usuario?.uid ?? null;
+
+    // LIMPAR A INTERFACE AO TROCAR DE CONTA
+    if (sessaoInicializada && novoUid !== uidExibido) {
+      uidExibido = null;
+      livroSelecionado = null;
+
+      grade.replaceChildren();
+      atualizarContadores([]);
+      mensagemVazia.hidden = true;
+
+      if (modal.open) {
+        modal.close();
+      }
+
+      formEdicao.reset();
+
+      window.location.reload();
       return;
     }
 
-    modal.close();
-    livroSelecionado = null;
+    uidExibido = novoUid;
+    sessaoInicializada = true;
 
-    // ATUALIZAR OS CARDS E CONTADORES
     renderizarEstante();
   });
 });
