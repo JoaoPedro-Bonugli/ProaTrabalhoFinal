@@ -5,6 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minha Estante | LPF</title>
     <link rel="stylesheet" href="../css/paginas-julio.css" />
+    <script type="module">
+      import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+      import { auth } from '../js/firebase-config.js';
+
+      // Modal de autenticação
+      const modalLogin = document.getElementById('modalLoginObrigatorio');
+
+      // Impede fechar o modal pressionando ESC
+      modalLogin.addEventListener('cancel', (evento) => {
+        evento.preventDefault();
+      });
+
+      // Verifica a autenticação do usuário
+      onAuthStateChanged(
+        auth,
+        (usuario) => {
+          if (!usuario) {
+            // Usuário não autenticado: exibe o aviso
+            if (!modalLogin.open) {
+              modalLogin.showModal();
+            }
+          } else {
+            // Usuário autenticado: permite acesso normal
+            if (modalLogin.open) {
+              modalLogin.close();
+            }
+          }
+        },
+        (erro) => {
+          console.error('Erro ao verificar autenticação:', erro);
+
+          // Em caso de erro, não libera a navegação
+          if (!modalLogin.open) {
+            modalLogin.showModal();
+          }
+        },
+      );
+    </script>
   </head>
   <body class="pagina-lpf pagina-descobrir pagina-estante">
     <!--header-->
@@ -44,7 +82,50 @@
           <a href="planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Exibido quando não há usuário autenticado -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Exibido quando existe uma sessão autenticada -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <!-- Botão para abrir o perfil -->
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <!-- Menu de opções do usuário -->
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -253,7 +334,9 @@
             <h3>Central de ajuda para associados:</h3>
             <p>Termos de serviço e política de privacidade</p>
             <p>Políticas de cookies</p>
-            <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+            </p>
           </div>
 
           <div class="footer-column">
@@ -270,13 +353,37 @@
       </div>
     </footer>
 
+    <!-- AVISO DE AUTENTICAÇÃO OBRIGATÓRIA -->
+    <dialog
+      id="modalLoginObrigatorio"
+      class="modal-login-obrigatorio"
+      aria-labelledby="tituloLoginObrigatorio"
+      closedby="none"
+    >
+      <div class="modal-login-conteudo">
+        <h2 id="tituloLoginObrigatorio">Acesso à Minha Estante</h2>
+
+        <p>
+          Para acessar sua estante, organizar seus livros e acompanhar suas
+          leituras, é necessário entrar na sua conta.
+        </p>
+
+        <a href="./login.html" class="modal-login-botao"> Ir para o Login </a>
+
+        <a href="../index.html" class="modal-login-voltar">
+          Voltar para a Home
+        </a>
+      </div>
+    </dialog>
+
     <!--acessibilidade-->
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 
     <!--javascript-->
     <script src="../js/livros.js" defer></script>
     <script src="../js/estante.js" defer></script>
-    <script src="../js/minha-estante.js" defer></script>
+    <script type="module" src="../js/minha-estante.js"></script>
     <script src="../js/menu-lpf.js" defer></script>
+    <script type="module" src="../js/perfil.js"></script>
   </body>
 </html>

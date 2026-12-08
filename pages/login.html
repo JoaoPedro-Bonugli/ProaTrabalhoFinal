@@ -1,98 +1,185 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Livros Para o Futuro - Login</title>
-    <link rel="stylesheet" href="../css/login-gaby.css"/>
+
+    <title>Login | LPF</title>
+
+    <link rel="stylesheet" href="../css/autenticacao-alt.css" />
+    <script type="module" src="../js/login.js"></script>
+    <script type="module" src="../js/login-google.js"></script>
   </head>
 
-  <body class="pagina-lpf">
-    <header class="cabecalho">
-      <div class="cabecalho-conteudo">
-        <a href="../index.html" class="logo">
-          <img
-            src="../assets/1_HOME_1/Logo.png"
-            alt="Logo dos Livros para o Futuro"
-          />
-          <span>L.P.F</span>
-        </a>
-        <!--botão MENU HAMBURGUER-->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="botaoMenu"
-          aria-label="Abrir menu de navegação"
-          aria-controls="menuPrincipal"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+  <body class="pagina-login">
+    <main class="login-area">
+      <section class="login-card" aria-labelledby="tituloLogin">
+        <!-- CABEÇALHO DO CARTÃO -->
+        <header class="login-topo">
+          <a href="../index.html" class="login-marca">
+            <img src="../assets/1_HOME_1/autenticacao/logo-lpf.png" alt="" />
 
-        <!--nav principal-->
-        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
+            <div class="login-marca-texto">
+              <strong>L.P.F</strong>
+              <small>Livros para o Futuro</small>
+            </div>
+          </a>
 
-          <a href="MinhaEstante.html"> Minha Estante </a>
+          <div class="login-cadastro-topo">
+            <span>Ainda não tem uma conta?</span>
 
-          <a href="Descobrir.html"> Descobrir </a>
+            <a href="Cadastro.html" class="login-cadastrar"> Cadastre-se </a>
+          </div>
+        </header>
 
-          <a href="Comunidade.html"> Comunidade </a>
+        <!-- CONTEÚDO -->
+        <div class="login-conteudo">
+          <!-- FORMULÁRIO -->
+          <div class="login-formulario">
+            <h1 id="tituloLogin">Login</h1>
 
-          <a href="planosdefidelidade.html"> Planos </a>
-        </nav>
+            <form id="formLogin">
+              <!-- USUÁRIO -->
+              <div class="login-campo">
+                <label for="loginUsuario">E-mail</label>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
-      </div>
-    </header>
+                <div class="login-input-container">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="login-icone"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m3 7 9 6 9-6"></path>
+                  </svg>
 
-  <main class="main-container">
-    <section class="login-section">
-      <form id="form-login" class="form-login">
-        <img src="../imagens home/Logo-login 1.png" alt="Logo-login" class="login-logo">
-        <h1 class="login-title">Bem-vindo!</h1>
+                  <input
+                    type="email"
+                    id="loginUsuario"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
 
-        <!-- CAMPO USUÁRIO -->
-         <div class="texto-email">
-          <h2>Email ou login</h2>
-         </div>
-        <div class="input-box">
-          <input type="text" placeholder="seuemail@exemplo.com/Login" id="email" class="input-field" required>
-          <i class="bx bxs-user input-icon"></i>
+              <!-- SENHA -->
+              <div class="login-campo">
+                <label for="loginSenha">Senha</label>
+
+                <div class="login-input-container login-campo-senha">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    class="login-icone"
+                  >
+                    <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                  </svg>
+
+                  <input
+                    type="password"
+                    id="loginSenha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    id="mostrarSenha"
+                    class="login-visibilidade"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false"
+                  >
+                    Mostrar
+                  </button>
+                </div>
+              </div>
+
+              <!-- MENSAGENS DO SISTEMA -->
+              <p
+                id="mensagemLogin"
+                class="login-mensagem"
+                role="status"
+                aria-live="polite"
+              ></p>
+
+              <!-- BOTÃO ENTRAR -->
+              <button type="submit" class="login-botao" disabled>Entrar</button>
+
+              <!-- RECUPERAÇÃO DE SENHA -->
+              <a href="../pages/RecuperarSenha.html" class="login-recuperar">
+                Esqueci a senha
+              </a>
+            </form>
+
+            <!-- LOGIN SOCIAL -->
+            <div class="login-social">
+              <p class="login-social-titulo">
+                <span>ou</span>
+              </p>
+
+              <div class="login-social-botoes">
+                <!-- FACEBOOK -->
+                <button
+                  type="button"
+                  class="login-social-botao"
+                  aria-label="Entrar com Facebook - em breve"
+                  title="Disponível após integração"
+                  disabled
+                >
+                  <img
+                    src="../assets/1_HOME_1/autenticacao/facebook.png"
+                    alt=""
+                  />
+                </button>
+
+                <!-- APPLE -->
+                <button
+                  type="button"
+                  class="login-social-botao"
+                  aria-label="Entrar com Apple - em breve"
+                  title="Disponível após integração"
+                  disabled
+                >
+                  <img src="../assets/1_HOME_1/autenticacao/apple.png" alt="" />
+                </button>
+
+                <!-- GOOGLE -->
+                <button
+                  type="button"
+                  id="btnLoginGoogle"
+                  class="login-social-botao"
+                  aria-label="Entrar com Google"
+                  title="Entrar com Google"
+                  disabled
+                >
+                  <img
+                    src="../assets/1_HOME_1/autenticacao/google.png"
+                    alt=""
+                  />
+                </button>
+              </div>
+
+              <p class="login-social-aviso">
+                Facebook e Apple estarão disponíveis em breve.
+              </p>
+            </div>
+          </div>
+
+          <!-- ILUSTRAÇÃO -->
+          <div class="login-ilustracao">
+            <img
+              src="../assets/1_HOME_1/autenticacao/livros-login.png"
+              alt=""
+              class="login-livros"
+            />
+          </div>
         </div>
-
-        <!-- CAMPO SENHA -->
-         <div class="texto-senha">
-          <h2>Senha</h2>
-        </div>
-        <div class="input-box">
-          <input type="password" placeholder="Senha" id="senha" class="input-field" required>
-          <i class="bx bxs-lock-alt input-icon" id="tsenha" style="cursor: pointer;"></i>
-        </div>
-
-        <!-- OPÇÕES LEMBRAR ME E ESQUECI A SENHA -->
-        <div class="relembre-me">
-          <label class="checkbox-label">
-            <input type="checkbox" id="lembrar">
-            Lembrar senha
-          </label>
-          <a href="#" class="forgot-link">Esqueci a senha</a>
-        </div>
-
-        <!-- BOTÃO LOGIN -->
-        <button type="submit" class="btn-login" id="btn-login">Login</button>
-
-        <!-- REGISTRO -->
-        <div class="link-registro">
-          <p>Não tem uma conta? <a href="#" class="register-link">Cadastre-se</a></p>
-        </div>
-      </form>
-    </section>
-  </main>
-    <footer>cabecalho final da página</footer>
-
-    <script src="../js/menu-lpf.js" defer></script>
+      </section>
+    </main>
   </body>
 </html>

@@ -2,12 +2,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family:  'Segoe UI', Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 body {
   background: #fdf3e7;
   color: #333;
-   padding-top: 90px;
+  padding-top: 90px;
 }
 .container {
   max-width: 1100px;
@@ -31,8 +31,8 @@ body {
 /* TEXTOS */
 h1 {
   font-size: 58px;
-  font-weight: 900; 
-  color: #2b170c; 
+  font-weight: 900;
+  color: #2b170c;
   line-height: 1.05;
   letter-spacing: -1px;
   margin-bottom: 15px;
@@ -47,7 +47,6 @@ h2 {
 h4 {
   color: #5c3a21;
   margin-bottom: 8px;
-  
 }
 p {
   color: #666;
@@ -151,7 +150,9 @@ a {
 
   border-bottom: 2px solid transparent;
 
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .pagina-lpf .menu a:hover,
@@ -183,7 +184,10 @@ a {
   font-size: 16px;
   font-weight: 700;
   margin-left: 60px;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .pagina-lpf .perfil:hover {
@@ -251,13 +255,13 @@ a {
 
   /* LOGO MOBILE */
 
- .pagina-lpf .logo {
-  margin-right: 0;
-  font-size: 18px;
-  gap: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+  .pagina-lpf .logo {
+    margin-right: 0;
+    font-size: 18px;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
   .pagina-lpf .logo img {
     width: 36px;
@@ -267,9 +271,9 @@ a {
   /* EXIBIR BOTÃO HAMBÚRGUER */
 
   .pagina-lpf .menu-toggle {
-   display: flex;
-  flex-shrink: 0;
-  margin-left: 4px;
+    display: flex;
+    flex-shrink: 0;
+    margin-left: 4px;
   }
 
   .pagina-lpf .menu-toggle:hover {
@@ -332,12 +336,12 @@ a {
 
   /* BOTÃO ENTRAR MOBILE */
 
- .pagina-lpf .perfil {
-  flex-shrink: 0;
-  min-width: 120px;
-  margin-left: auto;
-  padding: 10px 24px;
-  font-size: 13px;
+  .pagina-lpf .perfil {
+    flex-shrink: 0;
+    min-width: 120px;
+    margin-left: auto;
+    padding: 10px 24px;
+    font-size: 13px;
   }
 
   /* ANIMAÇÃO DO HAMBÚRGUER VIRANDO X */
@@ -390,6 +394,10 @@ a {
   color: #5c3a21;
   padding: 15px 45px;
 }
+#conviteCadastro[hidden] {
+  display: none;
+}
+
 .btn-borda {
   background: white;
   color: #5c3a21;
@@ -431,7 +439,7 @@ a {
   text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: flex-start; 
+  align-items: flex-start;
 }
 .icone-img {
   width: 48px;
@@ -441,9 +449,9 @@ a {
   margin: 0 0 20px 0; /* 0 em cima, 0 na esquerda, 20px embaixo */
   border-radius: 0;
 }
-.icone-img2{
-   width: 42px;
-  height: 42  px;
+.icone-img2 {
+  width: 42px;
+  height: 42 px;
   object-fit: contain; /* não deixa sua imagem esticar */
   display: block;
   margin: 0 0 20px 0; /* 0 em cima, 0 na esquerda, 20px embaixo */
@@ -518,7 +526,7 @@ img {
 .sobre-grid .btn {
   margin-top: 20px;
 }
-.sobrepar{
+.sobrepar {
   font-size: 20px;
   margin-top: -50px;
 }
@@ -527,9 +535,8 @@ img {
   padding: 20px 60px; /* aumenta o botão */
   font-size: 18px; /* aumenta o texto Faça Parte */
   margin-top: 50px; /* desgruda do parágrafo */
-  border-radius: 15px ;
+  border-radius: 15px;
 }
-
 
 .cta {
   background: #5c3a21;
@@ -540,7 +547,6 @@ img {
   justify-content: space-between;
   gap: 30px;
 }
-
 
 .cta > div {
   flex: 1;
@@ -692,8 +698,6 @@ img {
   font-size: 11px;
 }
 
-
-
 /* ACESSIBILIDADE - REDUÇÃO DE MOVIMENTO */
 
 @media (prefers-reduced-motion: reduce) {
@@ -705,7 +709,6 @@ img {
 /* RESPONSIVIDADE(footer) - TABLETS E CELULARES Até 768px*/
 
 @media (max-width: 768px) {
-
   .pagina-lpf .footer {
     padding: 35px 20px 20px;
   }
@@ -745,7 +748,6 @@ img {
 /* RESPONSIVIDADE (footer) - CELULARES PEQUENOS Até 480px*/
 
 @media (max-width: 480px) {
-
   .pagina-lpf .footer {
     padding: 30px 16px 18px;
   }
@@ -780,31 +782,31 @@ img {
   .cards-3,
   .footer-cols,
   .cta,
- .livros {
-  flex-direction: column;
-  align-items: center; /* centraliza os livros no meio */
-  gap: 12px;
-}
-.livros img {
-  flex: none;
-  width: 170px; /* aqui que diminui - era 100% da tela */
-  height: 240px;
-  object-fit: cover;
-}
- .recursos {
-  flex-direction: column; /* força ficar em coluna, um embaixo do outro */
-  flex-wrap: nowrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-}
-.recursos span {
-  flex: none;
-  width: 100%;
-  font-size: 26px; /* menor pra caber no celular */
-  line-height: 1.2;
-  text-align: center;
-}
+  .livros {
+    flex-direction: column;
+    align-items: center; /* centraliza os livros no meio */
+    gap: 12px;
+  }
+  .livros img {
+    flex: none;
+    width: 170px; /* aqui que diminui - era 100% da tela */
+    height: 240px;
+    object-fit: cover;
+  }
+  .recursos {
+    flex-direction: column; /* força ficar em coluna, um embaixo do outro */
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+  .recursos span {
+    flex: none;
+    width: 100%;
+    font-size: 26px; /* menor pra caber no celular */
+    line-height: 1.2;
+    text-align: center;
+  }
   .cta {
     text-align: center;
   }
@@ -815,4 +817,161 @@ img {
     flex-direction: column;
     gap: 10px;
   }
+}
+
+/* ========================================
+   PERFIL DO USUÁRIO - LPF
+======================================== */
+
+/* Área que contém o ícone e o menu */
+.area-perfil {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Respeita o atributo hidden do HTML */
+.area-perfil[hidden],
+.menu-perfil[hidden] {
+  display: none !important;
+}
+
+/* Ícone de usuário */
+.botao-perfil {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #bda38f;
+  border-radius: 50%;
+
+  background-color: #fff7ed;
+  color: #5d3a29;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botao-perfil:hover {
+  background-color: #ead7c5;
+}
+
+.botao-perfil:focus-visible {
+  outline: 2px solid #5d3a29;
+  outline-offset: 3px;
+}
+
+/* Menu suspenso */
+.menu-perfil {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 250px;
+  padding: 18px;
+
+  background-color: #fffaf5;
+  border: 1px solid #bda38f;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+/* Título do menu */
+.menu-perfil-titulo {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5d3a29;
+}
+
+/* Nome do usuário */
+.menu-perfil-nome {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #674b3b;
+  overflow-wrap: anywhere;
+}
+
+/* Botão para encerrar sessão */
+.menu-perfil-sair {
+  width: 100%;
+  padding: 11px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #5d3a29;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-perfil-sair:hover {
+  background-color: #794d36;
+}
+
+/* Esconde o botão Entrar quando o usuário está autenticado */
+#linkEntrar[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   ALINHAMENTO DO LOGIN E PERFIL
+========================================= */
+
+/* Reserva a mesma largura nos dois estados */
+#linkEntrar,
+#areaPerfil {
+  width: 85px;
+  flex: 0 0 85px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mantém o botão de perfil centralizado */
+#areaPerfil {
+  display: flex;
+}
+
+/* Oculta os elementos conforme a autenticação */
+#linkEntrar[hidden],
+#areaPerfil[hidden] {
+  display: none !important;
+}
+
+/* DESKTOP */
+@media (min-width: 769px) {
+  .pagina-lpf #areaPerfil {
+    flex: 0 0 160px;
+    width: 160px;
+    margin-left: 60px;
+    justify-content: flex-start;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #linkEntrar,
+  #areaPerfil {
+    width: 76px;
+    flex-basis: 76px;
+  }
+
+  #areaPerfil .botao-perfil {
+    transform: none;
+  }
+}
+
+#areaPerfil {
+  margin-left: auto;
 }

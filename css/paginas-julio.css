@@ -1,3 +1,5 @@
+@import url("./perfil.css");
+
 /* CORES DO PROJETO */
 .pagina-descobrir {
   --cor-marrom: #5d3a29;
@@ -2324,7 +2326,9 @@
   color: #ffffff;
   font-size: 15px;
   border-bottom: 2px solid transparent;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .pagina-lpf .menu a:hover,
@@ -2356,7 +2360,10 @@
   font-size: 16px;
   font-weight: 700;
   margin-left: 60px;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .pagina-lpf .perfil:hover {
@@ -2395,7 +2402,9 @@
   height: 3px;
   background-color: #ffffff;
   border-radius: 4px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 /* ==========================================
@@ -2513,6 +2522,67 @@
   }
 }
 
+/* FOOTER RESPONSIVO */
+
+@media (max-width: 768px) {
+  .pagina-descobrir .footer {
+    padding: 35px 20px 20px;
+  }
+
+  .pagina-descobrir .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 25px;
+  }
+
+  .pagina-descobrir .footer-social {
+    justify-content: flex-start;
+  }
+
+  .pagina-descobrir .footer-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+  }
+
+  .pagina-descobrir .footer-column h3 {
+    margin-bottom: 10px;
+  }
+
+  .pagina-descobrir .footer-column p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina-descobrir .footer {
+    padding: 30px 16px 18px;
+  }
+
+  .pagina-descobrir .footer-brand {
+    gap: 10px;
+  }
+
+  .pagina-descobrir .footer-brand img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pagina-descobrir .footer-brand strong {
+    font-size: 15px;
+  }
+
+  .pagina-descobrir .footer-social img {
+    width: 120px;
+  }
+
+  .pagina-descobrir .footer-bottom p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}
 
 /* ==========================================
    ANIMAÇÃO AUTOMÁTICA DO HEADER
@@ -2573,5 +2643,125 @@
   .pagina-estante .cabecalho,
   .pagina-adicionar .cabecalho {
     transition: none;
+  }
+}
+
+/* ==========================================
+   MODAL - LOGIN OBRIGATÓRIO
+========================================== */
+
+.modal-login-obrigatorio {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow-y: auto;
+
+  border: 1px solid #bda38f;
+  border-radius: 18px;
+
+  background-color: #fff9f2;
+  color: #5d3a29;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Fundo escurecido e desfocado */
+.modal-login-obrigatorio::backdrop {
+  background-color: rgba(35, 23, 16, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Conteúdo centralizado */
+.modal-login-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  padding: 36px 28px;
+  text-align: center;
+}
+
+/* Título */
+.modal-login-conteudo h2 {
+  margin: 0;
+  color: #5d3a29;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* Mensagem */
+.modal-login-conteudo p {
+  margin: 0;
+  color: #6b5547;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Botão de login */
+.modal-login-botao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  padding: 14px 20px;
+
+  border-radius: 10px;
+  background-color: #5d3a29;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.modal-login-botao:hover {
+  background-color: #794d36;
+}
+
+/* Voltar para a Home */
+.modal-login-voltar {
+  color: #795b48;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+button.modal-login-voltar {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.modal-login-voltar:hover {
+  color: #3e2418;
+}
+
+/* Acessibilidade */
+.modal-login-botao:focus-visible,
+.modal-login-voltar:focus-visible {
+  outline: 2px solid #5d3a29;
+  outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .modal-login-conteudo {
+    padding: 28px 20px;
+    gap: 16px;
+  }
+
+  .modal-login-conteudo h2 {
+    font-size: 21px;
+  }
+
+  .modal-login-conteudo p {
+    font-size: 14px;
   }
 }

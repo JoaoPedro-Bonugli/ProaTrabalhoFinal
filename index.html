@@ -44,7 +44,50 @@
           <a href="./pages/planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="./pages/login.html" class="perfil">Entrar</a>
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Exibido quando não há usuário autenticado -->
+        <a href="./pages/login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Exibido quando existe uma sessão autenticada -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <!-- Botão para abrir o perfil -->
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <!-- Menu de opções do usuário -->
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -63,7 +106,7 @@
             <a href="./pages/Descobrir.html" class="btn btn-marrom"
               >Explorar livros</a
             >
-            <a href="./pages/Cadastro.html" class="btn btn-borda"
+            <a href="./pages/Cadastro.html" class="btn btn-borda" id="conviteCadastro"
               >Criar conta</a
             >
           </div>
@@ -131,25 +174,41 @@
         <div class="cards-4">
           <div class="card">
             <span class="passo">Passo 1:</span>
-            <img src="./assets/1_HOME_1/icon user 1.png" alt="Cadastrar" class="icone-img"/>
+            <img
+              src="./assets/1_HOME_1/icon user 1.png"
+              alt="Cadastrar"
+              class="icone-img"
+            />
             <h4>CADASTRAR</h4>
             <p>Crie sua conta e comece sua jornada literária</p>
           </div>
           <div class="card">
             <span class="passo">Passo 2:</span>
-            <img src="./assets/1_HOME_1/icon estrela 1.png" alt="Avaliar" class="icone-img">
+            <img
+              src="./assets/1_HOME_1/icon estrela 1.png"
+              alt="Avaliar"
+              class="icone-img"
+            />
             <h4>AVALIAR</h4>
             <p>Deixe nota e avaliação para seus livros lidos</p>
           </div>
           <div class="card">
             <span class="passo">Passo 3:</span>
-            <img src="./assets/1_HOME_1/icon pasta 1.png" alt="Organizar" class="icone-img">
+            <img
+              src="./assets/1_HOME_1/icon pasta 1.png"
+              alt="Organizar"
+              class="icone-img"
+            />
             <h4>ORGANIZAR</h4>
             <p>Classifique e organize sua estante como quiser</p>
           </div>
           <div class="card">
             <span class="passo">Passo 4:</span>
-            <img src="./assets/1_HOME_1/iconComunidade.png" alt="comunidade" class="icone-img2">
+            <img
+              src="./assets/1_HOME_1/iconComunidade.png"
+              alt="comunidade"
+              class="icone-img2"
+            />
             <h4>COMUNIDADE</h4>
             <p>Conecte-se com a Comunidade e interaja com os demais leitores</p>
           </div>
@@ -192,7 +251,11 @@
           >
         </div>
         <!-- IMAGEM 9 - CTA -->
-        <img src="./assets/1_HOME_1/FaçaParte.png" alt="Livro aberto" class="img-cta" />
+        <img
+          src="./assets/1_HOME_1/FaçaParte.png"
+          alt="Livro aberto"
+          class="img-cta"
+        />
       </div>
     </section>
 
@@ -234,53 +297,56 @@
     </section>
 
     <!-- FOOTER -->
-   <footer class="footer">
-  <div class="footer-container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="../assets/1_HOME_1/Logo.png" alt="" />
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
 
-        <strong>LPF - Livros para o Futuro</strong>
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+
+          <div class="footer-social">
+            <img
+              src="../assets/1_HOME_1/redes.png"
+              alt="Facebook, YouTube e Instagram"
+            />
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>WhatsApp: +55 1140228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1140028922</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p>Termos de serviço e política de privacidade</p>
+            <p>Políticas de cookies</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1140028922</p>
+            <p>WhatsApp: +55 1140228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
+        </div>
       </div>
-
-      <div class="footer-social">
-        <img
-          src="../assets/1_HOME_1/redes.png"
-          alt="Facebook, YouTube e Instagram"
-        />
-      </div>
-    </div>
-
-    <div class="footer-info">
-      <div class="footer-column">
-        <h3>Contatos:</h3>
-        <p>WhatsApp: +55 1140228922</p>
-        <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-        <p>SAC: 1140028922</p>
-      </div>
-
-      <div class="footer-column">
-        <h3>Central de ajuda para associados:</h3>
-        <p>Termos de serviço e política de privacidade</p>
-        <p>Políticas de cookies</p>
-        <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73</p>
-      </div>
-
-      <div class="footer-column">
-        <h3>Suporte:</h3>
-        <p>SAC: 1140028922</p>
-        <p>WhatsApp: +55 1140228922</p>
-        <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 LPF - Livros para o Futuro</p>
-    </div>
-  </div>
-</footer>
- <!--acessibilidade-->
+    </footer>
+    <!--acessibilidade-->
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script src="./js/menu-lpf.js"></script>
+    <script type="module" src="./js/perfil.js"></script>
   </body>
 </html>

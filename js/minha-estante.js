@@ -1,3 +1,5 @@
+import { usuarioDaEstante } from './autorizacao-estante.js';
+
 /*exibição e filtros dos livros*/
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -275,8 +277,10 @@ document.addEventListener('DOMContentLoaded', () => {
     .addEventListener('click', () => modal.close());
 
   // SALVAR ALTERAÇÕES
-  formEdicao.addEventListener('submit', (evento) => {
+  formEdicao.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    const id = livroSelecionado;
+    if (!(await usuarioDaEstante()) || !modal.open || id !== livroSelecionado) return;
 
     const alteracoes = {
       status: document.querySelector('#edicaoStatus').value,
@@ -297,8 +301,9 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.close();
     renderizarEstante();
   });
-  document.querySelector('#removerLivro').addEventListener('click', () => {
-    if (!livroSelecionado) return;
+  document.querySelector('#removerLivro').addEventListener('click', async () => {
+    const id = livroSelecionado;
+    if (!id || !(await usuarioDaEstante()) || !modal.open || id !== livroSelecionado) return;
 
     const titulo =
       estante.buscar(livroSelecionado)?.titulo ||

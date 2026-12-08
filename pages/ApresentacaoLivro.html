@@ -44,7 +44,48 @@
           <a href="planosdefidelidade.html"> Planos </a>
         </nav>
 
-        <a href="Entrar.html" class="perfil">Entrar</a>
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Botão exibido para visitantes -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Perfil exibido para usuários autenticados -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -217,6 +258,7 @@
     <script src="../js/menu-lpf.js" defer></script>
     <script src="../js/livros.js" defer></script>
     <script src="../js/estante.js" defer></script>
-    <script src="../js/apresentacao-livro.js" defer></script>
+    <script type="module" src="../js/apresentacao-livro.js"></script>
+    <script type="module" src="../js/perfil.js"></script>
   </body>
 </html>
