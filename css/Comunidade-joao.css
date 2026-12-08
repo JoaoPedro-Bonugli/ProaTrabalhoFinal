@@ -7,7 +7,6 @@
   --cor-comunidade-acao: #b99580;
 
   margin: 0;
-  padding-top: 0;
   min-height: 100vh;
   /* background-color: #fdf3e7; */
   color: #333;;
@@ -17,15 +16,6 @@
 body{
   background-color: #fdf6ec;
   color: #333;
-}
-
-.pagina-comunidade .cabecalho {
-  position: relative;
-  z-index: 2;
-}
-
-.pagina-comunidade .perfil {
-  margin-left: 0;
 }
 
 .pagina-comunidade .botao-forum {
@@ -369,35 +359,6 @@ body{
     min-width: 0;
     min-height: 36px;
     padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  .pagina-comunidade .cabecalho-conteudo {
-    gap: 5px;
-    padding: 10px;
-  }
-
-  .pagina-comunidade .logo {
-    gap: 5px;
-    font-size: 16px;
-  }
-
-  .pagina-comunidade .logo img {
-    width: 32px;
-    height: 32px;
-  }
-
-  .pagina-comunidade .menu-toggle {
-    flex-basis: 36px;
-    width: 36px;
-    height: 38px;
-    padding: 6px;
-  }
-
-  .pagina-comunidade .perfil {
-    min-width: 72px;
-    min-height: 34px;
-    padding: 7px 10px;
     font-size: 12px;
   }
 

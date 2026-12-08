@@ -56,18 +56,28 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // MARCAR PÁGINA ATUAL NO MENU
-const linksMenu = document.querySelectorAll(".menu a");
+const linksMenu = document.querySelectorAll('.menu a');
 
-linksMenu.forEach(function(link) {
-  // Tira o marcado de todos
-  link.removeAttribute("aria-current");
+const paginaAtual = new URL(window.location.href);
 
-  // Se o link for igual a página que estou agora, marca ele
-  if (link.href === window.location.href) {
-    link.setAttribute("aria-current", "page");
+// O Fórum pertence à seção Comunidade
+if (paginaAtual.pathname.endsWith('/forum.html')) {
+  paginaAtual.pathname = paginaAtual.pathname.replace(
+    /\/forum\.html$/,
+    '/Comunidade.html',
+  );
+}
+
+linksMenu.forEach(function (link) {
+  link.removeAttribute('aria-current');
+
+  if (
+    link.origin === paginaAtual.origin &&
+    link.pathname === paginaAtual.pathname
+  ) {
+    link.setAttribute('aria-current', 'page');
   }
 });
-
 
 // HEADER - ESCONDE DESCENDO / APARECE SUBINDO
 let ultimaPosicao = window.scrollY;
