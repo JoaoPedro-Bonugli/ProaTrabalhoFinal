@@ -1,5 +1,6 @@
 import './estante.js';
 import { livroComPrevia } from './previa-leitura.js';
+import { progressoDigitalDoLivro } from './edicoes-leitura.js';
 import { auth } from './firebase-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
 
@@ -102,8 +103,8 @@ function inicializarMinhaEstante() {
       'p',
       'estante-progresso-texto',
       percentual === null
-        ? 'Progresso não informado'
-        : `${percentual}% concluído — ${lidas} de ${total} páginas`,
+        ? 'Edição do catálogo: total de páginas não informado'
+        : `${percentual}% da edição do catálogo — ${lidas} de ${total} páginas`,
     );
 
     const trilha = criarElemento('div', 'estante-progresso-trilha');
@@ -135,6 +136,13 @@ function inicializarMinhaEstante() {
     );
 
     card.append(capa, titulo, autor, status, progressoTexto, trilha, avaliacao);
+    const digital = progressoDigitalDoLivro(registro);
+    if (digital) {
+      card.append(criarElemento(
+        'p', 'estante-progresso-texto estante-progresso-digital',
+        'Edição digital: ' + digital.paginasLidas + ' de ' + digital.totalPaginas + ' páginas lidas',
+      ));
+    }
 
     return card;
   }
@@ -212,6 +220,15 @@ function inicializarMinhaEstante() {
 
   // ATUALIZAR AO MUDAR O FILTRO
   filtro.addEventListener('change', renderizarEstante);
+
+  window.addEventListener('pageshow', (evento) => {
+    if (evento.persisted && sessaoDaEstanteValida()) renderizarEstante();
+  });
+
+  window.addEventListener('storage', (evento) => {
+    if (!sessaoDaEstanteValida() || evento.storageArea !== window.localStorage) return;
+    if (evento.key === null || evento.key === estante.obterChaveStorage()) renderizarEstante();
+  });
 
   // MODAL DE GERENCIAMENTO
 

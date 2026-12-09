@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Detalhes do Livro - L.P.F</title>
+  <title>Detalhes do Livro | LPF</title>
   <link rel="stylesheet" href="../css/detalhe-livros.css" />
   <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
   </head>
@@ -53,7 +53,7 @@
             <div>
               <span class="tag-genero" id="detalhe-genero">GÊNERO</span>
               <h1 id="detalhe-titulo">Título do Livro</h1>
-              <p id="detalhe-autor">Autor</p>
+              <p id="detalhe-autor" class="detalhe-autor"></p>
               <p id="detalhe-categoria">Categoria</p>
               <p><span id="detalhe-paginas">320</span> páginas<br /><span id="detalhe-capitulos">8</span> capítulos</p>
             </div>
@@ -61,21 +61,22 @@
 
           <hr />
           <div class="leitura-topo">
-            <h3>Sua leitura</h3>
-            <span class="badge">Em leitura</span>
+            <h2>Sua leitura</h2>
+            <span class="badge" id="detalhe-status"></span>
           </div>
           <div class="progresso-texto">
-            <span>Páginas lidas: <b id="paginaAtualLabel">15</b> de <span id="detalhe-pagina-total">320</span></span>
+            <span>Edição do catálogo: <b id="paginaAtualLabel">15</b> de <span id="detalhe-pagina-total">320</span></span>
             <span><b id="porcentagemLabel">5%</b></span>
           </div>
           <div class="barra"><div class="barra-preenchida" id="barraProgresso"></div></div>
 
-          <button class="btn btn-marrom btn-bloco" id="btnContinuar">Registrar próxima página lida</button>
-          <button class="btn btn-marrom btn-bloco" id="btnBaixar" disabled>Download indisponível</button>
 
-          <hr />
-          <h3>Detalhes do arquivo</h3>
-          <div class="linha-detalhe"><span>Texto integral indisponível</span></div>
+          <section class="detalhe-disponibilidade" aria-labelledby="tituloDisponibilidade">
+            <h3 id="tituloDisponibilidade">Disponibilidade</h3>
+            <p id="disponibilidadeIntegral"></p>
+            <a class="btn btn-marrom btn-bloco" id="btnContinuar" hidden>Continuar para leitura integral</a>
+            <button class="btn btn-bloco" id="btnBaixar" type="button" disabled hidden>Download indisponível</button>
+          </section>
 
           <hr />
           <h3>Marcadores</h3>
@@ -92,7 +93,7 @@
         <!-- DIREITA - LEITOR -->
         <section class="card-leitor" id="areaLeitor">
           <div class="leitor-topo">
-            <div><small>PRÉVIA DO LIVRO</small><h2>Sinopse</h2></div>
+            <div><small>SOBRE A OBRA</small><h2>Sinopse</h2></div>
             <div class="controles-fonte">
               <button id="btnDiminuir">A-</button>
               <button id="btnAumentar">A+</button>
@@ -106,19 +107,9 @@
             <label><input type="radio" name="tema" value="sepia" /> Sépia</label>
           </div>
 
-          <article class="texto-livro" id="textoLivro">
-            <h3 id="leitor-titulo-texto">Título do capítulo</h3>
-            <p>Texto da prévia do livro vai aqui. Você edita depois.</p>
-            <p>Segundo parágrafo aqui.</p>
-          </article>
+          <article class="texto-livro" id="textoLivro"></article>
 
           <div class="leitor-rodape">
-            <button class="btn-link" id="btnSalvarPagina">🔖 Salvar página</button>
-            <div class="paginacao">
-              <button id="btnAnterior" aria-label="Reduzir páginas lidas">←</button>
-              <span><b id="paginaRodape">15</b> de <span id="detalhe-pagina-total-rodape">320</span></span>
-              <button id="btnProximo" aria-label="Aumentar páginas lidas">→</button>
-            </div>
             <button class="btn-link" id="btnTelaCheia">⛶ Tela cheia</button>
           </div>
         </section>

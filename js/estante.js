@@ -1,4 +1,5 @@
 import { auth } from './firebase-config.js';
+import { edicaoDigital } from './edicoes-leitura.js';
 /*gerenciamento da estante*/
 
 window.LPF_ESTANTE = (() => {
@@ -437,12 +438,52 @@ window.LPF_ESTANTE = (() => {
     }
   }
 
+  // A paginação digital pertence à sua edição e não altera a paginação do catálogo.
+  function atualizarLeituraDigital(idLivro, edicao, acao, pagina) {
+    const digital = edicaoDigital(idLivro);
+    if (!digital || digital.id !== edicao ||
+        !Number.isSafeInteger(pagina) || pagina < 0 || pagina >= digital.totalPaginas ||
+        !['abrir', 'ler', 'marcar'].includes(acao)) {
+      return { sucesso: false, mensagem: 'Alteração de leitura inválida.' };
+    }
+
+    try {
+      const livros = lerEstante();
+      const registro = livros.find(livro => livro.id === idLivro && livro.origem === 'catalogo');
+      if (!registro) {
+        return { sucesso: false, mensagem: 'Livro indisponível na sua estante.' };
+      }
+
+      const anterior = registro.leituraDigital;
+      const estado = anterior?.edicao === edicao
+        ? anterior
+        : { edicao, pagina: 0, lidas: [], marcadores: [] };
+
+      if (acao === 'abrir') estado.pagina = pagina;
+      if (acao === 'ler' && !estado.lidas.includes(pagina)) estado.lidas.push(pagina);
+      if (acao === 'marcar') {
+        estado.marcadores = estado.marcadores.includes(pagina)
+          ? estado.marcadores.filter(indice => indice !== pagina)
+          : [...estado.marcadores, pagina];
+      }
+
+      registro.leituraDigital = estado;
+      salvarEstante(livros);
+      return { sucesso: true, estado };
+    } catch (erro) {
+      console.error('Falha ao salvar leitura digital:', erro);
+      return { sucesso: false, mensagem: 'Não foi possível salvar na Minha Estante.' };
+    }
+  }
+
   // DISPONIBILIZAR AS FUNÇÕES PARA OUTRAS PÁGINAS
   return {
     listar,
     buscar,
     adicionar,
     adicionarManual,
+    atualizarLeituraDigital,
+    obterChaveStorage,
     atualizar,
     remover,
   };

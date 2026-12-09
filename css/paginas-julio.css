@@ -519,21 +519,21 @@
 
 /* FOOTER */
 
-.pagina-descobrir .footer {
+:is(.pagina-descobrir, .pagina-leitura) .footer {
   width: 100%;
   background-color: #3e2a20;
   color: #fdf6ec;
   padding: 46px 24px 24px;
 }
 
-.pagina-descobrir .footer-container {
+:is(.pagina-descobrir, .pagina-leitura) .footer-container {
   max-width: 1120px;
   margin: 0 auto;
 }
 
 /*parte de cima*/
 
-.pagina-descobrir .footer-top {
+:is(.pagina-descobrir, .pagina-leitura) .footer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -543,32 +543,32 @@
   border-bottom: 1px solid #6b5042;
 }
 
-.pagina-descobrir .footer-brand {
+:is(.pagina-descobrir, .pagina-leitura) .footer-brand {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.pagina-descobrir .footer-brand img {
+:is(.pagina-descobrir, .pagina-leitura) .footer-brand img {
   width: 65px;
   height: 65px;
   object-fit: contain;
 }
 
-.pagina-descobrir .footer-brand strong {
+:is(.pagina-descobrir, .pagina-leitura) .footer-brand strong {
   font-size: 18px;
   font-weight: 700;
 }
 
 /*redes sociais*/
 
-.pagina-descobrir .footer-social {
+:is(.pagina-descobrir, .pagina-leitura) .footer-social {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 
-.pagina-descobrir .footer-social img {
+:is(.pagina-descobrir, .pagina-leitura) .footer-social img {
   display: block;
   width: 140px;
   max-width: 100%;
@@ -578,7 +578,7 @@
 
 /* coluna das info */
 
-.pagina-descobrir .footer-info {
+:is(.pagina-descobrir, .pagina-leitura) .footer-info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
@@ -587,7 +587,7 @@
   border-bottom: 1px solid #6b5042;
 }
 
-.pagina-descobrir .footer-column h3 {
+:is(.pagina-descobrir, .pagina-leitura) .footer-column h3 {
   margin: 0 0 14px;
 
   color: #fdf6ec;
@@ -596,7 +596,7 @@
   text-decoration: underline;
 }
 
-.pagina-descobrir .footer-column p {
+:is(.pagina-descobrir, .pagina-leitura) .footer-column p {
   margin: 0 0 10px;
 
   color: #e2d1c4;
@@ -606,12 +606,12 @@
 
 /*parte de baixo*/
 
-.pagina-descobrir .footer-bottom {
+:is(.pagina-descobrir, .pagina-leitura) .footer-bottom {
   padding-top: 20px;
   text-align: center;
 }
 
-.pagina-descobrir .footer-bottom p {
+:is(.pagina-descobrir, .pagina-leitura) .footer-bottom p {
   margin: 0;
   color: #cfb9aa;
   font-size: 11px;
@@ -2601,60 +2601,60 @@
 /* FOOTER RESPONSIVO */
 
 @media (max-width: 768px) {
-  .pagina-descobrir .footer {
+  :is(.pagina-descobrir, .pagina-leitura) .footer {
     padding: 35px 20px 20px;
   }
 
-  .pagina-descobrir .footer-top {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
     padding-bottom: 25px;
   }
 
-  .pagina-descobrir .footer-social {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-social {
     justify-content: flex-start;
   }
 
-  .pagina-descobrir .footer-info {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-info {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     padding: 28px 0;
   }
 
-  .pagina-descobrir .footer-column h3 {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-column h3 {
     margin-bottom: 10px;
   }
 
-  .pagina-descobrir .footer-column p {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-column p {
     font-size: 13px;
     overflow-wrap: anywhere;
   }
 }
 
 @media (max-width: 480px) {
-  .pagina-descobrir .footer {
+  :is(.pagina-descobrir, .pagina-leitura) .footer {
     padding: 30px 16px 18px;
   }
 
-  .pagina-descobrir .footer-brand {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-brand {
     gap: 10px;
   }
 
-  .pagina-descobrir .footer-brand img {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-brand img {
     width: 50px;
     height: 50px;
   }
 
-  .pagina-descobrir .footer-brand strong {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-brand strong {
     font-size: 15px;
   }
 
-  .pagina-descobrir .footer-social img {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-social img {
     width: 120px;
   }
 
-  .pagina-descobrir .footer-bottom p {
+  :is(.pagina-descobrir, .pagina-leitura) .footer-bottom p {
     font-size: 11px;
     line-height: 1.6;
   }
@@ -2883,4 +2883,23 @@ button.modal-login-voltar {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
+}
+
+.pagina-estante .estante-progresso-digital {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eee1d1;
+  color: #563927;
+}
+
+.pagina-leitura .footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.pagina-leitura .footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }

@@ -1,6 +1,7 @@
 import './estante.js';
 import { auth } from './firebase-config.js';
 import { livroComPrevia } from './previa-leitura.js';
+import { edicaoDigital } from './edicoes-leitura.js';
 
 const slug = new URLSearchParams(location.search).get('id');
 const estante = window.LPF_ESTANTE;
@@ -15,46 +16,9 @@ let nota = 0;
 function atualizar() {
   const pct = total === null ? null : Math.min(100, Math.round(pagina / total * 100));
   campo('paginaAtualLabel').textContent = pagina;
-  campo('paginaRodape').textContent = pagina;
   campo('porcentagemLabel').textContent = pct === null ? '—' : pct + '%';
   campo('barraProgresso').style.width = (pct ?? 0) + '%';
-  campo('btnAnterior').disabled = pagina === 0;
-  campo('btnProximo').disabled = total !== null && pagina >= total;
-  campo('btnContinuar').disabled = campo('btnProximo').disabled;
 }
-
-function salvarProgresso(delta, confirmar = false) {
-  if (uid === null || uid !== auth.currentUser?.uid) return;
-  const registro = estante.buscar(slug);
-  if (!livroComPrevia(registro)) {
-    conteudo.hidden = true;
-    aviso.hidden = false;
-    aviso.textContent = 'Este livro não está disponível na sua estante.';
-    return;
-  }
-
-  const alvo = registro.paginasLidas + delta;
-  const resultado = estante.atualizar(slug, {
-    status: alvo > 0 && registro.status === 'quero-ler' ? 'lendo' : registro.status,
-    paginasLidas: alvo,
-    avaliacao: registro.avaliacao ?? '',
-    comentario: registro.comentario,
-  });
-  if (!resultado.sucesso) {
-    aviso.hidden = false;
-    aviso.textContent = resultado.mensagem;
-    return;
-  }
-
-  pagina = alvo;
-  atualizar();
-  aviso.textContent = confirmar ? 'Progresso salvo na Minha Estante.' : '';
-  aviso.hidden = !confirmar;
-}
-
-campo('btnAnterior').onclick = () => salvarProgresso(-1);
-campo('btnProximo').onclick = campo('btnContinuar').onclick = () => salvarProgresso(1);
-campo('btnSalvarPagina').onclick = () => salvarProgresso(0, true);
 
 auth.onAuthStateChanged(usuario => {
   if (uid !== null && uid !== usuario?.uid) {
@@ -79,11 +43,22 @@ auth.onAuthStateChanged(usuario => {
   campo('detalhe-genero').textContent = livro.genero;
   campo('detalhe-titulo').textContent = livro.titulo;
   campo('detalhe-autor').textContent = livro.autor;
+  campo('detalhe-status').textContent = ({
+    'quero-ler': 'Quero ler', lendo: 'Em leitura', lido: 'Lido',
+  })[registro.status] ?? 'Na Minha Estante';
   campo('detalhe-categoria').textContent = livro.subgenero || livro.genero;
   campo('detalhe-capitulos').textContent = livro.capitulos || '—';
-  for (const id of ['detalhe-paginas', 'detalhe-pagina-total', 'detalhe-pagina-total-rodape']) {
+  for (const id of ['detalhe-paginas', 'detalhe-pagina-total']) {
     campo(id).textContent = total ?? '—';
   }
+  const edicao = edicaoDigital(slug);
+  const acesso = campo('btnContinuar');
+  acesso.hidden = !edicao;
+  campo('btnBaixar').hidden = !edicao;
+  if (edicao) acesso.href = 'leitura.html?id=' + encodeURIComponent(slug);
+  campo('disponibilidadeIntegral').textContent = edicao
+    ? 'Texto integral disponível para leitura online. A edição digital tem paginação própria.'
+    : 'A sinopse está disponível. O texto integral ainda não foi disponibilizado para este livro.';
   const sinopse = document.createElement('p');
   sinopse.textContent = livro.sinopse;
   campo('textoLivro').replaceChildren(sinopse);
