@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
       status: document.querySelector('#edicaoStatus').value,
       paginasLidas: document.querySelector('#edicaoLidas').value,
       totalPaginas: document.querySelector('#edicaoTotal').value,
-      avaliacao: document.querySelector('#edicaoAvaliacao').value,
+      avaliacao: document.querySelector('#edicaoAvaliacao').value,  
       comentario: document.querySelector('#edicaoComentario').value,
     };
 
