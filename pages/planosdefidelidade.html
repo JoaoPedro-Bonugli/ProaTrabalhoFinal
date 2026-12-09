@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LPF - Livros para o Futuro</title>
+    <title>Planos | LPF</title>
     <link rel="stylesheet" href="../css/plano.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png" />
   </head>
 
   <body class="pagina-lpf">
     <!-- HEADER -->
     <header class="cabecalho">
       <div class="cabecalho-conteudo">
-        <a href="./index.html" class="logo">
+        <a href="../index.html" class="logo">
           <img
             src="../assets/1_HOME_1/Logo.png"
             alt="Logo dos Livros para o Futuro"
@@ -42,7 +43,7 @@
 
           <a href="./Comunidade.html"> Comunidade </a>
 
-          <a href="./planosdefidelidade.html"> Planos </a>
+          <a href="./planosdefidelidade.html" aria-current="page"> Planos </a>
         </nav>
 
         <!-- ACESSO E PERFIL DO USUÁRIO -->
@@ -94,55 +95,42 @@
       <div class="main-inner">
         <section class="hero">
           <div class="book-icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 100 80"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M25 18c13-6 25-4 38 2v38c-13-6-25-8-38-2V18Z"
-                fill="#f1c49a"
+            <svg viewBox="0 0 160 110" fill="none" focusable="false">
+              <ellipse cx="80" cy="100" rx="61" ry="7" fill="#e9dcc6" />
+              <g stroke="#5d3a29" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M33 77h94v19H33a9.5 9.5 0 0 1 0-19Z" fill="#8b5a41" />
+                <path d="M46 81h81v11H46a5.5 5.5 0 0 1 0-11Z" fill="#fff7ed" />
+                <path d="M42 56h82a10.5 10.5 0 0 1 0 21H42Z" fill="#d0a17a" />
+                <path d="M42 60h68a6.5 6.5 0 0 1 0 13H42Z" fill="#fff7ed" />
+                <path d="M52 37h66v19H52a9.5 9.5 0 0 1 0-19Z" fill="#a97857" />
+                <path d="M62 41h56v11H62a5.5 5.5 0 0 1 0-11Z" fill="#fff7ed" />
+              </g>
+              <g stroke="#c6ab90" stroke-width="1.5" stroke-linecap="round">
+                <path d="M51 86h70M47 66h56M66 46h46" />
+              </g>
+              <g
+                fill="#e0aa70"
                 stroke="#6d472f"
-                stroke-width="3"
-              />
-              <path
-                d="M63 20c11-5 19-3 25 2v36c-8-5-16-7-25-2V20Z"
-                fill="#d6b18b"
-                stroke="#6d472f"
-                stroke-width="3"
-              />
-              <path
-                d="M27 18c11-7 23-7 36-1v35c-13-5-25-5-36 1V18Z"
-                fill="#fff1d9"
-                stroke="#6d472f"
-                stroke-width="3"
-              />
-              <path
-                d="M47 14c4-1 8 0 12 2v34c-4-2-8-3-12-2V14Z"
-                fill="#c38a58"
-                stroke="#6d472f"
-                stroke-width="2"
-              />
-              <path
-                d="M20 58c17-5 28-2 43 4 8-5 16-6 25-3v9c-9-3-17-2-25 3-15-7-27-9-43-4v-9Z"
-                fill="#c68a57"
-                stroke="#6d472f"
-                stroke-width="3"
-              />
-              <path
-                d="M16 67c16-5 30-2 43 4 10-6 19-6 29-3"
-                stroke="#6d472f"
-                stroke-width="3"
-              />
-              <path
-                d="M17 48c15-5 27-2 38 3"
-                stroke="#8b6348"
-                stroke-width="2"
-              />
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m83 5 3.7 7.5 8.3 1.2-6 5.8 1.4 8.2-7.4-3.9-7.4 3.9 1.4-8.2-6-5.8 8.3-1.2Z"
+                />
+                <path
+                  d="m35 18 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z"
+                />
+                <path
+                  d="m126 15 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z"
+                />
+              </g>
             </svg>
           </div>
           <h1>Seu próximo capítulo começa aqui</h1>
-          <p>Escolha seu plano e transforme tempo de leitura em recompensas.</p>
+          <p>
+            Comece sua estante grátis ou conheça a proposta de fidelidade do
+            LPF.
+          </p>
         </section>
 
         <section class="plans" aria-label="Planos">
@@ -153,36 +141,24 @@
             <ul class="features">
               <li>Adicione até 15 livros à sua estante</li>
               <li>Descubra livros e novas histórias</li>
-              <li>Participe da comunidade de leitores</li>
+              <li>Conheça a Comunidade do LPF</li>
             </ul>
-            <a
-              class="plan-button"
-              href="./login.html"
-              style="
-                display: block;
-                text-align: center;
-                text-decoration: none;
-                line-height: 32px;
-              "
-              >Começar grátis</a
-            >
-            <p class="fineprint">
-              Cupons de fidelidade exclusivos do Semestral.
-            </p>
+            <a class="plan-button" href="./login.html">Começar grátis</a>
+            <p class="fineprint">Até 15 livros na Minha Estante.</p>
           </article>
           <article class="plan featured">
             <h2>Semestral</h2>
             <p class="price">R$ 25,00</p>
-            <p class="caption">Pagamento a cada 6 meses</p>
+            <p class="caption">Valor previsto para cada semestre</p>
             <ul class="features">
-              <li>Adicione livros ilimitados à sua estante</li>
-              <li>Cupons liberados a cada semestre completo</li>
-              <li>Vantagens que crescem com sua fidelidade</li>
+              <li>Estante sem limite de livros (previsto)</li>
+              <li>Cupons a cada semestre completo (previsto)</li>
+              <li>Recompensas por tempo de assinatura (previsto)</li>
             </ul>
-            <button class="plan-button" type="button" data-payment-trigger>
-              Escolher Semestral
-            </button>
-            <p class="fineprint">Fidelidade ganhaida a partir da assinatura.</p>
+            <a class="plan-button" href="./pagamento.html"
+              >Escolher Semestral</a
+            >
+            <p class="fineprint">Simulação de assinatura. Nenhuma cobrança.</p>
           </article>
         </section>
 
@@ -190,8 +166,8 @@
           <div class="benefits-header">
             <h2>Quanto mais tempo juntos, mais vantagens</h2>
             <p>
-              No plano Semestral, cada semestre completo libera novos cupons de
-              fidelidade.
+              Na proposta do plano Semestral, cada semestre completo daria
+              acesso a cupons de fidelidade.
             </p>
           </div>
           <div class="benefit-grid">
@@ -217,8 +193,9 @@
             </article>
           </div>
           <div class="benefits-footer">
-            Os benefícios excluem conforme seu tempo de assinatura. Confira as
-            condições e a validade de cada cupom.
+            A Estante continua limitada a 15 livros. A liberação de livros
+            ilimitados, os cupons e as regras de fidelidade ainda não estão
+            disponíveis.
           </div>
         </section>
       </div>
@@ -244,24 +221,31 @@
         <div class="footer-info">
           <div class="footer-column">
             <h3>Contatos:</h3>
-            <p>WhatsApp: +55 1140228922</p>
+            <p>
+              Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por
+              e-mail.
+            </p>
+            <p>WhatsApp: +55 1040228922</p>
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
-            <p>SAC: 1140028922</p>
+            <p>SAC: 1040028922</p>
           </div>
 
           <div class="footer-column">
             <h3>Central de ajuda para associados:</h3>
-            <p>Termos de serviço e política de privacidade</p>
+            <p class="links-documentos-legais">
+              <a href="./TermosDeUso.html">Termos de Uso</a> e
+              <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
             <p>Políticas de cookies</p>
             <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 45.740.175/0001-73
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
             </p>
           </div>
 
           <div class="footer-column">
             <h3>Suporte:</h3>
-            <p>SAC: 1140028922</p>
-            <p>WhatsApp: +55 1140228922</p>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
           </div>
         </div>
@@ -271,126 +255,8 @@
         </div>
       </div>
     </footer>
-    <dialog class="notice-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-content">
-        <h2 id="dialog-title">LPF</h2>
-        <p class="dialog-message"></p>
-        <button class="dialog-close" type="button">Fechar</button>
-      </div>
-    </dialog>
-    <dialog class="payment-dialog" aria-labelledby="payment-title">
-      <form class="payment-form">
-        <button
-          class="payment-close"
-          type="button"
-          aria-label="Fechar pagamento"
-        >
-          &times;
-        </button>
-        <h2 id="payment-title">Assinatura Semestral</h2>
-        <p class="payment-summary">R$ 25,00 <span>por semestre</span></p>
-        <div class="payment-method-step">
-          <fieldset class="payment-options">
-            <legend>Escolha a forma de pagamento</legend>
-            <label class="payment-option">
-              <input type="radio" name="payment-method" value="pix" required />
-              <span><strong>PIX</strong><small>Pagamento à vista</small></span>
-            </label>
-            <label class="payment-option">
-              <input type="radio" name="payment-method" value="cartao" />
-              <span
-                ><strong>Cartão de crédito</strong
-                ><small>Pagamento à vista</small></span
-              >
-            </label>
-          </fieldset>
-          <p class="payment-disclaimer">
-            Checkout demonstrativo. Nenhuma cobrança será feita.
-          </p>
-          <button class="payment-submit" type="submit">Continuar</button>
-        </div>
-        <section class="payment-pix-step" aria-labelledby="pix-title" hidden>
-          <h3 id="pix-title">Pagamento por PIX</h3>
-          <div
-            class="fake-qr"
-            role="img"
-            aria-label="Imagem decorativa de QR Code, não pode ser escaneada para pagamento"
-          >
-            <div class="fake-qr-grid" aria-hidden="true"></div>
-          </div>
-          <p class="pix-demo-caption">
-            Este QR é apenas visual e não representa uma cobrança.
-          </p>
-          <button class="payment-back pix-back" type="button">Voltar</button>
-        </section>
-        <section
-          class="payment-card-step"
-          aria-labelledby="card-details-title"
-          hidden
-        >
-          <h3 id="card-details-title">Dados do cartão</h3>
-          <p class="payment-disclaimer">
-            Use somente dados fictícios. Não informe um cartão real: esta tela
-            não processa pagamentos.
-          </p>
-          <label class="card-field card-field-full">
-            Nome impresso no cartão
-            <input name="cardholder" type="text" autocomplete="off" required />
-          </label>
-          <label class="card-field card-field-full">
-            Número do cartão
-            <input
-              name="card-number"
-              type="text"
-              inputmode="numeric"
-              autocomplete="off"
-              maxlength="19"
-              pattern="[0-9 ]{12,19}"
-              placeholder="0000 0000 0000 0000"
-              required
-            />
-          </label>
-          <div class="card-fields-row">
-            <label class="card-field">
-              Validade
-              <input
-                name="card-expiry"
-                type="text"
-                inputmode="numeric"
-                autocomplete="off"
-                maxlength="5"
-                pattern="(0[1-9]|1[0-2])/[0-9]{2}"
-                placeholder="MM/AA"
-                required
-              />
-            </label>
-            <label class="card-field">
-              Código de segurança
-              <input
-                name="card-cvv"
-                type="password"
-                inputmode="numeric"
-                autocomplete="off"
-                maxlength="4"
-                pattern="[0-9]{3,4}"
-                required
-              />
-            </label>
-          </div>
-          <div class="card-actions">
-            <button class="payment-back" type="button">Voltar</button>
-            <button class="payment-submit" type="submit">
-              Confirmar dados
-            </button>
-          </div>
-        </section>
-      </form>
-    </dialog>
-    <p class="interaction-status" role="status" aria-live="polite"></p>
-    <script src="../js/plano.js" defer></script>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script src="../js/menu-lpf.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script src="../js/menu-lpf.js" defer></script>
     <script type="module" src="../js/perfil.js"></script>
   </body>
 </html>
-

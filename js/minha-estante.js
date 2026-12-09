@@ -1,10 +1,11 @@
 import './estante.js';
+import { livroComPrevia } from './previa-leitura.js';
 import { auth } from './firebase-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
 
 /*exibição e filtros dos livros*/
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicializarMinhaEstante() {
   const estante = window.LPF_ESTANTE;
   const catalogo = window.LPF_LIVROS;
 
@@ -219,9 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalAcoes = document.querySelector('#modalAcoes');
   const formEdicao = document.querySelector('#formEdicaoLivro');
   const erroEdicao = document.querySelector('#erroEdicao');
- const botaoAcessar = document.querySelector('#acessarLeitura');
+  const botaoAcessar = document.querySelector('#acessarLeitura');
   let livroSelecionado = null;
-
   // ABRIR MODAL
   function abrirModal(idLivro) {
     if (!sessaoDaEstanteValida()) return;
@@ -233,10 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
     livroSelecionado = idLivro;
     modalNome.textContent = livro.titulo;
 
-     if (botaoAcessar) {
-      botaoAcessar.disabled = false;
-      botaoAcessar.dataset.id = idLivro;
-    }
+    botaoAcessar.disabled = !livroComPrevia(registro);
+    botaoAcessar.textContent = botaoAcessar.disabled ? 'Acessar leitura — indisponível' : 'Acessar leitura (prévia)';
 
     modalAcoes.hidden = false;
     formEdicao.hidden = true;
@@ -269,15 +267,12 @@ document.addEventListener('DOMContentLoaded', () => {
     .querySelector('#fecharModal')
     .addEventListener('click', () => modal.close());
 
-    // ACESSAR LEITURA - leva pra página dela
-  if (botaoAcessar) {
-    botaoAcessar.addEventListener('click', () => {
-      if (!sessaoDaEstanteValida()) return;
-      if (!livroSelecionado || !modal.open) return;
+  botaoAcessar.addEventListener('click', () => {
+    if (!sessaoDaEstanteValida() || !modal.open) return;
+    if (!livroComPrevia(estante.buscar(livroSelecionado))) return;
 
-      window.location.href = `detalhes-livros?id=${encodeURIComponent(livroSelecionado)}`;
-    });
-  }
+    window.location.href = 'detalhes-livros.html?id=' + encodeURIComponent(livroSelecionado);
+  });
 
   // EXIBIR FORMULÁRIO DE EDIÇÃO
   document.querySelector('#abrirEdicao').addEventListener('click', () => {
@@ -291,7 +286,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('#edicaoLidas').value = registro.paginasLidas;
 
-    document.querySelector('#edicaoTotal').value = registro.totalPaginas ?? '';
+    const campoTotal = document.querySelector('#edicaoTotal');
+    const totalCadastrado = registro.origem === 'catalogo';
+    campoTotal.value = registro.totalPaginas ?? '';
+    campoTotal.readOnly = totalCadastrado;
+    campoTotal.placeholder = totalCadastrado && registro.totalPaginas == null ? 'Desconhecido' : 'Opcional';
+    document.querySelector('#avisoTotalCatalogo').hidden = !totalCadastrado;
+    document.querySelector('#cadeadoTotalCatalogo').toggleAttribute('hidden', !totalCadastrado);
+    document.querySelector('#textoTotalCatalogo').textContent = registro.totalPaginas == null
+      ? 'O total de páginas ainda não está disponível no catálogo.'
+      : 'O total de páginas é definido pelo catálogo do LPF e não pode ser alterado.';
+    if (totalCadastrado) campoTotal.setAttribute('aria-describedby', 'avisoTotalCatalogo');
+    else campoTotal.removeAttribute('aria-describedby');
+    const campoLidas = document.querySelector('#edicaoLidas');
+    if (totalCadastrado && registro.totalPaginas != null) {
+      campoLidas.max = registro.totalPaginas;
+    } else {
+      campoLidas.removeAttribute('max');
+    }
 
     document.querySelector('#edicaoAvaliacao').value = registro.avaliacao ?? '';
 
@@ -331,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
       status: document.querySelector('#edicaoStatus').value,
       paginasLidas: document.querySelector('#edicaoLidas').value,
       totalPaginas: document.querySelector('#edicaoTotal').value,
-      avaliacao: document.querySelector('#edicaoAvaliacao').value,  
+      avaliacao: document.querySelector('#edicaoAvaliacao').value,
       comentario: document.querySelector('#edicaoComentario').value,
     };
 
@@ -427,4 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderizarEstante();
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', inicializarMinhaEstante, { once: true });
+} else {
+  inicializarMinhaEstante();
+}

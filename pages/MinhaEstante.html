@@ -239,17 +239,12 @@
 
       <!--opções iniciais-->
       <div id="modalAcoes" class="modal-acoes">
-        <button
-          type="button"
-          class="modal-acessar"
-          id="acessarLeitura"
-          disabled
-        >
-          Acessar leitura
+        <button type="button" class="modal-acessar" id="acessarLeitura" disabled>Acessar leitura — indisponível
         </button>
         <button type="button" id="abrirEdicao" class="modal-editar">
           Editar leitura
         </button>
+
 
         <button type="button" id="removerLivro" class="modal-remover">
           Remover da Minha Estante
@@ -273,14 +268,18 @@
 
           <div>
             <label for="edicaoTotal">Total de páginas</label>
-            <input
-              type="number"
-              id="edicaoTotal"
-              min="1"
-              step="1"
-              placeholder="Opcional"
-            />
+            <div class="edicao-total-campo">
+              <input type="number" id="edicaoTotal" min="1" step="1" placeholder="Opcional" />
+              <svg id="cadeadoTotalCatalogo" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2" />
+              </svg>
+            </div>
           </div>
+        </div>
+
+        <div class="edicao-aviso-catalogo" id="avisoTotalCatalogo" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5 M12 7v1" /></svg>
+          <span id="textoTotalCatalogo"></span>
         </div>
 
         <label for="edicaoAvaliacao">Avaliação</label>
@@ -394,12 +393,12 @@
     </dialog>
 
     <!--acessibilidade-->
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 
     <!--javascript-->
     <script src="../js/livros.js" defer></script>
     <script type="module" src="../js/minha-estante.js"></script>
     <script src="../js/menu-lpf.js" defer></script>
     <script type="module" src="../js/perfil.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
   </body>
 </html>

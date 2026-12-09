@@ -1,83 +1,97 @@
-// ========== 1. PEGA O LIVRO CLICADO NA MINHA ESTANTE ==========
-const slug = new URLSearchParams(location.search).get('id') || 'dom-casmurro';
-const livro = window.LPF_LIVROS && window.LPF_LIVROS[slug];
+import './estante.js';
+import { auth } from './firebase-config.js';
+import { livroComPrevia } from './previa-leitura.js';
 
-if (!livro) {
-  document.getElementById('detalhe-titulo').textContent = 'Livro não encontrado';
-  throw new Error('Livro não encontrado: ' + slug);
-}
-
-// Preenche capa, nome e dados automático
-const capa = document.getElementById('detalhe-capa');
-if (capa) { capa.src = livro.capa; capa.alt = 'Capa de ' + livro.titulo; }
-document.getElementById('detalhe-genero').textContent = livro.genero;
-document.getElementById('detalhe-titulo').textContent = livro.titulo;
-document.getElementById('detalhe-autor').textContent = livro.autor;
-document.getElementById('detalhe-categoria').textContent = livro.subgenero || livro.genero;
-document.getElementById('detalhe-paginas').textContent = livro.totalPaginas;
-if (document.getElementById('detalhe-capitulos')) document.getElementById('detalhe-capitulos').textContent = livro.capitulos || '—';
-document.getElementById('detalhe-pagina-total').textContent = livro.totalPaginas;
-document.getElementById('detalhe-pagina-total-rodape').textContent = livro.totalPaginas;
-document.getElementById('leitor-titulo-texto').textContent = livro.titulo;
-document.title = livro.titulo + ' | LPF';
-
-// Texto - por enquanto a sinopse, depois você troca por livro.conteudo
-const textoEl = document.getElementById('textoLivro');
-if (textoEl) textoEl.innerHTML = '<h3 id="leitor-titulo-texto">' + livro.titulo + '</h3><p>' + livro.sinopse + '</p>';
-
-// ========== 2. PROGRESSO - AGORA DINÂMICO E LIGADO NA MINHA ESTANTE ==========
-const total = livro.totalPaginas;
-
-function pegarRegistro() {
-  return window.LPF_ESTANTE?.buscar?.(slug) || null;
-}
-
-let pagina = Number(pegarRegistro()?.paginasLidas) || Number(localStorage.getItem('lpf-progresso-' + slug)) || 1;
+const slug = new URLSearchParams(location.search).get('id');
+const estante = window.LPF_ESTANTE;
+const campo = id => document.getElementById(id);
+const aviso = campo('estadoLeitor');
+const conteudo = campo('conteudoLeitor');
+let uid = null;
+let pagina = 0;
+let total = null;
 let nota = 0;
 
 function atualizar() {
-  const pct = Math.round(pagina / total * 100);
-  document.getElementById('paginaAtualLabel').textContent = pagina;
-  document.getElementById('paginaRodape').textContent = pagina;
-  document.getElementById('porcentagemLabel').textContent = pct + '%';
-  document.getElementById('barraProgresso').style.width = pct + '%';
+  const pct = total === null ? null : Math.min(100, Math.round(pagina / total * 100));
+  campo('paginaAtualLabel').textContent = pagina;
+  campo('paginaRodape').textContent = pagina;
+  campo('porcentagemLabel').textContent = pct === null ? '—' : pct + '%';
+  campo('barraProgresso').style.width = (pct ?? 0) + '%';
+  campo('btnAnterior').disabled = pagina === 0;
+  campo('btnProximo').disabled = total !== null && pagina >= total;
+  campo('btnContinuar').disabled = campo('btnProximo').disabled;
 }
 
-function salvarProgresso() {
-  const registro = pegarRegistro();
-
-  // Tem que mandar o objeto COMPLETO, igual o form de edição da Minha Estante faz.
-  // Se mandar só { paginasLidas } o estante.atualizar() rejeita.
-  const alteracoes = {
-    status: registro?.status || 'lendo',
-    paginasLidas: String(pagina),
-    totalPaginas: String(total),
-    avaliacao: registro?.avaliacao ?? '',
-    comentario: registro?.comentario || '',
-  };
-
-  const resultado = window.LPF_ESTANTE?.atualizar?.(slug, alteracoes);
-  if (resultado && resultado.sucesso === false) {
-    console.error('Não salvou na estante:', resultado.mensagem);
+function salvarProgresso(delta, confirmar = false) {
+  if (uid === null || uid !== auth.currentUser?.uid) return;
+  const registro = estante.buscar(slug);
+  if (!livroComPrevia(registro)) {
+    conteudo.hidden = true;
+    aviso.hidden = false;
+    aviso.textContent = 'Este livro não está disponível na sua estante.';
+    return;
   }
 
-  // Backup local, pra não zerar no F5 se o Firebase falhar
-  localStorage.setItem('lpf-progresso-' + slug, pagina);
+  const alvo = registro.paginasLidas + delta;
+  const resultado = estante.atualizar(slug, {
+    status: alvo > 0 && registro.status === 'quero-ler' ? 'lendo' : registro.status,
+    paginasLidas: alvo,
+    avaliacao: registro.avaliacao ?? '',
+    comentario: registro.comentario,
+  });
+  if (!resultado.sucesso) {
+    aviso.hidden = false;
+    aviso.textContent = resultado.mensagem;
+    return;
+  }
+
+  pagina = alvo;
+  atualizar();
+  aviso.textContent = confirmar ? 'Progresso salvo na Minha Estante.' : '';
+  aviso.hidden = !confirmar;
 }
 
-// O Firebase demora pra carregar, então tenta de novo depois que ele chegar
-setTimeout(() => {
-  const r = pegarRegistro();
-  if (r && Number(r.paginasLidas) && Number(r.paginasLidas) !== pagina) {
-    pagina = Number(r.paginasLidas);
-    atualizar();
-  }
-}, 1000);
+campo('btnAnterior').onclick = () => salvarProgresso(-1);
+campo('btnProximo').onclick = campo('btnContinuar').onclick = () => salvarProgresso(1);
+campo('btnSalvarPagina').onclick = () => salvarProgresso(0, true);
 
-// ========== 3. SEU CÓDIGO DE ANTES ==========
-document.getElementById('btnProximo').onclick = () => { if (pagina < total) { pagina++; atualizar(); salvarProgresso(); } };
-document.getElementById('btnAnterior').onclick = () => { if (pagina > 1) { pagina--; atualizar(); salvarProgresso(); } };
-document.getElementById('btnContinuar').onclick = () => { if (pagina < total) { pagina++; atualizar(); salvarProgresso(); } };
+auth.onAuthStateChanged(usuario => {
+  if (uid !== null && uid !== usuario?.uid) {
+    // Recomeçar a página antes de exibir dados locais de outra sessão.
+    conteudo.hidden = true;
+    location.reload();
+    return;
+  }
+  const registro = usuario && slug ? estante.buscar(slug) : null;
+  const livro = livroComPrevia(registro);
+  if (!livro) {
+    aviso.textContent = usuario ? 'Prévia indisponível para este livro na sua estante.' : 'Entre na sua conta para acessar a prévia pela Minha Estante.';
+    return;
+  }
+
+  uid = usuario.uid;
+  pagina = registro.paginasLidas;
+  total = registro.totalPaginas;
+  const capa = campo('detalhe-capa');
+  capa.src = livro.capa;
+  capa.alt = 'Capa de ' + livro.titulo;
+  campo('detalhe-genero').textContent = livro.genero;
+  campo('detalhe-titulo').textContent = livro.titulo;
+  campo('detalhe-autor').textContent = livro.autor;
+  campo('detalhe-categoria').textContent = livro.subgenero || livro.genero;
+  campo('detalhe-capitulos').textContent = livro.capitulos || '—';
+  for (const id of ['detalhe-paginas', 'detalhe-pagina-total', 'detalhe-pagina-total-rodape']) {
+    campo(id).textContent = total ?? '—';
+  }
+  const sinopse = document.createElement('p');
+  sinopse.textContent = livro.sinopse;
+  campo('textoLivro').replaceChildren(sinopse);
+  document.title = livro.titulo + ' | LPF';
+  atualizar();
+  aviso.hidden = true;
+  conteudo.hidden = false;
+});
 
 let tamanho = 17;
 document.getElementById('btnAumentar').onclick = () => { tamanho += 2; document.getElementById('textoLivro').style.fontSize = tamanho + 'px'; };
@@ -99,8 +113,6 @@ document.getElementById('btnTelaCheia').onclick = () => {
   const el = document.getElementById('areaLeitor');
   document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen();
 };
-document.getElementById('btnSalvarPagina').onclick = () => { salvarProgresso(); alert('Página ' + pagina + ' salva!'); };
-document.getElementById('btnBaixar').onclick = () => alert('Baixando livro...');
 document.getElementById('btnAddMarcador').onclick = () => {
   const d = document.createElement('div');
   d.className = 'marcador';
@@ -113,7 +125,11 @@ document.getElementById('btnSalvarAnotacao').onclick = () => {
   if (!v) return;
   const d = document.createElement('div');
   d.className = 'marcador';
-  d.innerHTML = `<small>ANOTAÇÃO - PÁG. ${pagina}</small><p>${v}</p>`;
+  const titulo = document.createElement('small');
+  titulo.textContent = 'ANOTAÇÃO · PÁG. ' + pagina;
+  const texto = document.createElement('p');
+  texto.textContent = v;
+  d.append(titulo, texto);
   document.getElementById('listaAnotacoes').appendChild(d);
   document.getElementById('inputAnotacao').value = '';
 };
@@ -138,9 +154,11 @@ document.getElementById('btnPublicar').onclick = () => {
   if (!v) return;
   const d = document.createElement('div');
   d.className = 'comentario-item';
-  d.innerHTML = `<strong>Você</strong><p>${v}</p>`;
+  const autor = document.createElement('strong');
+  autor.textContent = 'Você';
+  const texto = document.createElement('p');
+  texto.textContent = v;
+  d.append(autor, texto);
   document.getElementById('listaComentarios').appendChild(d);
   document.getElementById('inputComentario').value = '';
 };
-
-atualizar();

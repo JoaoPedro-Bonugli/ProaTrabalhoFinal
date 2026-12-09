@@ -45,38 +45,18 @@ window.LPF_ESTANTE = (() => {
       throw new Error('Dados da estante inválidos.');
     }
 
-    // COMPLETAR O TOTAL DE PÁGINAS DOS LIVROS DO CATÁLOGO
-    return estante.map((registro) => {
-      // Preservar o total já informado
-      if (registro.totalPaginas != null) {
-        return registro;
-      }
+    return estante.map((registro) =>
+      registro.origem === 'catalogo'
+        ? { ...registro, totalPaginas: totalDoCatalogo(registro.id) }
+        : registro
+    );
+  }
 
-      // Não modificar livros cadastrados manualmente
-      if (registro.origem !== 'catalogo') {
-        return registro;
-      }
-
-      // Consultar a quantidade de páginas no catálogo
-      const catalogo = window.LPF_LIVROS || {};
-      const livroCatalogo = catalogo[registro.id];
-
-      if (!livroCatalogo) {
-        return registro;
-      }
-
-      const total = livroCatalogo.totalPaginas;
-
-      if (!Number.isInteger(total) || total <= 0) {
-        return registro;
-      }
-
-      // Preencher automaticamente o total de páginas
-      return {
-        ...registro,
-        totalPaginas: total,
-      };
-    });
+  function totalDoCatalogo(idLivro) {
+    const catalogo = window.LPF_LIVROS || {};
+    if (!Object.hasOwn(catalogo, idLivro)) return null;
+    const total = catalogo[idLivro].totalPaginas;
+    return Number.isSafeInteger(total) && total > 0 ? total : null;
   }
 
   // SALVAR OS LIVROS DO USUÁRIO AUTENTICADO
@@ -141,7 +121,7 @@ window.LPF_ESTANTE = (() => {
         origem: 'catalogo',
         status: 'quero-ler',
         paginasLidas: 0,
-        totalPaginas: catalogo[idLivro].totalPaginas ?? null,
+        totalPaginas: totalDoCatalogo(idLivro),
         avaliacao: null,
         comentario: '',
         adicionadoEm: new Date().toISOString(),
@@ -173,9 +153,6 @@ window.LPF_ESTANTE = (() => {
     const status = alteracoes.status;
     const paginasLidas = Number(alteracoes.paginasLidas);
 
-    const totalPaginas =
-      alteracoes.totalPaginas === '' ? null : Number(alteracoes.totalPaginas);
-
     const avaliacao =
       alteracoes.avaliacao === '' ? null : Number(alteracoes.avaliacao);
 
@@ -187,30 +164,14 @@ window.LPF_ESTANTE = (() => {
     }
 
     if (
-      alteracoes.paginasLidas === '' ||
-      !Number.isInteger(paginasLidas) ||
+      (typeof alteracoes.paginasLidas !== 'number' &&
+        (typeof alteracoes.paginasLidas !== 'string' || !alteracoes.paginasLidas.trim())) ||
+      !Number.isSafeInteger(paginasLidas) ||
       paginasLidas < 0
     ) {
       return {
         sucesso: false,
         mensagem: 'Informe uma quantidade válida de páginas lidas.',
-      };
-    }
-
-    if (
-      totalPaginas !== null &&
-      (!Number.isInteger(totalPaginas) || totalPaginas <= 0)
-    ) {
-      return {
-        sucesso: false,
-        mensagem: 'O total de páginas deve ser maior que zero.',
-      };
-    }
-
-    if (totalPaginas !== null && paginasLidas > totalPaginas) {
-      return {
-        sucesso: false,
-        mensagem: 'Páginas lidas não podem superar o total.',
       };
     }
 
@@ -227,6 +188,28 @@ window.LPF_ESTANTE = (() => {
 
       if (indice === -1) {
         return { sucesso: false, mensagem: 'Livro não encontrado.' };
+      }
+
+      let totalPaginas = totalDoCatalogo(idLivro);
+      if (livros[indice].origem === 'manual') {
+        totalPaginas = alteracoes.totalPaginas === '' ? null : Number(alteracoes.totalPaginas);
+      }
+
+      if (
+        totalPaginas !== null &&
+        (!Number.isInteger(totalPaginas) || totalPaginas <= 0)
+      ) {
+        return {
+          sucesso: false,
+          mensagem: 'O total de páginas deve ser maior que zero.',
+        };
+      }
+
+      if (totalPaginas !== null && paginasLidas > totalPaginas) {
+        return {
+          sucesso: false,
+          mensagem: 'Páginas lidas não podem superar o total.',
+        };
       }
 
       livros[indice] = {
