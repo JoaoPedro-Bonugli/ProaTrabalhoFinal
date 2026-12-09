@@ -8,107 +8,52 @@
   <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
 </head>
 <body class="pagina-lpf">
-  <!-- SEU HEADER AQUI -->
 <!-- HEADER -->
     <header class="cabecalho">
       <div class="cabecalho-conteudo">
         <a href="./index.html" class="logo">
-          <img
-            src="/assets/1_HOME_1/Logo.png"
-            alt="Logo dos Livros para o Futuro"
-          />
+          <img src="/assets/1_HOME_1/Logo.png" alt="Logo dos Livros para o Futuro" />
           <span>L.P.F</span>
         </a>
-        <!--botão MENU HAMBURGUER-->
-        <button
-          type="button"
-          class="menu-toggle"
-          id="botaoMenu"
-          aria-label="Abrir menu de navegação"
-          aria-controls="menuPrincipal"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-toggle" id="botaoMenu" aria-label="Abrir menu de navegação" aria-controls="menuPrincipal" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
-
-        <!--nav principal-->
         <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
           <a href="/index.html">Início</a>
-
           <a href="/pages/MinhaEstante.html"> Minha Estante </a>
-
           <a href="/pages/Descobrir.html"> Descobrir </a>
-
           <a href="/pages/Comunidade.html"> Comunidade </a>
-
           <a href="/pages/planosdefidelidade.html"> Planos </a>
         </nav>
-
-        <!-- ACESSO E PERFIL DO USUÁRIO -->
-
-        <!-- Exibido quando não há usuário autenticado -->
         <a href="./pages/login.html" class="perfil" id="linkEntrar"> Entrar </a>
-
-        <!-- Exibido quando existe uma sessão autenticada -->
         <div class="area-perfil" id="areaPerfil" hidden>
-          <!-- Botão para abrir o perfil -->
-          <button
-            type="button"
-            class="botao-perfil"
-            id="botaoPerfil"
-            aria-label="Abrir menu do perfil"
-            aria-expanded="false"
-            aria-controls="menuPerfil"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 21a8 8 0 0 1 16 0"></path>
-            </svg>
+          <button type="button" class="botao-perfil" id="botaoPerfil" aria-label="Abrir menu do perfil" aria-expanded="false" aria-controls="menuPerfil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
           </button>
-
-          <!-- Menu de opções do usuário -->
           <div class="menu-perfil" id="menuPerfil" hidden>
             <p class="menu-perfil-titulo">Minha conta</p>
-
             <p class="menu-perfil-nome" id="nomeUsuario"></p>
-
-            <button type="button" class="menu-perfil-sair" id="botaoSair">
-              Sair da conta
-            </button>
+            <button type="button" class="menu-perfil-sair" id="botaoSair">Sair da conta</button>
           </div>
         </div>
       </div>
     </header>
   <main class="detalhes-pagina">
     <div class="container">
-      <a href="#" class="voltar">← Voltar à minha estante</a>
+      <a href="/pages/MinhaEstante.html" class="voltar">← Voltar à minha estante</a>
       <p class="breadcrumb">SUA ESTANTE / DETALHES DO LIVRO</p>
 
       <div class="detalhes-grid">
         <!-- ESQUERDA -->
         <aside class="card-livro">
           <div class="livro-topo">
-            <!-- TROCAR IMAGEM AQUI -->
-            <img src="" alt="Capa do livro" class="capa-livro" />
+            <img id="detalhe-capa" src="" alt="Capa do livro" class="capa-livro" />
             <div>
-              <span class="tag-genero">GÊNERO</span>
-              <h1>Título do Livro</h1>
-              <p>Autor</p>
-              <p>Categoria</p>
-              <p>320 páginas<br />8 capítulos</p>
+              <span class="tag-genero" id="detalhe-genero">GÊNERO</span>
+              <h1 id="detalhe-titulo">Título do Livro</h1>
+              <p id="detalhe-autor">Autor</p>
+              <p id="detalhe-categoria">Categoria</p>
+              <p><span id="detalhe-paginas">320</span> páginas<br /><span id="detalhe-capitulos">8</span> capítulos</p>
             </div>
           </div>
 
@@ -118,7 +63,7 @@
             <span class="badge">Em leitura</span>
           </div>
           <div class="progresso-texto">
-            <span>Página <b id="paginaAtualLabel">15</b> de 320</span>
+            <span>Página <b id="paginaAtualLabel">15</b> de <span id="detalhe-pagina-total">320</span></span>
             <span><b id="porcentagemLabel">5%</b></span>
           </div>
           <div class="barra"><div class="barra-preenchida" id="barraProgresso"></div></div>
@@ -162,7 +107,7 @@
           </div>
 
           <article class="texto-livro" id="textoLivro">
-            <h3>Título do capítulo</h3>
+            <h3 id="leitor-titulo-texto">Título do capítulo</h3>
             <p>Texto da prévia do livro vai aqui. Você edita depois.</p>
             <p>Segundo parágrafo aqui.</p>
           </article>
@@ -171,7 +116,7 @@
             <button class="btn-link" id="btnSalvarPagina">🔖 Salvar página</button>
             <div class="paginacao">
               <button id="btnAnterior">←</button>
-              <span><b id="paginaRodape">15</b> de 320</span>
+              <span><b id="paginaRodape">15</b> de <span id="detalhe-pagina-total-rodape">320</span></span>
               <button id="btnProximo">→</button>
             </div>
             <button class="btn-link" id="btnTelaCheia">⛶ Tela cheia</button>
@@ -211,18 +156,12 @@
         <div class="footer-top">
           <div class="footer-brand">
             <img src="../assets/1_HOME_1/Logo.png" alt="" />
-
             <strong>LPF - Livros para o Futuro</strong>
           </div>
-
           <div class="footer-social">
-            <img
-              src="../assets/1_HOME_1/redes.png"
-              alt="Facebook, YouTube e Instagram"
-            />
+            <img src="../assets/1_HOME_1/redes.png" alt="Facebook, YouTube e Instagram" />
           </div>
         </div>
-
         <div class="footer-info">
           <div class="footer-column">
             <h3>Contatos:</h3>
@@ -232,7 +171,6 @@
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
             <p>SAC: 1040028922</p>
           </div>
-
           <div class="footer-column">
             <h3>Central de ajuda para associados:</h3>
             <p class="links-documentos-legais">
@@ -240,11 +178,8 @@
               <a href="/pages/PoliticaDePrivacidade.html">Política de Privacidade</a>
             </p>
             <p>Políticas de cookies</p>
-            <p>
-              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
-            </p>
+            <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42</p>
           </div>
-
           <div class="footer-column">
             <h3>Suporte:</h3>
             <p>SAC: 1040028922</p>
@@ -252,7 +187,6 @@
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
           </div>
         </div>
-
         <div class="footer-bottom">
           <p>© 2026 LPF - Livros para o Futuro</p>
         </div>
@@ -261,6 +195,8 @@
     <!--acessibilidade-->
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script src="/js/menu-lpf.js"></script>
-  <script src="/js/detalhes-livros.js"></script>
+    <script src="/js/livros.js"></script>
+    <script src="/js/estante.js"></script>
+    <script src="/js/detalhes-livros.js"></script>
 </body>
 </html>

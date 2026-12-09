@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalAcoes = document.querySelector('#modalAcoes');
   const formEdicao = document.querySelector('#formEdicaoLivro');
   const erroEdicao = document.querySelector('#erroEdicao');
-
+ const botaoAcessar = document.querySelector('#acessarLeitura');
   let livroSelecionado = null;
 
   // ABRIR MODAL
@@ -232,6 +232,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     livroSelecionado = idLivro;
     modalNome.textContent = livro.titulo;
+
+     if (botaoAcessar) {
+      botaoAcessar.disabled = false;
+      botaoAcessar.dataset.id = idLivro;
+    }
 
     modalAcoes.hidden = false;
     formEdicao.hidden = true;
@@ -263,6 +268,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document
     .querySelector('#fecharModal')
     .addEventListener('click', () => modal.close());
+
+    // ACESSAR LEITURA - leva pra página dela
+  if (botaoAcessar) {
+    botaoAcessar.addEventListener('click', () => {
+      if (!sessaoDaEstanteValida()) return;
+      if (!livroSelecionado || !modal.open) return;
+
+      window.location.href = `detalhes-livros?id=${encodeURIComponent(livroSelecionado)}`;
+    });
+  }
 
   // EXIBIR FORMULÁRIO DE EDIÇÃO
   document.querySelector('#abrirEdicao').addEventListener('click', () => {
