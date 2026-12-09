@@ -156,17 +156,18 @@
             diferentes versões de uma mesma história.
           </p>
 
-          <!--adicionar a estante-->
-          <button
-            type="button"
-            class="apresentacao-botao"
-            id="adicionarEstante"
-          >
-            <span aria-hidden="true">+</span>
-            Adicionar à Minha Estante
-          </button>
+          <div class="apresentacao-acoes">
+            <button type="button" class="apresentacao-botao" id="adicionarEstante" disabled>
+              <span aria-hidden="true">+</span>
+              <span id="textoAdicionarEstante">Adicionar à Minha Estante</span>
+            </button>
+            <a class="apresentacao-botao apresentacao-botao-secundario"
+              id="irParaEstante" href="MinhaEstante.html" hidden>
+              Ir para Minha Estante
+            </a>
+          </div>
 
-          <p class="apresentacao-aviso">
+          <p class="apresentacao-aviso" role="status">
             Depois de adicionar, você poderá iniciar a leitura.
           </p>
         </div>

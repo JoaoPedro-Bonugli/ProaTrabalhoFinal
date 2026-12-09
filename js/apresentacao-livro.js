@@ -67,10 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /*add na minha estante*/
 
   const botaoAdicionar = document.querySelector('#adicionarEstante');
+  const textoAdicionar = document.querySelector('#textoAdicionarEstante');
+  const irParaEstante = document.querySelector('#irParaEstante');
   const avisoEstante = document.querySelector('.apresentacao-aviso');
 
-  if (botaoAdicionar && avisoEstante) {
-    const textoOriginal = botaoAdicionar.textContent;
+  if (botaoAdicionar && textoAdicionar && irParaEstante && avisoEstante) {
+    const textoOriginal = textoAdicionar.textContent;
+    const iconeAdicionar = botaoAdicionar.querySelector('[aria-hidden]');
     const avisoOriginal = avisoEstante.textContent;
     const roleOriginal = avisoEstante.getAttribute('role');
 
@@ -91,7 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
       botaoAdicionar.disabled =
         !sessaoInicializada || operacaoEmAndamento || livroSalvo;
 
-      botaoAdicionar.textContent = livroSalvo
+      irParaEstante.hidden = !livroSalvo;
+      iconeAdicionar.hidden = livroSalvo;
+      textoAdicionar.textContent = livroSalvo
         ? 'Livro já está na Minha Estante'
         : textoOriginal;
 
@@ -108,8 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // AGUARDAR A INICIALIZAÇÃO DA AUTENTICAÇÃO
-    botaoAdicionar.disabled = true;
+    window.addEventListener('pageshow', (evento) => {
+      if (evento.persisted && sessaoInicializada) atualizarBotaoEstante();
+    });
 
     // CARREGAR A AUTENTICAÇÃO SEM BLOQUEAR O CATÁLOGO
     async function iniciarAutenticacaoEstante() {

@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       genero: 'Ficção distópica',
       generos: ['ficcao', 'fantasia'],
       imagem:
-        '../assets/1_HOME_1/Tahereh Mafi - Estilhaça-me Vol_ 01 - Estilhaça-me 1.png',
+        '../assets/1_HOME_1/estilhaça.png',
     },
   ];
 

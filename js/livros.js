@@ -175,7 +175,7 @@ window.LPF_LIVROS = {
     etiqueta: 'Literatura jovem adulta',
     ano: 2011,
     idioma: 'Português',
-    capa: '../assets/1_HOME_1/Tahereh Mafi - Estilhaça-me Vol_ 01 - Estilhaça-me 1.png',
+    capa: '../assets/1_HOME_1/estilhaça.png',
     descricao:
       'Uma narrativa distópica que mistura poderes extraordinários, conflitos e descobertas pessoais.',
     sinopse:

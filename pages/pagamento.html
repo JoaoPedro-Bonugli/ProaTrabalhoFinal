@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pagamento | LPF</title>
+    <link rel="stylesheet" href="../css/plano.css" />
+    <link rel="stylesheet" href="../css/pagamento.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
+  </head>
+
+  <body class="pagina-lpf pagina-pagamento">
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a href="../index.html" class="logo">
+          <img
+            src="../assets/1_HOME_1/Logo.png"
+            alt="Logo dos Livros para o Futuro"
+          />
+          <span>L.P.F</span>
+        </a>
+        <!--botão MENU HAMBURGUER-->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="botaoMenu"
+          aria-label="Abrir menu de navegação"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!--nav principal-->
+        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+          <a href="../index.html">Início</a>
+
+          <a href="./MinhaEstante.html"> Minha Estante </a>
+
+          <a href="./Descobrir.html"> Descobrir </a>
+
+          <a href="./Comunidade.html"> Comunidade </a>
+
+          <a href="./planosdefidelidade.html" aria-current="page"> Planos </a>
+        </nav>
+
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Botão exibido para visitantes -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Perfil exibido para usuários autenticados -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pagamento">
+      <div class="pagamento-container">
+        <a class="pagamento-voltar" href="./planosdefidelidade.html">← Voltar para Planos</a>
+        <div class="pagamento-intro">
+          <p class="pagamento-programa">Programa de fidelidade</p>
+          <h1>Escolha como pagar</h1>
+          <p>Simule o pagamento com Pix, boleto ou cartão de crédito ou débito.</p>
+        </div>
+
+        <div class="pagamento-resumo">
+          <p>Plano <strong>Semestral</strong> <span>·</span> <strong>R$ 25,00</strong> por semestre</p>
+          <p>Demonstração acadêmica. Os dados são fictícios e nenhum pagamento é processado.</p>
+        </div>
+
+        <section class="pagamento-card pagamento-pagador" aria-labelledby="tituloPagador">
+          <h2 id="tituloPagador">Dados do pagador</h2>
+          <dl class="pagamento-campos">
+            <div><dt>Nome completo</dt><dd>Pessoa de Exemplo</dd></div>
+            <div><dt>CPF</dt><dd>000.000.000-00</dd></div>
+            <div><dt>E-mail</dt><dd>pagador@example.invalid</dd></div>
+          </dl>
+        </section>
+
+        <div class="pagamento-grade">
+          <section class="pagamento-card pagamento-cartao" aria-labelledby="tituloCartao">
+            <h2 id="tituloCartao">Cartão de crédito ou débito</h2>
+            <fieldset class="pagamento-tipos">
+              <legend class="pagamento-visualmente-oculto">Tipo de cartão</legend>
+              <div class="pagamento-opcoes">
+                <label>
+                  <input type="radio" name="tipo-cartao" value="crédito" checked />
+                  <span>Crédito</span>
+                </label>
+                <label>
+                  <input type="radio" name="tipo-cartao" value="débito" />
+                  <span>Débito</span>
+                </label>
+              </div>
+            </fieldset>
+            <dl class="pagamento-campos">
+              <div class="pagamento-campo-inteiro"><dt>Número do cartão</dt><dd>0000 0000 0000 0000</dd></div>
+              <div class="pagamento-campo-inteiro"><dt>Nome impresso no cartão</dt><dd>Pessoa de Exemplo</dd></div>
+              <div><dt>Validade</dt><dd>MM/AA</dd></div>
+              <div><dt>Código de segurança</dt><dd>•••</dd></div>
+            </dl>
+            <button class="pagamento-botao pagamento-primario" type="button"
+              id="simularCartao" aria-haspopup="dialog" disabled>Simular cartão de crédito</button>
+          </section>
+
+          <section class="pagamento-card" aria-labelledby="tituloPix">
+            <h2 id="tituloPix">Pix</h2>
+            <p>Veja como um QR Code aparece em um pagamento por Pix.</p>
+            <p>O exemplo é apenas visual e não contém código de pagamento.</p>
+            <button class="pagamento-botao" type="button" id="simularPix"
+              aria-haspopup="dialog" disabled>Exibir Pix demonstrativo</button>
+          </section>
+
+          <section class="pagamento-card" aria-labelledby="tituloBoleto">
+            <h2 id="tituloBoleto">Boleto bancário</h2>
+            <p>Confira um exemplo de boleto com o valor do plano e o vencimento.</p>
+            <p>O exemplo não pode ser pago e não tem linha digitável.</p>
+            <button class="pagamento-botao" type="button" id="simularBoleto"
+              aria-haspopup="dialog" disabled>Exibir boleto demonstrativo</button>
+          </section>
+        </div>
+
+        <noscript><p>Ative o JavaScript para experimentar as simulações.</p></noscript>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
+
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+
+          <div class="footer-social">
+            <img
+              src="../assets/1_HOME_1/redes.png"
+              alt="Facebook, YouTube e Instagram"
+            />
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1040028922</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p class="links-documentos-legais">
+              <a href="./TermosDeUso.html">Termos de Uso</a> e
+              <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
+            <p>Políticas de cookies</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="pagamento-dialogo" id="resultadoPagamento" aria-labelledby="tituloResultado"
+      aria-describedby="mensagemResultado">
+      <h2 id="tituloResultado">Resultado da simulação</h2>
+      <p id="mensagemResultado"></p>
+      <figure class="pagamento-qr" id="exemploPix" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect width="100" height="100" fill="#fff" />
+          <g fill="#39271e">
+            <path d="M5 5h29v29H5zm61 0h29v29H66zM5 66h29v29H5z" />
+            <path d="M40 5h11v11H40zm15 13h6v12h-6zM5 43h13v7H5zm79 0h11v9H84zM42 75h10v20H42zm19 4h8v7h-8zm14-12h20v8H75zm9 18h11v10H84z" />
+          </g>
+          <path fill="#fff" d="M10 10h19v19H10zm61 0h19v19H71zM10 71h19v19H10z" />
+          <path fill="#39271e" d="M15 15h9v9h-9zm61 0h9v9h-9zM15 76h9v9h-9z" />
+          <path fill="#fff" d="M0 37h100v27H0z" />
+          <text x="50" y="55" text-anchor="middle" font-family="Segoe UI, sans-serif"
+            font-size="12" font-weight="700" fill="#39271e">SEM VALOR</text>
+        </svg>
+        <figcaption>QR Code ilustrativo, sem dados para leitura ou pagamento.</figcaption>
+      </figure>
+      <div class="pagamento-boleto" id="exemploBoleto" hidden>
+        <dl class="pagamento-campos">
+          <div><dt>Valor ilustrativo</dt><dd>R$ 25,00</dd></div>
+          <div><dt>Vencimento ilustrativo</dt><dd>Data fictícia</dd></div>
+          <div><dt>Linha digitável</dt><dd>Indisponível na demonstração</dd></div>
+        </dl>
+      </div>
+      <button class="pagamento-botao pagamento-primario" type="button" id="fecharResultado">Fechar</button>
+    </dialog>
+
+    <script src="../js/pagamento.js" defer></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script src="../js/menu-lpf.js" defer></script>
+    <script type="module" src="../js/perfil.js"></script>
+  </body>
+</html>

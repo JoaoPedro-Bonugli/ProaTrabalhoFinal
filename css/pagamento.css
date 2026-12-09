@@ -1,0 +1,275 @@
+.pagina-pagamento {
+  --pagamento-fundo: #fcf5eb;
+  --pagamento-card: #fcf8ec;
+  --pagamento-borda: #e4d4bf;
+  --pagamento-bege: #e6d7c1;
+  --pagamento-marrom: #5d3a29;
+  color: var(--brown);
+}
+
+.pagina-pagamento .cabecalho.escondido:focus-within {
+  transform: none;
+}
+
+.pagina-pagamento .footer-column p {
+  overflow-wrap: anywhere;
+}
+
+.pagamento {
+  background: var(--pagamento-fundo);
+  padding: clamp(24px, 4vw, 52px) 0 clamp(42px, 5vw, 70px);
+}
+
+.pagamento-container {
+  max-width: 1160px;
+  width: calc(100% - 40px);
+  margin-inline: auto;
+}
+
+.pagamento-voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pagamento-marrom);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.pagamento-intro {
+  margin: 12px 0 18px;
+}
+
+.pagamento-intro p,
+.pagamento-resumo p {
+  margin: 0;
+}
+
+.pagamento-programa {
+  color: var(--pagamento-marrom);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pagamento-intro h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.pagamento-resumo {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--pagamento-marrom);
+  background: var(--pagamento-bege);
+  border-radius: 4px;
+}
+
+.pagamento-resumo p + p {
+  margin-top: 4px;
+}
+
+.pagamento-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 2.1vw, 24px);
+  border: 1px solid var(--pagamento-borda);
+  border-radius: 12px;
+  background: var(--pagamento-card);
+}
+
+.pagamento-card h2,
+.pagamento-dialogo h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.25rem, 2.3vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.pagamento-card p {
+  margin: 0 0 12px;
+}
+
+.pagamento-campos {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.pagamento-pagador .pagamento-campos {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.pagamento-campos dt {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.pagamento-campos dd {
+  margin: 7px 0 0;
+  padding: 11px 14px;
+  min-height: 46px;
+  border: 1px solid var(--pagamento-borda);
+  border-radius: 6px;
+  background: var(--pagamento-fundo);
+  overflow-wrap: anywhere;
+}
+
+.pagamento-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1.9fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.pagamento-cartao {
+  grid-row: span 2;
+}
+
+.pagamento-cartao .pagamento-campos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.pagamento-campo-inteiro {
+  grid-column: 1 / -1;
+}
+
+.pagamento-tipos {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+}
+
+.pagamento-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--pagamento-bege);
+}
+
+.pagamento-opcoes label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pagamento-opcoes span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.pagamento-opcoes label:hover span {
+  box-shadow: inset 0 0 0 1px var(--pagamento-marrom);
+}
+
+.pagamento-opcoes input:checked + span,
+.pagamento-primario {
+  background: var(--pagamento-marrom);
+  color: #fff7ed;
+}
+
+.pagamento-visualmente-oculto,
+.pagamento-opcoes input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pagamento-botao {
+  width: 100%;
+  min-height: 46px;
+  margin-top: auto;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pagamento-bege);
+  color: var(--brown);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagamento-primario {
+  background: var(--pagamento-marrom);
+  color: #fff7ed;
+}
+
+.pagamento-botao:hover:not(:disabled) {
+  background: var(--brown);
+  color: #fff7ed;
+}
+
+.pagamento-botao:active:not(:disabled) {
+  box-shadow: inset 0 2px 4px #0005;
+}
+
+.pagamento-botao:disabled {
+  cursor: default;
+}
+
+.pagamento-botao:focus-visible,
+.pagamento-voltar:focus-visible,
+.pagamento-opcoes input:focus-visible + span {
+  outline: 2px solid var(--pagamento-marrom);
+  outline-offset: 2px;
+}
+
+.pagamento-dialogo {
+  width: min(440px, calc(100% - 30px));
+  border: 1px solid var(--pagamento-borda);
+  border-radius: 12px;
+  padding: 24px;
+  color: var(--brown);
+  background: var(--pagamento-card);
+}
+
+.pagamento-dialogo::backdrop {
+  background: #251a13aa;
+}
+
+.pagamento-qr {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.pagamento-qr svg {
+  display: block;
+  width: min(150px, 100%);
+  margin: 0 auto 8px;
+}
+
+.pagamento-boleto {
+  margin: 16px 0;
+}
+
+@media (max-width: 720px) {
+  .pagamento-container {
+    width: calc(100% - 28px);
+  }
+
+  .pagamento-grade,
+  .pagamento-pagador .pagamento-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagamento-grade {
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+
+  .pagamento-cartao {
+    grid-row: auto;
+  }
+}
