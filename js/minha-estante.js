@@ -1,4 +1,5 @@
 import './estante.js';
+import { livroComPrevia } from './previa-leitura.js';
 import { auth } from './firebase-config.js';
 import { projetoSocial } from './social-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
@@ -220,7 +221,7 @@ function inicializarMinhaEstante() {
   const modalAcoes = document.querySelector('#modalAcoes');
   const formEdicao = document.querySelector('#formEdicaoLivro');
   const erroEdicao = document.querySelector('#erroEdicao');
-
+  const botaoAcessar = document.querySelector('#acessarLeitura');
   let livroSelecionado = null;
   const linkAvaliacao = document.querySelector('#publicarAvaliacao');
   // ABRIR MODAL
@@ -235,6 +236,9 @@ function inicializarMinhaEstante() {
     modalNome.textContent = livro.titulo;
     linkAvaliacao.hidden = !projetoSocial || registro.origem !== 'catalogo';
     linkAvaliacao.href = 'avaliacao.html?origem=estante&livro=' + encodeURIComponent(idLivro);
+
+    botaoAcessar.disabled = !livroComPrevia(registro);
+    botaoAcessar.textContent = botaoAcessar.disabled ? 'Acessar leitura — indisponível' : 'Acessar leitura (prévia)';
 
     modalAcoes.hidden = false;
     formEdicao.hidden = true;
@@ -266,6 +270,13 @@ function inicializarMinhaEstante() {
   document
     .querySelector('#fecharModal')
     .addEventListener('click', () => modal.close());
+
+  botaoAcessar.addEventListener('click', () => {
+    if (!sessaoDaEstanteValida() || !modal.open) return;
+    if (!livroComPrevia(estante.buscar(livroSelecionado))) return;
+
+    window.location.href = 'detalhes-livros.html?id=' + encodeURIComponent(livroSelecionado);
+  });
 
   // EXIBIR FORMULÁRIO DE EDIÇÃO
   document.querySelector('#abrirEdicao').addEventListener('click', () => {
