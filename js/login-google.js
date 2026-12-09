@@ -6,6 +6,7 @@ import {
 
 // Importar o Firebase configurado
 import { auth } from './firebase-config.js';
+import { destinoDepoisDoLogin } from './social-retorno.js';
 
 // Elementos do HTML
 const botaoGoogle = document.getElementById('btnLoginGoogle');
@@ -60,7 +61,7 @@ if (botaoGoogle) {
 
       // Redirecionar para a Home após a mensagem
       window.setTimeout(() => {
-        window.location.replace('../index.html');
+        window.location.replace(destinoDepoisDoLogin());
       }, 1800);
 
     } catch (erro) {

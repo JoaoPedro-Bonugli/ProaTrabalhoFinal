@@ -1,6 +1,7 @@
 import { signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
 import { auth } from './firebase-config.js';
+import { destinoDepoisDoLogin } from './social-retorno.js';
 
 // Elementos do formulário
 const formulario = document.getElementById('formLogin');
@@ -79,7 +80,7 @@ formulario.addEventListener('submit', async (evento) => {
 
     // Redirecionar para a Home
     window.setTimeout(() => {
-      window.location.replace('../index.html');
+      window.location.replace(destinoDepoisDoLogin());
     }, 1800);
   } catch (erro) {
     console.error('Erro no login:', erro.code);

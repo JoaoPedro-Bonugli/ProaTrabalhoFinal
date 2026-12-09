@@ -2,6 +2,7 @@ import './estante.js';
 import { livroComPrevia } from './previa-leitura.js';
 import { progressoDigitalDoLivro } from './edicoes-leitura.js';
 import { auth } from './firebase-config.js';
+import { projetoSocial } from './social-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
 
 /*exibição e filtros dos livros*/
@@ -239,6 +240,7 @@ function inicializarMinhaEstante() {
   const erroEdicao = document.querySelector('#erroEdicao');
   const botaoAcessar = document.querySelector('#acessarLeitura');
   let livroSelecionado = null;
+  const linkAvaliacao = document.querySelector('#publicarAvaliacao');
   // ABRIR MODAL
   function abrirModal(idLivro) {
     if (!sessaoDaEstanteValida()) return;
@@ -249,6 +251,8 @@ function inicializarMinhaEstante() {
 
     livroSelecionado = idLivro;
     modalNome.textContent = livro.titulo;
+    linkAvaliacao.hidden = !projetoSocial || registro.origem !== 'catalogo';
+    linkAvaliacao.href = 'avaliacao.html?origem=estante&livro=' + encodeURIComponent(idLivro);
 
     botaoAcessar.disabled = !livroComPrevia(registro);
     botaoAcessar.textContent = botaoAcessar.disabled ? 'Acessar leitura — indisponível' : 'Acessar leitura (prévia)';
