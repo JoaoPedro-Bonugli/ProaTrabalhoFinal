@@ -7,6 +7,7 @@ const idLivro = new URLSearchParams(location.search).get('id');
 const estante = window.LPF_ESTANTE;
 const edicao = edicaoDigital(idLivro);
 const leitor = campo('leitor');
+const areaLeitura = campo('areaLeitura');
 const acesso = campo('estadoAcesso');
 const aviso = campo('estadoLeitura');
 const sumario = campo('listaCapitulos');
@@ -97,6 +98,10 @@ function exibirPagina() {
   campo('btnMarcadorTopo').setAttribute('aria-pressed', String(marcada));
   campo('btnMarcadorTopo').textContent = marcada ? 'Remover marcador' : 'Marcar página';
   exibirMarcadores();
+  // Se estiver em tela cheia, volta pro topo ao trocar de página
+  if (document.fullscreenElement === areaLeitura) {
+    areaLeitura.scrollTop = 0;
+  }
 }
 
 function alterar(acao, indice = estado?.pagina) {
@@ -141,20 +146,39 @@ function aplicarTema(tema) {
 }
 temas.forEach(botao => botao.onclick = () => aplicarTema(botao.dataset.tema));
 
+// ===== TELA CHEIA SÓ NO MEIO + COM ROLAGEM =====
 const telaCheia = campo('btnTelaCheia');
 telaCheia.disabled = !document.fullscreenEnabled;
+
 telaCheia.onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await leitor.requestFullscreen();
+    else await areaLeitura.requestFullscreen();
   } catch {
     aviso.textContent = 'Não foi possível abrir a tela cheia.';
   }
 };
+
+// Cria o botão de sair se ele não existir no HTML - assim não dá erro de null
+let btnSair = campo('btnSairTelaCheia');
+if (!btnSair) {
+  btnSair = document.createElement('button');
+  btnSair.id = 'btnSairTelaCheia';
+  btnSair.type = 'button';
+  btnSair.textContent = '✕ Sair da tela cheia';
+  areaLeitura.prepend(btnSair);
+}
+btnSair.onclick = async () => {
+  if (document.fullscreenElement) await document.exitFullscreen();
+};
+
 document.addEventListener('fullscreenchange', () => {
-  const ativa = document.fullscreenElement === leitor;
+  const ativa = document.fullscreenElement === areaLeitura;
   telaCheia.setAttribute('aria-pressed', String(ativa));
-  telaCheia.textContent = ativa ? 'Sair da tela cheia' : 'Tela cheia';
+  telaCheia.textContent = ativa ? 'Sair da tela cheia' : '⛶ Tela cheia';
+  if (ativa) {
+    areaLeitura.scrollTop = 0;
+  }
 });
 
 let carregamento = 0;
@@ -166,7 +190,7 @@ auth.onAuthStateChanged(async usuario => {
   document.title = 'Leitura | LPF';
   campo('voltarLeitura').href = './MinhaEstante.html';
   campo('voltarLeitura').textContent = '← Voltar à Minha Estante';
-  if (document.fullscreenElement === leitor) {
+  if (document.fullscreenElement === areaLeitura) {
     document.exitFullscreen().catch(() => {});
   }
   campo('paragrafosLivro').replaceChildren();
