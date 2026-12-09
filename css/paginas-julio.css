@@ -2765,3 +2765,46 @@ button.modal-login-voltar {
     font-size: 14px;
   }
 }
+
+.pagina-estante .modal-acoes .modal-publicar {
+  display: block;
+  padding: .7rem .85rem;
+  border: 1px solid #a99480;
+  border-radius: .55rem;
+  color: #5a3b28;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pagina-estante .modal-acoes .modal-publicar:hover { background: #f2ece0; }
+.pagina-estante .modal-acoes .modal-publicar[hidden],
+.pagina-estante .edicao-aviso-catalogo[hidden],
+.pagina-estante .edicao-total-campo svg[hidden] { display: none; }
+
+.pagina-estante .edicao-total-campo { position: relative; }
+.pagina-estante .edicao-total-campo input { width: 100%; }
+.pagina-estante .edicao-total-campo input[readonly] { padding-inline-end: 2.25rem; background: #ebe3d7; color: #514135; }
+.pagina-estante .edicao-total-campo svg {
+  position: absolute;
+  inset-inline-end: .7rem;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.pagina-estante .edicao-aviso-catalogo {
+  display: flex;
+  gap: .45rem;
+  align-items: flex-start;
+  font-size: .85rem;
+  color: #69584b;
+}
+.pagina-estante .edicao-total-campo svg,
+.pagina-estante .edicao-aviso-catalogo svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}

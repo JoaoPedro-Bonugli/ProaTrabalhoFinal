@@ -5,6 +5,8 @@ import { initializeApp } from
 import { getAuth } from
   "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+import { projetoSocial } from './social-config.js';
+
 const firebaseConfig = {
   apiKey: "AIzaSyC6kg6llX-Awhh1cGuLLaX_LUcC48QHAP8",
   authDomain: "lpf-autenticacao-teste.firebaseapp.com",
@@ -15,7 +17,7 @@ const firebaseConfig = {
 };
 
 // Inicializar o Firebase
-const app = initializeApp(firebaseConfig);
+const app = initializeApp(projetoSocial ?? firebaseConfig);
 
 // Inicializar o serviço de autenticação
 export const auth = getAuth(app);

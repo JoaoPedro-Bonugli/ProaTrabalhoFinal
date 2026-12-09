@@ -1,10 +1,11 @@
 import './estante.js';
 import { auth } from './firebase-config.js';
+import { projetoSocial } from './social-config.js';
 import { usuarioDaEstante } from './autorizacao-estante.js';
 
 /*exibição e filtros dos livros*/
 
-document.addEventListener('DOMContentLoaded', () => {
+function inicializarMinhaEstante() {
   const estante = window.LPF_ESTANTE;
   const catalogo = window.LPF_LIVROS;
 
@@ -221,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const erroEdicao = document.querySelector('#erroEdicao');
 
   let livroSelecionado = null;
-
+  const linkAvaliacao = document.querySelector('#publicarAvaliacao');
   // ABRIR MODAL
   function abrirModal(idLivro) {
     if (!sessaoDaEstanteValida()) return;
@@ -232,6 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     livroSelecionado = idLivro;
     modalNome.textContent = livro.titulo;
+    linkAvaliacao.hidden = !projetoSocial || registro.origem !== 'catalogo';
+    linkAvaliacao.href = 'avaliacao.html?origem=estante&livro=' + encodeURIComponent(idLivro);
 
     modalAcoes.hidden = false;
     formEdicao.hidden = true;
@@ -276,7 +279,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('#edicaoLidas').value = registro.paginasLidas;
 
-    document.querySelector('#edicaoTotal').value = registro.totalPaginas ?? '';
+    const campoTotal = document.querySelector('#edicaoTotal');
+    const totalCadastrado = registro.origem === 'catalogo';
+    campoTotal.value = registro.totalPaginas ?? '';
+    campoTotal.readOnly = totalCadastrado;
+    campoTotal.placeholder = totalCadastrado && registro.totalPaginas == null ? 'Desconhecido' : 'Opcional';
+    document.querySelector('#avisoTotalCatalogo').hidden = !totalCadastrado;
+    document.querySelector('#cadeadoTotalCatalogo').toggleAttribute('hidden', !totalCadastrado);
+    document.querySelector('#textoTotalCatalogo').textContent = registro.totalPaginas == null
+      ? 'O total de páginas ainda não está disponível no catálogo.'
+      : 'O total de páginas é definido pelo catálogo do LPF e não pode ser alterado.';
+    if (totalCadastrado) campoTotal.setAttribute('aria-describedby', 'avisoTotalCatalogo');
+    else campoTotal.removeAttribute('aria-describedby');
+    const campoLidas = document.querySelector('#edicaoLidas');
+    if (totalCadastrado && registro.totalPaginas != null) {
+      campoLidas.max = registro.totalPaginas;
+    } else {
+      campoLidas.removeAttribute('max');
+    }
 
     document.querySelector('#edicaoAvaliacao').value = registro.avaliacao ?? '';
 
@@ -412,4 +432,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderizarEstante();
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', inicializarMinhaEstante, { once: true });
+} else {
+  inicializarMinhaEstante();
+}

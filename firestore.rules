@@ -1,0 +1,148 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function moderator() { return signedIn() && request.auth.token.get('moderator', false) == true; }
+    function text(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max &&
+        value.matches('(?s).*[^\\s].*');
+    }
+    function bounded() { return request.query.limit != null && request.query.limit <= 50; }
+    function catalog(id) {
+      return id in ['dom-casmurro', 'pequeno-principe', 'orgulho-preconceito',
+        'metamorfose', 'o-cortico', 'alice', 'hora-da-estrela', 'memorias-postumas',
+        'hipotese-do-amor', 'sete-maridos-evelyn-hugo', 'biblioteca-meia-noite', 'estilhaca-me'];
+    }
+    function allowedKind(kind) { return kind == 'reviews' || (kind == 'discussions' && signedIn()); }
+    function active(kind, id, thread) {
+      let parent = /databases/$(database)/documents/$(kind)/$(id);
+      return exists(parent) && get(parent).data.thread == thread;
+    }
+    function author() { return owner(resource.data.uid); }
+    function unchanged(d) {
+      return author() && d.uid == resource.data.uid && d.createdAt == resource.data.createdAt &&
+        d.thread == resource.data.thread;
+    }
+    function freshThread(kind, id, thread) {
+      let marker = /databases/$(database)/documents/$(kind)/$(id)/threadKeys/$(thread);
+      return !exists(marker) && existsAfter(marker);
+    }
+    function common(d) {
+      return owner(d.uid) && d.createdAt is timestamp && d.spoiler is bool &&
+        d.thread is string && d.thread.matches('^[a-f0-9-]{36}$') && text(d.body, 4000);
+    }
+    function review(id, d) {
+      return d.keys().hasOnly(['uid', 'book', 'title', 'body', 'stars', 'spoiler', 'createdAt', 'thread']) &&
+        common(d) && catalog(d.book) && id == d.uid + '~' + d.book &&
+        d.title is string && d.title.size() <= 120 &&
+        d.stars is int && d.stars >= 1 && d.stars <= 5;
+    }
+    function discussion(d) {
+      return d.keys().hasOnly(['uid', 'book', 'title', 'body', 'category', 'spoiler', 'createdAt', 'thread']) &&
+        common(d) && (d.book == '' || catalog(d.book)) && text(d.title, 120) &&
+        d.category in ['Leitura do mês', 'Recomendações', 'Dúvidas literárias'];
+    }
+    function commentPath(kind, id, thread, commentId) {
+      return /databases/$(database)/documents/$(kind)/$(id)/threads/$(thread)/comments/$(commentId);
+    }
+    function removedRootPath(kind, id, thread, commentId) {
+      return /databases/$(database)/documents/$(kind)/$(id)/threads/$(thread)/removedRoots/$(commentId);
+    }
+    function rootExists(kind, id, thread, root) {
+      return root is string && root.matches('^(root_)?[A-Za-z0-9]{20}$') &&
+        get(commentPath(kind, id, thread, root)).data.parent == '';
+    }
+    function visibleComment(kind, id, thread, parent) {
+      return parent == '' || (kind == 'discussions' && rootExists(kind, id, thread, parent));
+    }
+    function comment(kind, id, thread, commentId, d) {
+      return d.keys().hasOnly(['uid', 'createdAt', 'body', 'parent']) &&
+        owner(d.uid) && d.createdAt == request.time && text(d.body, 1500) &&
+        ((d.parent == '' && commentId.matches('^root_[A-Za-z0-9]{20}$') &&
+            !exists(removedRootPath(kind, id, thread, commentId))) ||
+          (d.parent != '' && commentId.matches('^[A-Za-z0-9]{20}$') &&
+            visibleComment(kind, id, thread, d.parent)));
+    }
+
+    match /profiles/{uid} {
+      allow get: if true;
+      allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['alias']) &&
+        text(request.resource.data.alias, 32) && request.resource.data.alias.matches('^[A-Za-zÀ-ÖØ-öø-ÿ0-9 _-]+$');
+      allow delete: if owner(uid);
+    }
+    match /reviews/{id} {
+      allow get: if true;
+      allow list: if bounded();
+      allow create: if review(id, request.resource.data) && request.resource.data.createdAt == request.time &&
+        freshThread('reviews', id, request.resource.data.thread);
+      allow update: if review(id, request.resource.data) && unchanged(request.resource.data);
+      allow delete: if author() || moderator();
+    }
+    match /discussions/{id} {
+      allow get: if signedIn();
+      allow list: if signedIn() && bounded();
+      allow create: if id.matches('^[A-Za-z0-9]{20}$') && discussion(request.resource.data) &&
+        request.resource.data.createdAt == request.time && freshThread('discussions', id, request.resource.data.thread);
+      allow update: if discussion(request.resource.data) && unchanged(request.resource.data);
+      allow delete: if author() || moderator();
+    }
+    match /{kind}/{id}/threadKeys/{thread} {
+      allow create: if signedIn() && allowedKind(kind) &&
+        getAfter(/databases/$(database)/documents/$(kind)/$(id)).data.uid == request.auth.uid &&
+        getAfter(/databases/$(database)/documents/$(kind)/$(id)).data.thread == thread &&
+        request.resource.data.keys().hasOnly(['createdAt']) && request.resource.data.createdAt == request.time;
+    }
+    match /{kind}/{id}/threads/{thread}/comments/{commentId} {
+      allow get: if allowedKind(kind) && active(kind, id, thread) &&
+        visibleComment(kind, id, thread, resource.data.parent);
+      allow list: if allowedKind(kind) && active(kind, id, thread) && bounded() &&
+        visibleComment(kind, id, thread, resource.data.parent);
+      allow create: if allowedKind(kind) && active(kind, id, thread) &&
+        comment(kind, id, thread, commentId, request.resource.data);
+      allow update: if allowedKind(kind) && active(kind, id, thread) && author() &&
+        visibleComment(kind, id, thread, resource.data.parent) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body']) &&
+        text(request.resource.data.body, 1500);
+      allow delete: if allowedKind(kind) && active(kind, id, thread) && (author() || moderator()) &&
+        (resource.data.parent != '' || existsAfter(removedRootPath(kind, id, thread, commentId)));
+    }
+    match /{kind}/{id}/threads/{thread}/removedRoots/{commentId} {
+      allow create: if allowedKind(kind) && active(kind, id, thread) &&
+        rootExists(kind, id, thread, commentId) &&
+        (owner(get(commentPath(kind, id, thread, commentId)).data.uid) || moderator()) &&
+        !existsAfter(commentPath(kind, id, thread, commentId)) &&
+        request.resource.data.keys().hasOnly(['removedAt']) && request.resource.data.removedAt == request.time;
+    }
+
+    match /{kind}/{id}/threads/{thread}/likes/{uid} {
+      allow get: if allowedKind(kind) && active(kind, id, thread) && owner(uid);
+      allow create: if allowedKind(kind) && active(kind, id, thread) && owner(uid) &&
+        request.resource.data.keys().hasOnly(['createdAt']) && request.resource.data.createdAt == request.time;
+      allow delete: if allowedKind(kind) && active(kind, id, thread) && owner(uid);
+    }
+    function canReport(d) {
+      let publication = /databases/$(database)/documents/$(d.kind)/$(d.target);
+      let comment = commentPath(d.kind, d.target, d.thread, d.comment);
+      return d.comment == '' ? get(publication).data.uid != request.auth.uid :
+        d.comment.matches('^(root_)?[A-Za-z0-9]{20}$') && exists(comment) &&
+        get(comment).data.uid != request.auth.uid &&
+        visibleComment(d.kind, d.target, d.thread, get(comment).data.parent);
+    }
+
+    match /reports/{uid}/entries/{reportId} {
+      allow read, delete: if moderator();
+      allow create: if owner(uid) && request.resource.data.keys().hasOnly(['kind', 'target', 'thread', 'comment', 'reason', 'createdAt']) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.target is string && request.resource.data.target.matches('^[A-Za-z0-9_~-]{1,180}$') &&
+        text(request.resource.data.reason, 500) && allowedKind(request.resource.data.kind) &&
+        request.resource.data.thread is string && request.resource.data.thread.matches('^[a-f0-9-]{36}$') &&
+        active(request.resource.data.kind, request.resource.data.target, request.resource.data.thread) &&
+        request.resource.data.comment is string && canReport(request.resource.data) &&
+        reportId == request.resource.data.kind + '~' + request.resource.data.target + '~' +
+          request.resource.data.thread + '~' + request.resource.data.comment;
+    }
+    match /forumConfig/pinned { allow get: if signedIn(); }
+    match /month/current { allow get: if true; }
+  }
+}
