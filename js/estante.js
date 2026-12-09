@@ -1,5 +1,4 @@
 import { auth } from './firebase-config.js';
-import { projetoSocial } from './social-config.js';
 /*gerenciamento da estante*/
 
 window.LPF_ESTANTE = (() => {
@@ -15,8 +14,7 @@ window.LPF_ESTANTE = (() => {
       throw new Error('Usuário não autenticado.');
     }
 
-    const prefixo = projetoSocial ? `${PREFIXO_STORAGE}_teste_${projetoSocial.projectId}` : PREFIXO_STORAGE;
-    return `${prefixo}_${usuario.uid}`;
+    return `${PREFIXO_STORAGE}_${usuario.uid}`;
   }
 
   function verificarLimite(livros) {
