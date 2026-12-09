@@ -948,3 +948,61 @@ body {
 #areaPerfil {
   margin-left: auto;
 }
+
+
+.detalhes-pagina .card-livro,
+.detalhes-pagina .card-leitor { min-width: 0; }
+
+.detalhes-pagina .livro-topo > div { min-width: 0; }
+.detalhes-pagina .card-livro h1 { overflow-wrap: anywhere; line-height: 1.2; }
+.detalhes-pagina .livro-topo p { margin: 8px 0 0; color: #654c3d; font-size: 0.9375rem; }
+.detalhes-pagina .livro-topo .detalhe-autor { font-weight: 600; }
+.detalhes-pagina .tag-genero { font-size: 0.75rem; }
+.detalhes-pagina .card-livro hr { margin: 22px 0; }
+.detalhes-pagina .card-livro h2,
+.detalhes-pagina .card-livro h3 { margin: 0; color: #2b170c; font-size: 1.0625rem; }
+.detalhes-pagina .leitura-topo { flex-wrap: wrap; gap: 8px; }
+.detalhes-pagina .progresso-texto { gap: 12px; font-size: 0.9375rem; }
+.detalhes-pagina .detalhe-disponibilidade {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #e8ddd0;
+  border-radius: 12px;
+  background: #fdf6ec;
+}
+
+.detalhe-disponibilidade p { margin: 0; color: #5c4639; font-size: 0.9375rem; line-height: 1.5; }
+.detalhe-disponibilidade .btn {
+  display: block;
+  min-height: 44px;
+  margin: 0;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.4;
+  font-size: 0.9375rem;
+}
+
+.detalhe-disponibilidade .btn[hidden] { display: none; }
+.detalhe-disponibilidade .btn:disabled {
+  background: #ece2d7;
+  color: #665248;
+  border: 1px solid #decfc0;
+  cursor: not-allowed;
+}
+
+.detalhes-pagina :is(a, button, textarea):focus-visible { outline: 2px solid #805130; outline-offset: 3px; }
+.detalhes-pagina .leitor-topo { flex-wrap: wrap; gap: 8px; }
+.detalhes-pagina .controles-fonte button { min-height: 44px; margin: 0; padding: 0 7px; }
+.detalhes-pagina #textoLivro { min-height: auto; font-size: 1.0625rem; }
+.detalhes-pagina #textoLivro p:last-child { margin-bottom: 0; }
+
+@media (max-width: 480px) {
+  .detalhes-pagina .card-livro,
+  .detalhes-pagina .card-leitor { padding: 16px; }
+  .detalhes-pagina .livro-topo { gap: 12px; }
+  .detalhes-pagina .capa-livro { width: 90px; height: 130px; }
+  .detalhes-pagina .card-livro h1 { font-size: 1.35rem; }
+  .detalhes-pagina #textoLivro { padding: 18px; }
+}

@@ -3,99 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lendo - L.P.F</title>
+  <title>Leitura | LPF</title>
+  <link rel="stylesheet" href="../css/paginas-julio.css" />
   <link rel="stylesheet" href="../css/leitura.css" />
   <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png">
 </head>
-<body class="pagina-lpf">
-  <!-- SEU HEADER AQUI -->
+<body class="pagina-lpf pagina-leitura">
+  <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a href="../index.html" class="logo">
+          <img src="../assets/1_HOME_1/Logo.png" alt="Logo dos Livros para o Futuro" />
+          <span>L.P.F</span>
+        </a>
+        <button type="button" class="menu-toggle" id="botaoMenu" aria-label="Abrir menu de navegação" aria-controls="menuPrincipal" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+          <a href="../index.html">Início</a>
+          <a href="./MinhaEstante.html"> Minha Estante </a>
+          <a href="./Descobrir.html"> Descobrir </a>
+          <a href="./Comunidade.html"> Comunidade </a>
+          <a href="./planosdefidelidade.html"> Planos </a>
+        </nav>
+        <a href="./login.html" class="perfil" id="linkEntrar"> Entrar </a>
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button type="button" class="botao-perfil" id="botaoPerfil" aria-label="Abrir menu do perfil" aria-expanded="false" aria-controls="menuPerfil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+            <button type="button" class="menu-perfil-sair" id="botaoSair">Sair da conta</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
   <main class="leitura-pagina">
-    <div class="container">
+    <div class="leitura-container">
 
       <!-- TOPO DA LEITURA -->
-      <a href="./MinhaEstante.html" class="voltar">← Voltar</a>
+      <a href="./MinhaEstante.html" class="voltar" id="voltarLeitura">← Voltar à Minha Estante</a>
+      <p id="estadoAcesso" role="status">Verificando acesso à leitura…</p>
+      <div id="leitor" hidden>
 
-      <div class="leitura-topo">
-        <div>
-          <p class="breadcrumb">LENDO AGORA</p>
-          <h1 id="tituloLivro">Título do Livro</h1>
-          <p class="autor">Autor do Livro • Capítulo <span id="capituloAtualLabel">1</span></p>
-        </div>
-        <div class="acoes-topo">
-          <button id="btnMarcadorTopo">🔖 Salvar página</button>
-          <button id="btnTelaCheia">⛶ Tela cheia</button>
-        </div>
-      </div>
-
-      <!-- BARRA DE PROGRESSO -->
-      <div class="progresso-linha">
-        <span>Página <b id="paginaLabel">15</b> de 320</span>
-        <div class="barra"><div class="preenchida" id="barraProgresso"></div></div>
-        <span><b id="porcentagemLabel">5%</b></span>
-      </div>
-
-      <div class="leitura-grid">
-        <!-- LATERAL - CAPÍTULOS -->
-        <aside class="sumario">
-          <h3>Capítulos</h3>
-          <ul id="listaCapitulos">
-            <li><button class="cap-btn ativo" data-cap="1">Capítulo 1</button></li>
-            <li><button class="cap-btn" data-cap="2">Capítulo 2</button></li>
-            <li><button class="cap-btn" data-cap="3">Capítulo 3</button></li>
-            <li><button class="cap-btn" data-cap="4">Capítulo 4</button></li>
-          </ul>
-
-          <hr />
-          <h3>Marcadores</h3>
-          <div id="listaMarcadores">
-            <div class="marcador"><small>PÁGINA 15</small><p>Seu marcador aqui.</p></div>
+        <div class="leitura-topo">
+          <div>
+            <p class="breadcrumb">LENDO AGORA</p>
+            <h1 id="tituloLivro"></h1>
+            <p class="autor" id="autorLivro"></p>
           </div>
-        </aside>
-
-        <!-- MEIO - TEXTO -->
-        <section class="area-leitura" id="areaLeitura">
-          <div class="controles">
-            <div>
-              <button id="btnDiminuir">A-</button>
-              <button id="btnAumentar">A+</button>
-            </div>
-            <div>
-              <button class="tema-btn" data-tema="claro">Claro</button>
-              <button class="tema-btn" data-tema="sepia">Sépia</button>
-              <button class="tema-btn" data-tema="escuro">Escuro</button>
-            </div>
+          <div class="acoes-topo">
+            <button id="btnMarcadorTopo" type="button" aria-pressed="false">Marcar página</button>
+            <button id="btnTelaCheia" type="button" aria-pressed="false">⛶ Tela cheia</button>
           </div>
+        </div>
 
-          <article class="texto-livro" id="textoLivro">
-            <h2 id="tituloCapitulo">Capítulo 1</h2>
-            <p>Texto do livro vai aqui. Depois você cola o texto real de cada capítulo.</p>
-            <p>Segundo parágrafo aqui.</p>
-            <p>Terceiro parágrafo aqui.</p>
-          </article>
+        <!-- BARRA DE PROGRESSO -->
+        <div class="progresso-linha">
+          <label for="barraProgresso">Progresso da edição digital</label>
+          <progress id="barraProgresso" value="0" max="1"></progress>
+          <span id="porcentagemLabel">0%</span>
+        </div>
+        <p class="leitura-fonte">
+          Paginação digital independente da edição de catálogo.
+          <a href="https://www.gutenberg.org/ebooks/55752">Fonte da transcrição: Project Gutenberg</a>.
+          <a href="https://bds.unb.br/handle/123456789/938">Domínio público: Biblioteca Digital da UnB</a>.
+        </p>
 
-          <div class="navegacao">
-            <button id="btnAnterior">← Página anterior</button>
-            <span><b id="paginaRodape">15</b> de 320</span>
-            <button id="btnProximo">Próxima página →</button>
+        <div class="leitura-grid">
+          <!-- LATERAL - CAPÍTULOS -->
+          <aside class="sumario">
+            <label for="listaCapitulos">Capítulos</label>
+            <select id="listaCapitulos"></select>
+            <h2>Marcadores</h2>
+            <ul id="listaMarcadores"></ul>
+          </aside>
+
+          <!-- MEIO - TEXTO -->
+          <section class="area-leitura" id="areaLeitura">
+            <div class="controles">
+              <div>
+                <button id="btnDiminuir" type="button" aria-label="Diminuir fonte">A−</button>
+                <button id="btnAumentar" type="button" aria-label="Aumentar fonte">A+</button>
+              </div>
+              <div>
+                <button class="tema-btn" type="button" aria-pressed="false" data-tema="claro">Claro</button>
+                <button class="tema-btn" type="button" aria-pressed="false" data-tema="sepia">Sépia</button>
+                <button class="tema-btn" type="button" aria-pressed="false" data-tema="escuro">Escuro</button>
+              </div>
+            </div>
+
+            <article class="texto-livro" id="textoLivro">
+              <h2 id="tituloCapitulo" tabindex="-1"></h2>
+              <div id="paragrafosLivro"></div>
+            </article>
+
+            <div class="navegacao">
+              <button id="btnAnterior" type="button">← Página anterior</button>
+              <span id="paginaLabel"></span>
+              <button id="btnProximo" type="button">Próxima página →</button>
+            </div>
+            <button class="leitura-confirmar" id="confirmarPagina" type="button">Marcar página como lida</button>
+            <p id="estadoLeitura" role="status"></p>
+          </section>
+        </div>
+
+        <!-- EMBAIXO - DEPOIS DE LER -->
+        <section class="depois-leitura">
+          <h2>Gostou da leitura?</h2>
+          <p>Continue explorando ou volte para sua estante.</p>
+          <div class="botoes-depois">
+            <a href="./MinhaEstante.html" class="btn btn-borda">Voltar para Minha Estante</a>
+            <a href="./Descobrir.html" class="btn btn-marrom">Descobrir outros livros</a>
           </div>
         </section>
       </div>
-
-      <!-- EMBAIXO - DEPOIS DE LER -->
-      <section class="depois-leitura">
-        <h2>Gostou da leitura?</h2>
-        <p>Continue explorando ou volte para sua estante.</p>
-        <div class="botoes-depois">
-          <a href="./MinhaEstante.html" class="btn btn-borda">Voltar para Minha Estante</a>
-          <a href="./Descobrir.html" class="btn btn-marrom">Descobrir outros livros</a>
-        </div>
-      </section>
-
     </div>
   </main>
 
-  <!-- SEU FOOTER AQUI -->
-  <script src="../js/leitura.js"></script>
+  <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+          <div class="footer-social">
+            <img src="../assets/1_HOME_1/redes.png" alt="Facebook, YouTube e Instagram" />
+          </div>
+        </div>
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1040028922</p>
+          </div>
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p class="links-documentos-legais">
+              <a href="./TermosDeUso.html">Termos de Uso</a> e
+              <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
+            <p>Políticas de cookies</p>
+            <p>Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42</p>
+          </div>
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
+        </div>
+      </div>
+    </footer>
+  <script src="../js/livros.js" defer></script>
+  <script src="../js/menu-lpf.js" defer></script>
+  <script type="module" src="../js/perfil.js"></script>
+  <script type="module" src="../js/leitura.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 </body>
 </html>
