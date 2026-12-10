@@ -1,6 +1,6 @@
 export const projetoOficial = 'lpf-autenticacao-teste';
 
-const producaoHabilitada = false;
+const producaoHabilitada = true;
 const origemPublicada = 'https://joaopedro-bonugli.github.io';
 const caminhoPublicado = '/ProaTrabalhoFinal/';
 const projetoValidacao = 'lpf-social-validacao';
