@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Participe das conversas literárias da comunidade Livros para o Futuro."
+    />
+    <title>Nova discussão | LPF</title>
+    <link rel="stylesheet" href="../css/paginas-julio.css" />
+    <link rel="stylesheet" href="../css/documentos-legais.css" />
+    <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png" />
+    <link rel="stylesheet" href="../css/social-lpf.css">
+  </head>
+  <body class="pagina-lpf pagina-descobrir pagina-forum">
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a href="../index.html" class="logo">
+          <img
+            src="../assets/1_HOME_1/Logo.png"
+            alt="Logo dos Livros para o Futuro"
+          />
+          <span>L.P.F</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="botaoMenu"
+          aria-label="Abrir menu de navegação"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+          <a href="../index.html">Início</a>
+          <a href="MinhaEstante.html">Minha Estante</a>
+          <a href="Descobrir.html">Descobrir</a>
+          <a href="Comunidade.html" aria-current="page">Comunidade</a>
+          <a href="planosdefidelidade.html">Planos</a>
+        </nav>
+
+        <!-- ACESSO E PERFIL DO USUÁRIO -->
+
+        <!-- Botão exibido para visitantes -->
+        <a href="login.html" class="perfil" id="linkEntrar"> Entrar </a>
+
+        <!-- Perfil exibido para usuários autenticados -->
+        <div class="area-perfil" id="areaPerfil" hidden>
+          <button
+            type="button"
+            class="botao-perfil"
+            id="botaoPerfil"
+            aria-label="Abrir menu do perfil"
+            aria-expanded="false"
+            aria-controls="menuPerfil"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </button>
+
+          <div class="menu-perfil" id="menuPerfil" hidden>
+            <p class="menu-perfil-titulo">Minha conta</p>
+
+            <p class="menu-perfil-nome" id="nomeUsuario"></p>
+
+            <button type="button" class="menu-perfil-sair" id="botaoSair">
+              Sair da conta
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="social-main social-form-page" data-social="nova">
+
+      <div class="social-status-row"><p id="estadoSocial" class="social-status" role="status">As funcionalidades sociais aguardam um ambiente Firebase autorizado.</p><div id="sessaoSocial" hidden></div></div>
+      <section id="socialGate" class="social-gate" hidden aria-labelledby="socialGateTitle"></section>
+      <div id="conteudoSocial" hidden>
+        <a class="social-back" id="voltarFormulario" href="forum.html">← Voltar ao Fórum</a>
+        <div class="social-hero"><div><h1>Nova discussão</h1><p>Compartilhe suas ideias e inicie uma conversa com outros leitores.</p></div></div>
+        <form id="publicar" class="social-form social-publish" method="post">
+          <fieldset id="controlesPublicacao" class="social-publication-controls" disabled>
+          <label><span>Título da discussão <span class="social-required" aria-hidden="true">*</span></span> <input name="title" required maxlength="120" placeholder="Dê um título à sua discussão"></label>
+          <label><span>Categoria <span class="social-required" aria-hidden="true">*</span></span> <select name="category" required><option value="">Selecione uma categoria</option><option>Leitura do mês</option><option>Recomendações</option><option>Dúvidas literárias</option></select></label>
+          <fieldset class="social-book-field"><legend>Livro relacionado (opcional)</legend>
+            <label class="social-search"><span class="social-visually-hidden">Pesquisar no catálogo</span><input id="livroBusca" type="search" placeholder="Pesquisar livro no catálogo LPF"></label>
+            <label>Selecionar livro <select name="book"></select></label>
+            <div id="livroPreview" class="social-book-preview" hidden></div>
+          </fieldset>
+
+          <label><span>Sua discussão <span class="social-required" aria-hidden="true">*</span></span> <textarea name="body" required maxlength="4000" placeholder="O que você gostaria de discutir com a comunidade?"></textarea></label>
+          <div class="social-callout"><label class="social-check"><input name="spoiler" type="checkbox"> Esta discussão contém spoilers</label><p>O conteúdo ficará oculto até que o leitor decida visualizá-lo.</p></div>
+
+          <div class="social-form-actions"><a id="cancelarFormulario" class="social-secondary" href="forum.html">Cancelar</a><button type="submit" class="social-primary">Publicar discussão</button></div>
+          </fieldset>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="../assets/1_HOME_1/Logo.png" alt="" />
+            <strong>LPF - Livros para o Futuro</strong>
+          </div>
+          <div class="footer-social">
+            <img
+              src="../assets/1_HOME_1/redes.png"
+              alt="Facebook, YouTube e Instagram"
+            />
+          </div>
+        </div>
+
+        <div class="footer-info">
+          <div class="footer-column">
+            <h3>Contatos:</h3>
+            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+            <p>SAC: 1040028922</p>
+          </div>
+          <div class="footer-column">
+            <h3>Central de ajuda para associados:</h3>
+            <p class="links-documentos-legais">
+              <a href="./TermosDeUso.html">Termos de Uso</a> e
+              <a href="./PoliticaDePrivacidade.html">Política de Privacidade</a>
+            </p>
+            <p>Políticas de cookies</p>
+            <p>
+              Desde 2026 © LPF - Livros para o Futuro — CNPJ 38.592.716/0001-42
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Suporte:</h3>
+            <p>SAC: 1040028922</p>
+            <p>WhatsApp: +55 1040228922</p>
+            <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 LPF - Livros para o Futuro</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/menu-lpf.js" defer></script>
+    <script src="../js/livros.js"></script>
+    <script type="module" src="../js/social-lpf.js"></script>
+    <script type="module" src="../js/perfil.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 import { auth } from './firebase-config.js';
 import { edicaoDigital } from './edicoes-leitura.js';
+import { firebaseValidacao } from './social-config.js';
 /*gerenciamento da estante*/
 
 window.LPF_ESTANTE = (() => {
@@ -15,7 +16,8 @@ window.LPF_ESTANTE = (() => {
       throw new Error('Usuário não autenticado.');
     }
 
-    return `${PREFIXO_STORAGE}_${usuario.uid}`;
+    const prefixo = firebaseValidacao ? `${PREFIXO_STORAGE}_teste_${firebaseValidacao.projectId}` : PREFIXO_STORAGE;
+    return `${prefixo}_${usuario.uid}`;
   }
 
   function verificarLimite(livros) {

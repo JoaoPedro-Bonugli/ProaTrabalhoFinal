@@ -7,11 +7,11 @@
       name="description"
       content="Participe das conversas literárias da comunidade Livros para o Futuro."
     />
-    <title>Fórum da comunidade | LPF</title>
+    <title>Fórum | LPF</title>
     <link rel="stylesheet" href="../css/paginas-julio.css" />
-    <link rel="stylesheet" href="../css/forum-joao.css" />
     <link rel="stylesheet" href="../css/documentos-legais.css" />
     <link rel="icon" type="image/png" href="../assets/1_HOME_1/Logo.png" />
+    <link rel="stylesheet" href="../css/social-lpf.css">
   </head>
   <body class="pagina-lpf pagina-descobrir pagina-forum">
     <header class="cabecalho">
@@ -90,208 +90,16 @@
       </div>
     </header>
 
-    <main class="conteudo-principal forum-main">
-      <nav class="forum-breadcrumb" aria-label="Navegação estrutural">
-        <a href="Comunidade.html">Comunidade</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Fórum</span>
-      </nav>
+    <main class="social-main" data-social="forum">
 
-      <section class="forum-topo" aria-labelledby="tituloForum">
-        <div class="forum-apresentacao">
-          <h1 id="tituloForum">Fórum da comunidade</h1>
-          <p>Toda leitura fica melhor quando a gente compartilha.</p>
-        </div>
-
-        <div class="forum-acoes-topo">
-          <form
-            class="forum-busca"
-            role="search"
-            action="forum.html"
-            method="get"
-          >
-            <label class="sr-only" for="buscarConversa">Buscar conversas</label>
-            <input
-              id="buscarConversa"
-              type="search"
-              disabled
-              placeholder="Buscar conversas"
-            />
-            <button type="button" disabled aria-label="Buscar conversas">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10.8" cy="10.8" r="6.8"></circle>
-                <path d="m16 16 5 5"></path>
-              </svg>
-            </button>
-          </form>
-          <a class="botao-nova-discussao" href="#nova-discussao">
-            <span aria-hidden="true">＋</span>
-            Nova discussão
-          </a>
-        </div>
-      </section>
-
-      <section class="forum-filtros" aria-label="Filtros de conversas">
-        <div class="forum-categorias">
-          <a class="filtro-categoria ativo" href="#conversa-destaque">
-            Todas as conversas
-          </a>
-          <a class="filtro-categoria" href="#leitura-do-mes">Leitura do mês</a>
-          <a class="filtro-categoria" href="#recomendacoes">Recomendações</a>
-          <a class="filtro-categoria" href="#duvidas-literarias">
-            Dúvidas literárias
-          </a>
-        </div>
-        <label class="forum-ordenacao" for="ordenarConversas">
-          <span>Ordenar:</span>
-          <select id="ordenarConversas" name="ordenacao">
-            <option value="recentes">mais recentes</option>
-            <option value="comentadas">mais comentadas</option>
-          </select>
-        </label>
-      </section>
-
-      <div class="forum-grade">
-        <section class="forum-conversas" aria-label="Conversas da comunidade">
-          <article class="conversa-card" id="conversa-destaque">
-            <div class="conversa-identificacao" id="leitura-do-mes">
-              <span class="etiqueta-conversa">Leitura do mês</span>
-              <span class="conversa-selo">Sem spoilers</span>
-            </div>
-
-            <div class="conversa-autor">
-              <span class="avatar-iniciais" aria-hidden="true">MC</span>
-              <div>
-                <strong>Marina Costa</strong>
-                <p>
-                  há 2 horas <span aria-hidden="true">·</span> Leitura em
-                  andamento
-                </p>
-              </div>
-            </div>
-
-            <h2>Qual escolha da Nora fez você refletir?</h2>
-            <p class="conversa-texto">
-              Comecei A Biblioteca da Meia-Noite e fiquei pensando nas vidas que
-              poderíamos ter vivido. Vocês também se colocaram no lugar dela?
-            </p>
-
-            <div class="conversa-metricas">
-              <span>12 curtidas</span>
-              <span>2 comentários</span>
-            </div>
-
-            <div class="respostas" aria-label="Comentários da conversa">
-              <article class="resposta">
-                <span class="avatar-iniciais" aria-hidden="true">RL</span>
-                <div class="resposta-conteudo">
-                  <div class="resposta-cabecalho">
-                    <strong>Rafael Lima</strong>
-                    <time datetime="2026-12-07T20:35">há 1 hora</time>
-                  </div>
-                  <p>
-                    Sim! Me fez perceber que às vezes idealizamos caminhos que
-                    não seguimos. Estou adorando como o livro fala sobre
-                    recomeços.
-                  </p>
-                  <div class="resposta-acoes">
-                    <button type="button">Curtir · 8</button>
-                    <button type="button">Responder</button>
-                  </div>
-
-                  <article class="resposta resposta-aninhada">
-                    <span class="avatar-iniciais" aria-hidden="true">BC</span>
-                    <div class="resposta-conteudo">
-                      <div class="resposta-cabecalho">
-                        <strong>Beatriz Carvalho</strong>
-                        <time datetime="2026-12-07T21:00">há 35 min</time>
-                      </div>
-                      <p>
-                        Concordo, Rafael! A leitura me fez olhar com mais
-                        carinho para as pequenas escolhas do dia a dia.
-                      </p>
-                      <div class="resposta-acoes">
-                        <button type="button">Curtir · 3</button>
-                        <button type="button">Responder</button>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </article>
-            </div>
-
-            <form class="form-resposta" action="forum.html" method="get">
-              <label
-                class="avatar-iniciais avatar-proprio"
-                for="responderConversa"
-              >
-                VC
-              </label>
-              <input
-                id="responderConversa"
-                type="text"
-                disabled
-                placeholder="Compartilhe sua opinião..."
-              />
-              <button type="button" disabled>Comentar</button>
-            </form>
-          </article>
-        </section>
-
-        <aside class="forum-paineis" aria-label="Destaques literários">
-          <section class="forum-painel painel-leitura">
-            <p class="painel-legenda">Lendo juntos</p>
-            <h2>A Biblioteca<br />da Meia-Noite</h2>
-            <p class="painel-autor">Matt Haig</p>
-            <p>Uma história, muitos pontos de vista.</p>
-          </section>
-
-          <section class="forum-painel painel-conversas">
-            <h2>Mais conversas para você</h2>
-            <a
-              class="sugestao-conversa"
-              href="#recomendacoes"
-              id="recomendacoes"
-            >
-              <strong>Qual livro te tirou de uma ressaca literária?</strong>
-              <span>Recomendações · 18 comentários</span>
-            </a>
-            <a
-              class="sugestao-conversa"
-              href="#duvidas-literarias"
-              id="duvidas-literarias"
-            >
-              <strong>Clássicos: por onde começar?</strong>
-              <span>Dúvidas literárias · 9 comentários</span>
-            </a>
-          </section>
-
-          <section class="forum-painel painel-opiniao">
-            <h2>Aqui, toda opinião tem espaço.</h2>
-            <p>
-              Respeite outras interpretações, sinalize spoilers e compartilhe
-              suas descobertas. Vamos construir boas conversas!
-            </p>
-          </section>
-        </aside>
+      <div class="social-status-row"><p id="estadoSocial" class="social-status" role="status">As funcionalidades sociais aguardam um ambiente Firebase autorizado.</p><div id="sessaoSocial" hidden></div></div>
+      <section id="socialGate" class="social-gate" hidden aria-labelledby="socialGateTitle"></section>
+      <div id="conteudoSocial" hidden>
+        <div class="social-hero"><div><h1>Fórum literário</h1><p>Grandes histórias merecem boas conversas.</p></div><a class="social-primary" href="nova-discussao.html" >+ Nova discussão</a></div>
+        <label class="social-search"><span class="social-visually-hidden">Buscar discussões carregadas</span><input id="busca" type="search" placeholder="Buscar discussões…"></label><p class="social-hint">A busca considera as discussões carregadas.</p>
+        <fieldset class="social-filters"><legend class="social-visually-hidden">Categoria</legend><label><input type="radio" name="categoriaFiltro" value="" checked><span>Todas</span></label><label><input type="radio" name="categoriaFiltro" value="Leitura do mês"><span>Leitura do mês</span></label><label><input type="radio" name="categoriaFiltro" value="Recomendações"><span>Recomendações</span></label><label><input type="radio" name="categoriaFiltro" value="Dúvidas literárias"><span>Dúvidas literárias</span></label></fieldset>
+        <div class="social-grade"><section aria-labelledby="recentes"><h2 id="recentes">Discussões recentes</h2><div id="lista" class="social-list"></div><button id="mais" class="social-secondary social-more" type="button" hidden>Carregar mais</button></section><aside class="social-sidebar"><section id="livroMes" class="social-month" aria-label="Livro do Mês"></section><section class="social-rules"><h2>Regras do Fórum</h2><p>Respeite os leitores, sinalize spoilers e mantenha o foco nas discussões literárias. Use a denúncia para sinalizar conteúdo.</p></section></aside></div>
       </div>
-
-      <section class="forum-nova-discussao" id="nova-discussao">
-        <h2>Comece uma nova conversa</h2>
-        <form action="forum.html" method="get">
-          <label for="tituloDiscussao"
-            >Qual assunto você quer compartilhar?</label
-          >
-          <input
-            id="tituloDiscussao"
-            type="text"
-            disabled
-            placeholder="Escreva o título da discussão"
-            required
-          />
-          <button type="button" disabled>Criar discussão</button>
-        </form>
-      </section>
     </main>
 
     <footer class="footer">
@@ -312,7 +120,6 @@
         <div class="footer-info">
           <div class="footer-column">
             <h3>Contatos:</h3>
-            <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
             <p>Telefones e CNPJ fictícios. Atendimento oficial exclusivamente por e-mail.</p>
             <p>WhatsApp: +55 1040228922</p>
             <p>E-mail: LPF.LivrosparaoFuturo@gmail.com</p>
@@ -343,14 +150,10 @@
       </div>
     </footer>
 
-    <div vw class="enabled">
-      <div vw-access-button class="active"></div>
-      <div vw-plugin-wrapper>
-        <div class="vw-plugin-top-wrapper"></div>
-      </div>
-    </div>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script src="../js/menu-lpf.js" defer></script>
+    <script src="../js/livros.js"></script>
+    <script type="module" src="../js/social-lpf.js"></script>
     <script type="module" src="../js/perfil.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
   </body>
 </html>
